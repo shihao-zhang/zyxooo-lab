@@ -4,8 +4,15 @@
 <body><a class="skip" href="#text">跳至正文</a><header class="mast"><a class="brand" href="../">zyxooo Lab</a><nav aria-label="位置"><a href="../#learning">Learn</a><a href="index.html">learn-SDE</a></nav></header>
 <main class="index"><article id="text"><h1 id="learn-sde-coding-agent">learn-SDE · 和 coding agent 一起开发软件</h1>
 <p>你已经能用 coding agent 把项目跑起来。现在运营同事告诉你，页面上调好的列，导出后又乱了。Agent 说“已修复，测试全部通过”。你现在能请她再试一次吗？</p>
-<p>这门课从一个已有需求出发，跟着一次改动走过规格、代码、测试和发布。七讲都可以直接读。</p>
+<p>先想一个反例：如果导出的文件仍然是错的，眼前这项测试会不会照样通过？<strong>先说清期望的行为，再找一条能让两种解释给出不同预测的证据。</strong> 有了结果，还要说清它是在哪个版本、哪种条件下得到的。这是七讲共用的判断方法。</p>
 <p><strong><a href="lesson-1.html">从第一讲开始读</a></strong>。</p>
+<h2 id="agent">Agent 说“测试通过”，怎样判断它查得够不够？</h2>
+<p>要判断一项检查能否发现错位，可以先预测：把它原样交给确知有错的旧版，它应该在哪一步失败？</p>
+<p><img src="figures/check-the-evidence.svg" alt="保持输入和检查相同，比较已知错版与修复版。若旧版因目标错误失败而新版通过，这项检查能分辨此例；若两版都通过，它就漏掉了这个已知错误。" /></p>
+<details class="evidence"><summary>到了发布阶段，还能怎样用这个方法？</summary>
+<p>同事问“现在能不能扩大新版的使用范围”。如果大部分人还在走旧路径，即使新版出了问题，整体成功率也可能几乎不变。这个总数同时容得下“新版正常”和“新版有问题”两种解释。</p>
+<p>第七讲按实际走到的路径分别数打开次数，再看各自有多少次及时显示了第一页。这样能判断该不该暂停扩大。至于哪一种故障造成了差距，还需要另一条证据。每获得一次观察，就把能回答的问题说得更准确一点。</p>
+</details>
 <h2 id="section">七讲目录</h2>
 <ol>
 <li><a href="lesson-1.html">页面上调好了列，为什么导出的文件还是错的？</a></li>

@@ -4,13 +4,19 @@
 <body><a class="skip" href="#text">跳至正文</a><header class="mast"><a class="brand" href="../">zyxooo Lab</a><nav aria-label="位置"><a href="../#learning">Learn</a><a href="index.html">learn-SDE</a></nav></header>
 <main class="spread"><nav class="rail" aria-label="课程目录"><a href="index.html">七讲目录</a><ol><li><a href="lesson-1.html">一次软件改动是怎样发生的</a></li><li><a href="lesson-2.html" aria-current="page">怎样把需求写到可以动手</a></li><li><a href="lesson-3.html">Coding agent 怎样看见一个项目</a></li><li><a href="lesson-4.html">在已有系统里找到该改的地方</a></li><li><a href="lesson-5.html">怎样和 Agent 一起审改动</a></li><li><a href="lesson-6.html">错误偶尔出现，怎样查下去</a></li><li><a href="lesson-7.html">新版放出去以后，怎样决定下一步</a></li></ol><a href="handbook.html#lesson1">课堂案例</a> · <a href="assignment.html">自选作业</a></nav><details class="picker"><summary>第二讲 · 目录</summary><nav aria-label="切换讲次"><a href="index.html">七讲目录</a><ol><li><a href="lesson-1.html">一次软件改动是怎样发生的</a></li><li><a href="lesson-2.html" aria-current="page">怎样把需求写到可以动手</a></li><li><a href="lesson-3.html">Coding agent 怎样看见一个项目</a></li><li><a href="lesson-4.html">在已有系统里找到该改的地方</a></li><li><a href="lesson-5.html">怎样和 Agent 一起审改动</a></li><li><a href="lesson-6.html">错误偶尔出现，怎样查下去</a></li><li><a href="lesson-7.html">新版放出去以后，怎样决定下一步</a></li></ol><a href="handbook.html#lesson1">课堂案例</a> · <a href="assignment.html">自选作业</a></nav></details><article id="text"><h1 id="section">第二讲 · 怎样把需求写到可以动手</h1>
 <p>运营同事每周都要开一份报名表。她已经能复制题目，最近提了一个小需求：“复制表单时，把收集设置也处理好，别让我每周再检查一遍。”你面前有一张周五 18:00 已经截止的表单。现在是周一上午，如果按下“复制”，副本里的截止时间应该显示什么？</p>
-<p>coding agent 可以很快写出复制日期的代码，也可以很快写出清空日期的代码。两种改动都能通过各自的测试。要让这些速度有意义，得先做一个测试替你做不了的决定。</p>
+<p>Agent 可以为“保留日期”和“清空日期”分别写出会通过的测试。<strong>只有先约定同一张表在同一个时刻复制应得到什么结果，测试才能帮你判断实现是否符合需求。</strong></p>
 <h2 id="section-1">从两张现成的表单开始</h2>
+<p>现在的系统会把截止时间沿用到新草稿里。知道软件今天怎么做，还要问明白运营这次复制表单是为了什么。</p>
+<details class="evidence"><summary>怎样确认现有系统会沿用日期？</summary>
 <p>先别急着写那句给 Agent 的指令。假设在这套教学系统里，你用测试账号各复制了一张表单。第一张有截止日期，复制后题目相同、日期也相同；第二张没有截止日期，副本同样留空。两份副本都处于草稿状态，读者还不能提交。你又请 Agent 指出复制入口怎样构造新表单。它找到了把源表单的截止时间写进副本、并把副本状态设为草稿的两处代码。观察和代码对上了：沿用日期是当下的行为，写代码的人仍不知道那是不是这次要求的行为。</p>
+</details>
 <p>“每周再检查一遍”究竟哪里麻烦？运营同事拿出上周的例子：她把一场旧活动复制为下一场，改了标题就发布，后来才知道报名页一打开就提示“已截止”。负责同一场活动多个分会场的同事却说，所有会场共用同一个截止时间，逐个重填也容易错。至此可以写下一句有用的需求：“复制活动时，减少沿用错误截止时间造成的报名失败。”这句话说明了要解决的事，仍留出了有意义的选择。</p>
 <h2 id="section-2">找一个能让方案分出高下的情形</h2>
 <p>你和同事先讨论两个方向。一个是复制时总清空日期，这让下周活动可以重新设置，却会丢掉仍适用的共同截止时间。另一个是只清空已到期的日期，其余照旧。后者更贴合两个例子，却又引出一个值得追问的边界：如果恰好在截止的那一分钟按下复制，系统会算作有效还是过期？</p>
-<p>这时要找的是产品原有的承诺。在教学示例里，先用测试报名页核对：截止设为 10:00，同一时区的 09:59 可以提交，10:00 再提交则提示已截止。和运营商定后，新规则沿用同一条边界：只有晚于复制时刻的截止时间才保留。这仍是一项产品取舍。一个未来日期也可能不适合下一场活动，运营发布前仍可改动。产品接受这点，是为了保留同场活动分会场复制时的便利。</p>
+<p>运营决定保留仍在将来的截止时间，已经到期的留空。恰好到了截止时刻，也算到期。这样，同场活动的其他分会场可以继续用共同的日期。复制成下一场活动时，运营仍可在发布前调整日期。</p>
+<details class="evidence"><summary>10:00 正好截止，为什么也要清空？</summary>
+<p>先把测试报名页的截止时间设为 10:00。在同一时区，09:59 还可以提交，10:00 再提交就出现“已截止”。运营决定让复制沿用这条已经向报名者生效的边界。</p>
+</details>
 <p>运营从编辑页复制一张表，也会在批量管理页为多个分会场复制表单。她确认两个入口应当遵守同一条规则。把复制时刻固定在活动所在时区的周一 10:00，就能逐行核对：</p>
 <div class="table-scroll" role="region" aria-label="对照表" tabindex="0"><table>
 <thead>

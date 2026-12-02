@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="300" viewBox="0 0 360 300" role="img" aria-labelledby="title desc">
+  <title id="title">37 号表单的名称去了哪里？</title>
+  <desc id="desc">37 号表单的草稿名称为秋季班。保存请求只提交了说明周六上午，没有提交名称。保存响应和重新读取的名称仍为夏季班。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; fill: #173e34; }
+    .place { font-size: 16px; }
+    .value { font-size: 18px; font-weight: 700; }
+    .note { font-size: 16px; fill: #565e59; }
+  </style>
+  <rect width="360" height="300" rx="8" fill="#f7f6ef"/>
+  <text x="18" y="29" font-size="18" font-weight="700">37 号表单 · 同一次改名</text>
+  <path d="M29 54V260" fill="none" stroke="#718d7e" stroke-width="2"/>
+  <circle cx="29" cy="66" r="5" fill="#315c50"/>
+  <text x="48" y="72" class="place">编辑草稿</text>
+  <text x="176" y="72" class="value">名称：秋季班</text>
+
+  <rect x="13" y="91" width="334" height="77" rx="7" fill="#f4e9d4"/>
+  <path d="M29 91V168" fill="none" stroke="#93672e" stroke-width="2" stroke-dasharray="4 4"/>
+  <rect x="23" y="107" width="12" height="12" fill="#8b5824"/>
+  <text x="48" y="120" class="place">发出的请求</text>
+  <text x="176" y="120" class="value" style="fill:#714314">名称：未提交</text>
+  <text x="176" y="148" class="note">说明：周六上午</text>
+
+  <circle cx="29" cy="201" r="5" fill="#315c50"/>
+  <text x="48" y="207" class="place">保存响应</text>
+  <text x="176" y="207" class="value">名称：夏季班</text>
+  <circle cx="29" cy="260" r="5" fill="#315c50"/>
+  <text x="48" y="266" class="place">重新读取 37 号</text>
+  <text x="176" y="266" class="value">名称：夏季班</text>
+</svg>

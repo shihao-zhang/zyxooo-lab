@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="252" viewBox="0 0 360 252" role="img" aria-labelledby="title description" lang="zh-CN">
+  <title id="title">把同一项检查交给已知有错的版本</title>
+  <desc id="description">两个分支的新版都通过。左边的旧版因为要查的错误而失败，这项检查能分辨此例；右边的旧版也通过，这项检查漏掉了已知错误。</desc>
+  <rect x="0.5" y="0.5" width="359" height="251" rx="9" fill="#f5f6ef" stroke="#bccbc2"/>
+  <g font-family="'Microsoft YaHei','PingFang SC',sans-serif" fill="#203c34" text-anchor="middle">
+    <text x="180" y="31" font-size="18" font-weight="bold">新版通过了检查</text>
+    <text x="180" y="56" font-size="15">同一输入、同一项检查，再跑一次旧版</text>
+    <g stroke="#49695e" stroke-width="1.6" fill="none">
+      <path d="M180 69v12H90v15m90-15h90v15"/>
+      <path d="m85 91 5 6 5-6m170 0 5 6 5-6"/>
+    </g>
+    <rect x="10" y="104" width="165" height="118" rx="6" fill="#fff" stroke="#8baca0"/>
+    <rect x="185" y="104" width="165" height="118" rx="6" fill="#fff" stroke="#ac9275"/>
+    <text x="92" y="133" font-size="17" font-weight="bold">旧版因错位而失败</text>
+    <text x="268" y="133" font-size="17" font-weight="bold">旧版也通过</text>
+    <path d="M25 148h135m40 0h135" stroke="#ced6cb"/>
+    <text x="92" y="175" font-size="16">这项检查能分辨</text>
+    <text x="92" y="198" font-size="16">这组输入下的两版。</text>
+    <text x="268" y="175" font-size="16">这项检查漏掉了</text>
+    <text x="268" y="198" font-size="16">已知的错误。</text>
+    <text x="180" y="242" font-size="14">两种结果都还需要核对用户实际拿到的版本。</text>
+  </g>
+</svg>

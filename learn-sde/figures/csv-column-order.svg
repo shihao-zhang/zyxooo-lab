@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 238" width="360" height="238" role="img" aria-labelledby="title desc">
+  <title id="title">列换位时，标题与数据一起移动</title>
+  <desc id="desc">拖动前从左到右是负责人小林、客户名称星舟。拖动后，客户名称和星舟一起移到第一列，负责人和小林一起移到第二列。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M 0 0 L 6 3 L 0 6" fill="none" stroke="#31594d" stroke-width="1.5" />
+    </marker>
+  </defs>
+  <g font-family="'Microsoft YaHei','PingFang SC',sans-serif" fill="#173d34">
+    <text x="6" y="20" font-size="16" font-weight="bold">拖动前的页面</text>
+    <g fill="#f3f5ef" stroke="#819689">
+      <rect x="6" y="30" width="162" height="53" rx="3"/>
+      <rect x="192" y="30" width="162" height="53" rx="3"/>
+      <rect x="6" y="164" width="162" height="58" rx="3"/>
+      <rect x="192" y="164" width="162" height="58" rx="3"/>
+    </g>
+    <g text-anchor="middle">
+      <g font-size="15">
+        <text x="87" y="51">负责人</text><text x="273" y="51">客户名称</text>
+        <text x="87" y="186">客户名称</text><text x="273" y="186">负责人</text>
+      </g>
+      <g font-size="18" font-weight="bold">
+        <text x="87" y="74">小林</text><text x="273" y="74">星舟</text>
+        <text x="87" y="211">星舟</text><text x="273" y="211">小林</text>
+      </g>
+    </g>
+    <path d="M 87 85 C 87 114,273 115,273 155" fill="none" stroke="#31594d" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+    <path d="M 273 85 C 273 114,87 115,87 155" fill="none" stroke="#faf9f5" stroke-width="7"/>
+    <path d="M 273 85 C 273 114,87 115,87 155" fill="none" stroke="#31594d" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="6" y="148" font-size="16" font-weight="bold">拖动后</text>
+  </g>
+</svg>

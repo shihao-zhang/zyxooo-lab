@@ -26,7 +26,10 @@ table { border-collapse:collapse; width:100%; font-size:15px; line-height:1.6; }
 th,td { border-bottom:1px solid var(--rule); padding:.65rem .8rem; text-align:left; vertical-align:top; }
 th { background:#f1f5f3; }
 .table-scroll,pre { max-width:100%; overflow:auto; }
-.table-scroll table { min-width:28rem; }
+article img[src^="figures/"] { display:block; width:min(100%,26rem); height:auto; margin:1.3rem auto; }
+.evidence { margin:1.2rem 0; padding:.6rem 0 .6rem 1rem; border-left:2px solid #bbcdc3; }
+.evidence summary { color:var(--link); }
+.evidence[open] summary { margin-bottom:.5rem; }
 pre,code { background:#f3f5f4; } pre { padding:.8rem; }
 footer,.sources { border-top:1px solid var(--rule); margin-top:2rem; padding-top:1rem; }
 footer nav { display:flex; gap:.5rem 1.2rem; flex-wrap:wrap; font-size:15px; }
@@ -43,5 +46,6 @@ summary { cursor:pointer; font-weight:600; }
   .picker summary { padding:.6rem .2rem; font-size:15px; }
   .picker nav { max-height:65vh; overflow:auto; padding:.25rem 1rem; font-size:16px; }
   h1 { font-size:26px; } h2 { font-size:21px; }
+  th,td { padding:.45rem .35rem; }
   .index { padding-top:1.5rem; }
 }

@@ -2,7 +2,7 @@
 param([Parameter(Mandatory)][string]$SourceRepo)
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
-$rev = 'c20383d08dc4697d2ed858f28505621b7ee552c3'
+$rev = 'ca29755c119d85cce7a266cea2ff85bcc29f4b3e'
 $mediaRev = '13c91992a7224ab3b720077cfb6d0dfebe6fde05'
 $dest = Join-Path (Split-Path $PSScriptRoot -Parent) 'learn-sde'
 function Blob($file) { (git -C $SourceRepo show "${rev}:$file") -join "`n" }
@@ -10,6 +10,11 @@ function Write-Page($file,$html) {
     $path = Join-Path $dest $file
     [void][IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($path))
     [IO.File]::WriteAllText($path, $html + "`n")
+}
+$figures = @(git -C $SourceRepo ls-tree --name-only -r $rev course/figures)
+foreach ($figure in $figures) {
+    if ($figure -notmatch '^course/(figures/[a-z0-9-]+\.svg)$') { throw "Unexpected course asset: $figure" }
+    Write-Page $Matches[1] (Blob $figure)
 }
 $files = @(git -C $SourceRepo ls-tree --name-only -r $rev course | Where-Object { $_ -match '/\d\d-.*\.md$' })
 if ($files.Count -ne 7) { throw 'Expected seven lessons' }

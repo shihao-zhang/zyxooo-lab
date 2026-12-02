@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="258" viewBox="0 0 360 258" role="img" aria-labelledby="retry-title retry-desc">
+  <title id="retry-title">一次点击怎样写入了记录 41 和 42</title>
+  <desc id="retry-desc">练习中，页面点一次保存，服务端先写入 41，首次请求的回信被延迟三秒。两秒后页面自动重发，服务端又写入 42。随后第一次回信才到达页面。</desc>
+  <defs>
+    <marker id="retry-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M1 1 6 4 1 7" fill="none" stroke="#295b60" stroke-width="1.6"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="358" height="256" rx="7" fill="#faf9f5" stroke="#aabbb5"/>
+  <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" fill="#203b39" font-size="16">
+    <text x="14" y="31" font-weight="700">页面</text>
+    <text x="212" y="31" font-weight="700">服务端</text>
+    <path d="M12 44H348" stroke="#aabbb5"/>
+    <g stroke="#295b60" stroke-width="1.8" fill="none" marker-end="url(#retry-arrow)">
+      <path d="M134 79H202"/>
+      <path d="M134 157H202"/>
+      <path d="M202 224H134" stroke-dasharray="4 3"/>
+    </g>
+    <text x="14" y="84">点一次保存</text>
+    <text x="212" y="84" font-weight="700">写入记录 41</text>
+    <text x="212" y="108">首次回信延迟三秒</text>
+    <text x="14" y="139">两秒未收到回信</text>
+    <text x="14" y="162" font-weight="700">自动重发</text>
+    <text x="212" y="162" font-weight="700">写入记录 42</text>
+    <text x="212" y="229">第一次请求的回信</text>
+    <text x="14" y="229">收到首次回信</text>
+  </g>
+</svg>
