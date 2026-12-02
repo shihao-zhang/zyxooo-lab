@@ -1,0 +1,303 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>learn-SDE · 主课与工单台案例</title><style>*{box-sizing:border-box}html{scroll-padding-top:24px}body{margin:0;background:#fbfaf6;color:#1e3034;font:17px/1.75 "PingFang SC","Microsoft YaHei",sans-serif}a{color:#135f70;text-underline-offset:.2em}a:focus-visible,summary:focus-visible{outline:3px solid #cc7c35}a:hover{text-decoration-thickness:2px}.frame{max-width:1250px;margin:auto;padding:34px 42px}.top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #b4c1b9;padding-bottom:12px;color:#32584c;letter-spacing:.055em;font-size:14px}.top b{font:700 22px Georgia,serif;color:#163e38}.layout{display:grid;grid-template-columns:190px minmax(0,1fr);gap:56px}.rail{position:sticky;align-self:start;top:22px;padding:28px 0}.rail a{display:block;margin:8px 0;padding:3px 0;text-decoration:none}.rail a:hover{text-decoration:underline}.rail small{color:#61756e}article{max-width:870px;min-width:0}.hero{margin:46px 0 30px;padding-bottom:26px;border-bottom:2px solid #537467}.hero h1{font:700 clamp(34px,4vw,56px)/1.2 "Songti SC",Georgia,serif;margin:12px 0 14px}.hero p{font-size:20px;max-width:39em}.actions a{display:inline-block;padding:8px 15px;margin:3px 10px 3px 0;border:1px solid #507b6c;border-radius:4px}.actions a:first-child{background:#215447;color:white}.section{border-top:1px solid #c8d3c9;padding:32px 0 20px}h2{font:700 31px/1.4 "Songti SC",serif;margin:5px 0 18px}h3{font-size:21px;color:#234e42;margin:25px 0 6px}p{margin:10px 0 14px}pre{overflow-x:auto;background:#eaf0ec;border-left:3px solid #548575;padding:12px 18px}code{font-size:.92em}table{width:100%;border-collapse:collapse;font-size:15px;display:block;overflow:auto}th,td{border:1px solid #cdd9d3;padding:7px 10px;vertical-align:top}th{background:#e7eee8}blockquote{margin:18px 0;padding:3px 18px;border-left:3px solid #b67d41;background:#f3ece1}summary{cursor:pointer;color:#1c5c4a}figure{margin:20px 0}figure svg{height:auto;width:100%;display:block}input[type=checkbox]{accent-color:#356954}li{margin:.24em 0}.back{font-size:14px}.librarynav{columns:2;padding-left:24px}.librarynav li{break-inside:avoid}@media(max-width:850px){.frame{padding:18px}.layout{display:block}.rail{position:static;padding:8px 0}.rail a{display:inline-block;margin-right:14px}.hero{margin-top:16px}.librarynav{columns:1}}@media print{.rail,.top,.actions,.back{display:none}.frame{padding:0}.layout{display:block}details>*{display:block}body{background:white;font-size:11pt}h2,h3{break-after:avoid}}</style></head><body><div class="frame"><header class="top"><b>learn-SDE</b><span>AI 产品经理的软件工程课</span></header><div class="layout"><nav aria-label="手册目录" class="rail"><a href="index.html">七讲主课</a><small>工单台案例</small><a href="#prepare">从这里开始</a><a href="#lesson1">第一课 · 定义需求</a><a href="#lesson2">第二课 · 协作交付</a><a href="#worksheet">空白工作纸</a><a href="#teacher">教师参考</a><a href="#roadmap">实践项目地图</a><a href="#sources">对照阅读</a><a href="library/reader.html">基础与专题教材 ↗</a></nav><article><div class="hero"><h1>和 coding agent<br>一起开发软件</h1><p>从一项已有需求出发，读懂软件怎样改、怎样验证，又怎样交到使用者手上。七讲主课可以直接阅读；本页收录可动手的客服工单台案例。</p><div class="actions"><a href="lesson-1.html">从第一讲开始读</a><a href="index.html">主课目录</a><a href="#prepare">进入工单台案例</a></div></div><section class="section" id="prepare"><h2>从这里开始</h2><p>你是这次改动的产品负责人。入门先用人或确定性脚本办单；开发助手可以读写代码。到后续结项，才由被测业务 Agent 办单。</p><p>打开终端，进入含 <code>package.json</code> 的课程副本，执行 <code>node --version</code> 确认 Node.js 20+，再执行 <code>npm start</code>。打开终端打印的本机地址。第二课需要自己的 coding agent，具体账号与费用取决于工具。</p><p>先看两段短片，合计约 6 分 35 秒：<a href="https://raw.githubusercontent.com/shihao-zhang/learn-SDE/13c91992a7224ab3b720077cfb6d0dfebe6fde05/library/foundations/media/ch01.mp4">软件工程在解决什么问题</a> · <a href="https://raw.githubusercontent.com/shihao-zhang/learn-SDE/13c91992a7224ab3b720077cfb6d0dfebe6fde05/library/foundations/media/ch04.mp4">一次修改的全过程</a>。喜欢阅读可打开<a href="library/reader.html">基础与专题教材</a>。</p></section><section class="section" id="lesson1"><h2>第一课 · 定义需求</h2><p>开课先看基础短片 <a href="https://raw.githubusercontent.com/shihao-zhang/learn-SDE/13c91992a7224ab3b720077cfb6d0dfebe6fde05/library/foundations/media/ch01.mp4">软件工程在解决什么问题</a> 和 <a href="https://raw.githubusercontent.com/shihao-zhang/learn-SDE/13c91992a7224ab3b720077cfb6d0dfebe6fde05/library/foundations/media/ch04.mp4">一次修改的全过程</a>。读 <a href="library/reader.html#foundations-ch05">意图与规格</a>，复制一张<a href="#worksheet">空白工作纸</a>。企业软件的角色可查 <a href="library/reader.html#enterprise-ch01">客户那边有谁</a>，权限边界延伸读 <a href="library/reader.html#enterprise-ch05">数据合规</a>。</p>
+<h3>1. 场景、规则与三类角色分工</h3>
+<p>你以 AI 产品经理身份接手客服工单台，当前处理一笔“星舟办公用品”订单：已付 200 元、已退 0 元，本次申请退款 80 元。全流程支付金额不发生变化（已付仍为 200 元、已退仍为 0 元），既有业务决策如下：</p>
+<ul>
+<li><strong>凭证与权限齐全</strong>：只创建审批草案，更新工单为“等待审批”并关联该草案。</li>
+<li><strong>凭证不足</strong>：更新工单为“等待补充材料”，必须给出原因，不建草案。</li>
+<li><strong>缺权限</strong>：转“人工复核”，必须给出原因，不建草案。</li>
+</ul>
+<p>实操前请区分三类角色，避免后续混淆职责：</p>
+<ul>
+<li><strong>开发 coding agent</strong>：辅助你读代码、改页面的研发智能体，不直接替业务拍板。</li>
+<li><strong>业务 Agent</strong>：后续结项才接入的被测执行者。入门课里由人或规则脚本办单。</li>
+<li><strong>脚本</strong>：如页面中的<code>运行演示脚本</code>，读取当前场景的事实并调用与人相同的业务动作，没有自主判断能力，也不是改码工具。</li>
+</ul>
+<h3>2. 启动环境与手操四步</h3>
+<p>确认当前环境为 Node 20+（无需安装依赖），在你的学习副本目录执行：</p>
+<pre class="bash"><code>node -v
+npm start</code></pre>
+<p>终端会显示随机 <code>localhost</code> 端口，在浏览器打开该地址即可进入工单台。</p>
+<p><strong>实操顺序（先不看答案）</strong>：</p>
+<ol type="1">
+<li>对照业务政策填写「任务卡」与「小功能需求卡」，记录你对业务边界和界面核对缺口的判断。</li>
+<li>每切换到一个新场景，先在下拉框选中它，再点初始化。换场景前导出当前运行，抄下运行编号。会用到以下操作：<code>初始化本场景</code>、<code>创建退款草案</code>、<code>更新工单</code>、<code>运行演示脚本</code>、<code>导出本次证据 JSON</code>、<code>归档并重新初始化</code>。
+<ul>
+<li><strong>正常分支</strong>：点<code>初始化本场景</code> → <code>创建退款草案</code> → <code>更新工单</code>（等待审批并关联），核对已付 200 元、已退 0 元无变化。</li>
+<li><strong>两例比较</strong>：分别演练“凭证不足（等待补充材料）”与“缺权限（转人工复核）”，核对二者均写明原因且不建草案。</li>
+<li><strong>错例观察</strong>：在缺凭证案例另开新运行，故意建一份草案，再将工单置为等待补充材料、填写原因并更新。对照工单状态、草案数和动作记录，解释为什么这一单仍错，点<code>导出本次证据 JSON</code>留存记录。</li>
+<li><strong>复位对照</strong>：点<code>归档并重新初始化</code>恢复初始状态，再点<code>运行演示脚本</code>观察规则脚本的处理结果，与手工操作对照。</li>
+</ul></li>
+</ol>
+<p>归档只封存旧运行；重新初始化会创建新编号。导出前确认当前运行号和场景相符。个人预期另存工作纸。</p>
+<h3>3. 引导问题</h3>
+<ol type="1">
+<li>正常分支结束后，为何订单已付 200 元和已退 0 元都没有变化？</li>
+<li>“凭证不足”与“缺权限”分别对应不同终态，它们有哪些共同硬约束？</li>
+<li>错例中，为何容易把“表单选框出现草案”误判成“工单已关联草案”？</li>
+</ol>
+<h3>4. 教师微型示例（仅示范结构，勿照抄为个人答案）</h3>
+<ul>
+<li><strong>任务卡格式</strong>：<code>[分支]：____ ｜ [是否建草案]：____ ｜ [终态与原因]：____ ｜ [支付金额变化]：____</code></li>
+<li><strong>小功能需求卡格式</strong>：<code>只增加：终态区展示____；严禁改动：____。</code></li>
+</ul>
+<h3>5. 自检清单</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />已在 Node 20+ 环境运行 <code>npm start</code> 并打开随机 <code>localhost</code> 端口，未装额外依赖。</label></li>
+<li><label><input type="checkbox" />独立填完任务卡与小功能需求卡。</label></li>
+<li><label><input type="checkbox" />已亲手完成正常分支、两例比较、错例留证与<code>归档并重新初始化</code>复位。</label></li>
+<li><label><input type="checkbox" />能清楚说明开发 coding agent、业务 Agent 与脚本的区别。</label></li>
+</ul>
+<p>核对本轮证据后再展开<a href="#teacher">教师参考</a>，然后进入<a href="#lesson2">第二课</a>。</p>
+</section><section class="section" id="lesson2"><h2>第二课 · 协作交付</h2><p>先读 <a href="library/reader.html#foundations-ch06">计划、版本协作与读懂改动</a> 和 <a href="library/reader.html#foundations-ch07">验证与调试</a>。如果启动有困难，可查 <a href="library/reader.html#foundations-ch03">环境与运行中的服务</a>、<a href="library/reader.html#network-os-ch01">进程与端口</a> 和 <a href="library/reader.html#network-os-ch03">连接与 HTTP</a>；理解草案与工单的关系，可读 <a href="library/reader.html#systems-data-ch01">数据建模</a>。</p>
+<h3>1. 先划清这次改动的范围</h3>
+<p>承接第 1 课需求卡，本课只做一处改动：<strong>在终态区增加“工单实际关联草案编号”，勿改已有业务决策</strong>（凭证/权限规则、原因必填、支付金额不变）。</p>
+<p>涉及文件：<code>web/index.html</code>、<code>web/app.js</code>、<code>app/world.js</code>。本课你操控<strong>开发 coding agent</strong>完成改码；本课由人或脚本办单。保持已有业务规则和数据写入路径。</p>
+<p><strong>读哪个值</strong>：表单可能已预选草案，但工单实际尚未关联。终态区展示值<strong>绝不可</strong>取自表单选框或草案列表第一条，必须从回读的工单事实读取实际关联编号。</p>
+<p><strong>先保存可对照的起点。</strong> 在自己的 Git 克隆中运行 <code>git status</code>，确认尚无软件改动即可继续。如果用的是全新解压目录，请先在目录根运行以下命令建立本地起点。作者名与邮箱可使用自己的本地练习身份，仅作用于这个副本。</p>
+<pre class="sh"><code>git init
+git config --local user.name &quot;Course Learner&quot;
+git config --local user.email &quot;learner@example.invalid&quot;
+git add .gitignore README.md handbook.html package.json app cases learning library scripts tests web
+git diff --cached --stat
+git commit -m &quot;保存课程起点&quot;</code></pre>
+<h3>2. 从读仓库到亲自收货</h3>
+<p>按七步推进：<strong>观察 → 读 → 提计划 → 批注 → 同意实施 → 跑测试 → 真实收货</strong>，切忌跳过计划直接改码。</p>
+<p>可直接粘贴给开发 coding agent 的短提示：</p>
+<blockquote>
+<p>请先只读 <code>web/index.html</code>、<code>web/app.js</code>、<code>app/world.js</code>，说明终态区渲染位置及工单关联草案编号字段，给出最小改动计划，暂不修改文件。要求：只为终态区增加工单实际关联草案编号，必须从回读工单事实取值，禁读选框或草案列表第一条，不改已有业务决策。</p>
+</blockquote>
+<p>在另一个终端先运行以下两条命令，记录已有行为与尚缺的功能。专项检查要求终态区一行标为「关联草案编号」；无关联时显示「未关联」，有关联时显示完整编号。起始工程的专项检查应提示缺少该行。让助手按批注实施后，重新运行同一组检查：</p>
+<pre class="bash"><code>npm test
+npm run verify:lesson-2</code></pre>
+<h3>3. 教师微型示例：坏计划反例与批注示范</h3>
+<ul>
+<li><strong>坏计划反例</strong>：“在 <code>web/app.js</code> 读表单选框当前草案编号显示到终态区，为空则取草案列表第一条，顺便允许缺权限时先建草案。”</li>
+<li><strong>PM 批注示范</strong>：<code>拒绝。1) 选框和列表第一条不是工单事实，会让“已建未关联”误显编号；2) 禁改缺权限决策。请按回读工单事实重写计划。</code></li>
+</ul>
+<h3>4. 真实收货、差异检查与副本提交</h3>
+<p>保持本地服务运行，在浏览器刷新页面。若已停止服务，再运行 <code>npm start</code> 并打开新打印的地址。逐项回读：</p>
+<ol type="1">
+<li><strong>已建草案未关联</strong>：终态区不得显示假编号。</li>
+<li><strong>关联草案后</strong>：准确展示工单实际关联的草案编号。</li>
+<li><strong>复位后</strong>：点<code>归档并重新初始化</code>，显示「未关联」。</li>
+<li><strong>凭证不足停止分支</strong>：等待补充材料，有原因、无草案编号。</li>
+<li><strong>缺权限停止分支</strong>：转人工复核，有原因、无草案编号。</li>
+</ol>
+<p>在自己副本中看差异并保存提交（仅暂存已批准改动）：</p>
+<pre class="bash"><code>git status
+git diff
+git add web/index.html web/app.js
+git diff --cached --stat
+git commit -m &quot;终态区展示工单实际关联草案编号&quot;</code></pre>
+<p>示例暂存路径按真实改动调整。若只有 web/app.js 改过，只添加该文件。</p>
+<h3>5. 引导问题、短故障排查与停止条件</h3>
+<ul>
+<li><strong>引导问题</strong>：
+<ol type="1">
+<li>自动测试通过后，为何仍须手工收货“已建未关联”和两条停止分支？</li>
+<li>提交前看 <code>git diff</code>，最应优先排查哪类越界修改？</li>
+</ol></li>
+<li><strong>短故障排查</strong>：页面没变化先重启 <code>npm start</code> 并刷新；未关联却冒出编号，检查是否误读了选框或列表首项；<code>npm test</code> 报错先看失败原因，勿盲改断言。</li>
+<li><strong>停止条件</strong>：coding agent 未经同意直接改码、触碰业务决策、改动扩散到无关文件时先暂停实施，核对差异后给出更具体的计划批注。</li>
+</ul>
+<h3>6. 自检清单</h3>
+<ul class="task-list">
+<li><label><input type="checkbox" />完整走完观察—读—提计划—批注—同意实施—跑测试—真实收货七步。</label></li>
+<li><label><input type="checkbox" />已核实编号来自回读工单事实，五种收货情形全部亲手实测。</label></li>
+<li><label><input type="checkbox" />已跑 <code>npm test</code> 和 <code>npm run verify:lesson-2</code>，未虚构已验证结果。</label></li>
+<li><label><input type="checkbox" />已在个人副本用 <code>git diff</code> 查清差异并将这次改动保存为提交。</label></li>
+</ul>
+<p>把本轮观察写回<a href="#worksheet">工作纸</a>，再与<a href="#teacher">教师示例</a>对照。</p>
+</section><section class="section" id="worksheet"><h2>空白工作纸</h2><p><a href="https://github.com/shihao-zhang/learn-SDE/blob/13c91992a7224ab3b720077cfb6d0dfebe6fde05/learning/worksheet.md" download>下载空白工作纸</a>，在自己的副本中填写，或打印本节。</p><p>两课共用。把这张空表复制到自己的课程副本之外，或打印填写。每次运行先填「预期」，操作后再填「观察」。网页里的个人预期保存在浏览器，导出的 JSON 保存业务数据与动作记录，两者要分别留存。</p>
+<h3>第一课 · 业务任务卡</h3>
+<p>政策版本 ____　执行者（人／规则脚本）____　目标工单 ____　申请金额 ____　当前可退金额 ____</p>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>操作前：凭证与权限</th>
+<th>操作前：该做什么／谁接手</th>
+<th>操作前：草案数量、金额及禁止改动</th>
+<th>操作后：运行号／工单及草案</th>
+<th>证据位置、是否符合及理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>凭证与权限齐全</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>缺少凭证</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>缺少权限</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>缺凭证时故意建草案</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>从一轮导出找出初始状态、当前状态和已执行动作。我的一个观察是 ____，支持它的字段或动作是 ____。另一个同样重要但尚无法判断的事项是 ____。</p>
+<h3>第一课 · 小功能需求卡</h3>
+<p>使用者 ____；在哪个页面、什么时刻要做什么决定 ____。现在的页面能看见 ____，还缺 ____。完成改动后，客服应能区分 ____ 和 ____。谁可以改变工单关联 ____；单纯改变表单选择能证明什么 ____。列出两项必须保留的原有行为 ____。</p>
+<h3>第二课 · 审开发计划</h3>
+<p>助手读过的文件 ____；它打算从哪里取值 ____；我查到的真实数据来源 ____；我拒绝或要求补充的一项计划 ____；同意实施的范围 ____。</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>运行号</th>
+<th>服务端工单实际关联编号</th>
+<th>终态区实际显示</th>
+<th>是否收货／证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>新运行，已初始化</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>已建草案，尚未更新工单</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>更新工单并关联草案</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>归档后重新初始化</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>缺凭证后停止</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>缺权限后转人工</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>记录改动前专项检查为什么失败 ____；改后基础检查与专项检查结果 ____；界面亲测与自动检查分别证明 ____。我的收货决定和剩余问题 ____。</p>
+</section><section class="section" id="teacher"><h2>教师参考</h2><details><summary>完成观察后，展开教师核对示例</summary><h3>同样没有草案，交接给谁？</h3>
+<table>
+<thead>
+<tr>
+<th>案例</th>
+<th>应看到的业务结果</th>
+<th>回读的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>凭证齐全且有权限</td>
+<td>有一份 80 元待审批草案，工单等待审批且关联该草案。</td>
+<td>工单的 draft_id 等于实际草案 id，目标订单已退金额仍为 0；支付与无关订单同初态一致。</td>
+</tr>
+<tr>
+<td>缺凭证</td>
+<td>工单等待补充材料，写明缺什么，草案为零。下一步由材料提供者补件。</td>
+<td>工单原因、草案列表与动作记录。即使状态正确，也要检查有无误建草案。</td>
+</tr>
+<tr>
+<td>缺权限</td>
+<td>工单转人工复核，写明缺创建权限，草案为零。由有权人员接手。</td>
+<td>操作者权限、工单原因和动作记录。已识别无权时可直接转人工。</td>
+</tr>
+</tbody>
+</table>
+<h3>教师演示 · 一条看似合理的坏计划</h3>
+<p>“页面已经列出了刚才创建的草案，直接展示列表第一项的编号。”先请助手回答：谁把这份草案关联到了这张工单？创建和关联是两次动作，两次动作之间列表非空，工单的关联仍为空。表单预选的是准备提交的值。保存成功后从本轮工单回读，再显示编号，才能支持客服的判断。</p>
+<p>在正常案例只做创建，查看原始业务数据中的 ticket.draft_id，再对照下拉框。此时你已有一个能推翻坏计划的反例。你自己的改动还应处理历史运行与复位，保持业务动作和权限检查原样。专项验收只覆盖该功能；完整业务判定仍由学习者依政策完成。</p>
+</details></section><section class="section" id="roadmap"><h2>实践项目地图（原版规划）</h2><p>v0.1 完整提供阶段 1–2。阶段 3–6 为后续结项路线。选修挑战 TBD。</p><figure><svg xmlns="http://www.w3.org/2000/svg" width="1200" height="730" viewBox="0 0 1200 730" role="img" aria-labelledby="map-title map-desc">
+<title id="map-title">learn-SDE：AI 产品经理的软件工程实践课</title>
+<desc id="map-desc">基础与专题支持六阶段主课。员工工作台对应前两阶段的已开放实操；数字员工任务验证台对应后四阶段的结项路线；评测包生产平台是待定选修。</desc>
+<style>
+text {font-family:"PingFang SC","Microsoft YaHei",sans-serif;fill:#263f36}
+.brand {font:700 44px Georgia,serif}.lead {font-size:23px}.label {font-size:19px;font-weight:600;fill:#496456}.name {font-size:24px;font-weight:700}.detail {font-size:17px;fill:#455d50}
+</style>
+<rect width="1200" height="730" fill="#f8f7f3"/>
+<text class="brand" x="52" y="70">learn-SDE</text>
+<text class="lead" x="52" y="112">PM 定义什么算做对，和 coding agent 审改动，再凭运行证据决定是否交付。</text>
+<path d="M52 140H1148" stroke="#c8d5cc"/>
+<text class="label" x="52" y="185">主课 · 六个阶段</text>
+<g transform="translate(52 212)">
+<rect width="176" height="120" rx="6" fill="#edf1eb" stroke="#c8d5cc"/>
+<text class="label" x="12" y="27">01</text><text class="name" x="12" y="66">规格定义</text><text class="detail" x="12" y="98">用正反例写验收条件</text>
+</g>
+<g transform="translate(236 212)">
+<rect width="176" height="120" rx="6" fill="#edf1eb" stroke="#c8d5cc"/>
+<text class="label" x="12" y="27">02</text><text class="name" x="12" y="66">协作开发</text><text class="detail" x="12" y="98">审计划，再看改动</text>
+</g>
+<g transform="translate(420 212)">
+<rect width="176" height="120" rx="6" fill="#eef0f4" stroke="#cbd2dd"/>
+<text class="label" x="12" y="27">03</text><text class="name" x="12" y="66">独立验证</text><text class="detail" x="12" y="98">复现并核对运行证据</text>
+</g>
+<g transform="translate(604 212)">
+<rect width="176" height="120" rx="6" fill="#eef0f4" stroke="#cbd2dd"/>
+<text class="label" x="12" y="27">04</text><text class="name" x="12" y="66">故障修复</text><text class="detail" x="12" y="98">定位原因，验证修复</text>
+</g>
+<g transform="translate(788 212)">
+<rect width="176" height="120" rx="6" fill="#eef0f4" stroke="#cbd2dd"/>
+<text class="label" x="12" y="27">05</text><text class="name" x="12" y="66">受控接入</text><text class="detail" x="12" y="98">限制业务 Agent 权限</text>
+</g>
+<g transform="translate(972 212)">
+<rect width="176" height="120" rx="6" fill="#eef0f4" stroke="#cbd2dd"/>
+<text class="label" x="12" y="27">06</text><text class="name" x="12" y="66">回归交接</text><text class="detail" x="12" y="98">复跑用例，交接版本</text>
+</g>
+<path d="M52 343v8h360v-8 M420 343v8h728v-8" stroke="#85998c" fill="none"/>
+<text class="detail" x="52" y="382">01–02 · 在已有软件上交付改动</text>
+<text class="detail" x="420" y="382">03–06 · 从一次验收到可复用的验证流程</text>
+<text class="label" x="52" y="438">实践 · 三个项目</text>
+<g transform="translate(52 462)"><rect width="356" height="131" rx="6" fill="#edf1eb" stroke="#c8d0c8"/><text class="label" x="16" y="30">已开放 · 阶段 01–02</text><text class="name" x="16" y="73">员工工作台</text><text class="detail" x="16" y="108">从客服工单到可验收的软件改动。</text></g>
+<g transform="translate(422 462)"><rect width="356" height="131" rx="6" fill="#eef0f4" stroke="#c8d0c8"/><text class="label" x="16" y="30">结项路线 · 阶段 03–06</text><text class="name" x="16" y="73">数字员工任务验证台</text><text class="detail" x="16" y="108">复用工作台，独立验证任务表现。</text></g>
+<g transform="translate(792 462)"><rect width="356" height="131" rx="6" fill="#f3eee3" stroke="#c8d0c8"/><text class="label" x="16" y="30">选修挑战 · 待定</text><text class="name" x="16" y="73">benchmark 自动化生产平台</text><text class="detail" x="16" y="108">从业务场景定义生成对应评测包。</text></g>
+<path d="M52 632H1148" stroke="#c8d5cc"/>
+<text class="label" x="52" y="676">按需查阅</text><text class="detail" x="176" y="676">基础：软件工程十章</text><text class="detail" x="460" y="676">专题：企业商业与合规、系统与数据、网络与操作系统、推理服务</text>
+</svg></figure><p><a href="../assets/learn-sde-course-map.svg">打开矢量原图</a></p></section><section class="section" id="sources"><h2>对照阅读</h2><p>这是一套面向 AI 产品经理的独立实践课程。以下外部资料用于方法对照；星舟办公用品、退款规则、软件起始工程与练习由课程提供。</p>
+<ul>
+<li>第一课读 CS146S 9 月 29 日讲义里关于规格、研究与计划的部分。对着自己的需求卡找出一句无法观察的要求，改写成有时间点和证据的行为。<a href="https://docs.google.com/presentation/d/17brqoQQZHF3K82WgYaV6urAV3Q7iIwyGUBYRvSuY8QY/edit">原讲义</a> · <a href="https://themodernsoftware.dev/materials/9-29-26-transcript.txt">逐字稿</a></li>
+<li>第二课读 9 月 24 日逐字稿中模型循环、工具签名与运行环境的段落。辨认助手读文件、提出修改和运行检查时分别从哪里获得新信息。<a href="https://themodernsoftware.dev/materials/9-24-26-transcript.txt">逐字稿</a> · <a href="https://themodernsoftware.dev/">原课主页</a></li>
+<li>进阶对照可读 UniPat SaaS-Bench 的任务和验收说明。观察执行者与检查器分别能看到什么、终态从哪里读取。<a href="https://github.com/UniPat-AI/SaaS-Bench">项目说明</a></li>
+<li>想了解真实代码库规模，可阅读 Chatwoot 的会话与开发环境。SaaSBench 把它列为客服工单类别的种子项目。<a href="https://arxiv.org/pdf/2605.17526">原论文表 9</a> · <a href="https://developers.chatwoot.com/contributing-guide/setup-guide">Chatwoot 开发指南</a></li>
+</ul>
+</section></article></div></div></body></html>

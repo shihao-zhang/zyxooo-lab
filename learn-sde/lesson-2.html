@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第二讲 · 怎样把需求写到可以动手 · learn-SDE · zyxooo Lab</title><link rel="stylesheet" href="course.css"></head>
+<body><a class="skip" href="#text">跳至正文</a><header class="mast"><a class="brand" href="../">zyxooo Lab</a><nav aria-label="位置"><a href="../#learning">Learn</a><a href="index.html">learn-SDE</a></nav></header>
+<main class="spread"><nav class="rail" aria-label="课程目录"><a href="index.html">七讲目录</a><ol><li><a href="lesson-1.html">一次软件改动是怎样发生的</a></li><li><a href="lesson-2.html" aria-current="page">怎样把需求写到可以动手</a></li><li><a href="lesson-3.html">Coding agent 怎样看见一个项目</a></li><li><a href="lesson-4.html">在已有系统里找到该改的地方</a></li><li><a href="lesson-5.html">怎样和 Agent 一起审改动</a></li><li><a href="lesson-6.html">错误偶尔出现，怎样查下去</a></li><li><a href="lesson-7.html">新版放出去以后，怎样决定下一步</a></li></ol><a href="handbook.html#lesson1">课堂案例</a> · <a href="assignment.html">自选作业</a></nav><details class="picker"><summary>第二讲 · 目录</summary><nav aria-label="切换讲次"><a href="index.html">七讲目录</a><ol><li><a href="lesson-1.html">一次软件改动是怎样发生的</a></li><li><a href="lesson-2.html" aria-current="page">怎样把需求写到可以动手</a></li><li><a href="lesson-3.html">Coding agent 怎样看见一个项目</a></li><li><a href="lesson-4.html">在已有系统里找到该改的地方</a></li><li><a href="lesson-5.html">怎样和 Agent 一起审改动</a></li><li><a href="lesson-6.html">错误偶尔出现，怎样查下去</a></li><li><a href="lesson-7.html">新版放出去以后，怎样决定下一步</a></li></ol><a href="handbook.html#lesson1">课堂案例</a> · <a href="assignment.html">自选作业</a></nav></details><article id="text"><h1 id="section">第二讲 · 怎样把需求写到可以动手</h1>
+<p>运营同事每周都要开一份报名表。她已经能复制题目，最近提了一个小需求：“复制表单时，把收集设置也处理好，别让我每周再检查一遍。”你面前有一张周五 18:00 已经截止的表单。现在是周一上午，如果按下“复制”，副本里的截止时间应该显示什么？</p>
+<p>coding agent 可以很快写出复制日期的代码，也可以很快写出清空日期的代码。两种改动都能通过各自的测试。要让这些速度有意义，得先做一个测试替你做不了的决定。</p>
+<h2 id="section-1">从两张现成的表单开始</h2>
+<p>先别急着写那句给 Agent 的指令。假设在这套教学系统里，你用测试账号各复制了一张表单。第一张有截止日期，复制后题目相同、日期也相同；第二张没有截止日期，副本同样留空。两份副本都处于草稿状态，读者还不能提交。你又请 Agent 指出复制入口怎样构造新表单。它找到了把源表单的截止时间写进副本、并把副本状态设为草稿的两处代码。观察和代码对上了：沿用日期是当下的行为，写代码的人仍不知道那是不是这次要求的行为。</p>
+<p>“每周再检查一遍”究竟哪里麻烦？运营同事拿出上周的例子：她把一场旧活动复制为下一场，改了标题就发布，后来才知道报名页一打开就提示“已截止”。负责同一场活动多个分会场的同事却说，所有会场共用同一个截止时间，逐个重填也容易错。至此可以写下一句有用的需求：“复制活动时，减少沿用错误截止时间造成的报名失败。”这句话说明了要解决的事，仍留出了有意义的选择。</p>
+<h2 id="section-2">找一个能让方案分出高下的情形</h2>
+<p>你和同事先讨论两个方向。一个是复制时总清空日期，这让下周活动可以重新设置，却会丢掉仍适用的共同截止时间。另一个是只清空已到期的日期，其余照旧。后者更贴合两个例子，却又引出一个值得追问的边界：如果恰好在截止的那一分钟按下复制，系统会算作有效还是过期？</p>
+<p>这时要找的是产品原有的承诺。在教学示例里，先用测试报名页核对：截止设为 10:00，同一时区的 09:59 可以提交，10:00 再提交则提示已截止。和运营商定后，新规则沿用同一条边界：只有晚于复制时刻的截止时间才保留。这仍是一项产品取舍。一个未来日期也可能不适合下一场活动，运营发布前仍可改动。产品接受这点，是为了保留同场活动分会场复制时的便利。</p>
+<p>运营从编辑页复制一张表，也会在批量管理页为多个分会场复制表单。她确认两个入口应当遵守同一条规则。把复制时刻固定在活动所在时区的周一 10:00，就能逐行核对：</p>
+<div class="table-scroll" role="region" aria-label="对照表" tabindex="0"><table>
+<thead>
+<tr>
+<th>原表单的截止时间</th>
+<th>点复制后，草稿里的截止时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上周五 18:00</td>
+<td>留空</td>
+</tr>
+<tr>
+<td>今天 10:00</td>
+<td>留空</td>
+</tr>
+<tr>
+<td>今天 10:01</td>
+<td>保留今天 10:01</td>
+</tr>
+<tr>
+<td>原来就留空</td>
+<td>仍为空</td>
+</tr>
+</tbody>
+</table></div>
+<p>从任一入口复制，上表规定的日期都只写入<strong>新建的草稿</strong>。再打开源表单，截止时间和状态都应照旧。如果复制一张已发布的表之后，副本的日期清空了，源表单的日期也被清空了，这次修改仍然有错。</p>
+<h2 id="section-3">产品规则定下以后，才好比实现</h2>
+<p>同一条规则得在哪儿实现？Agent 沿两个入口往下读，发现它们最终都调用一个创建副本的函数。只改编辑页，那里试完上表四行全对，批量管理页却仍会把旧日期带进副本。在共用函数里处理日期，两个入口都能用上，也要看看还有谁会受影响。</p>
+<p>请 Agent 列出当前版本中这个函数的调用位置，核对定时任务或导入流程是否也经过这里。交给开发者时，附上那张表、要覆盖的两个入口，以及源表单要保留的状态。改哪里有代码依据，改完去哪里验也随之清楚。</p>
+<p>判断一份规格是否够用，可以试着把它交给一个没参加讨论的人：只给他两张表单、一个固定时刻和这几句话，他能预测两个副本应该是什么样，还能指出原表单上哪件事要保持原样吗？如果只能靠回忆会议里的口头约定补全，最应该继续修改的就是规格本身。</p>
+<p><strong>与原课的关系</strong>　CS146S 的 9 月 29 日课先调查代码库，再围绕给定功能比较实现方案。上文把产品规则的取舍放在实现选择之前；报名表的规则和数据由本课构造。<a href="https://themodernsoftware.dev/materials/9-29-26-transcript.txt">9 月 29 日逐字稿</a></p>
+<p id="reading" tabindex="-1"><strong>延伸阅读</strong>　<a href="library/reader.html#foundations-ch05">意图与规格</a></p>
+<footer><nav aria-label="接着读"><a href="index.html">七讲目录</a> <a href="lesson-1.html">上一讲 · 一次软件改动是怎样发生的</a> <a href="lesson-3.html">下一讲 · Coding agent 怎样看见一个项目</a></nav></footer></article></main></body></html>

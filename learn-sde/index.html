@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>和 coding agent 一起开发软件 · learn-SDE · zyxooo Lab</title><link rel="stylesheet" href="course.css"></head>
+<body><a class="skip" href="#text">跳至正文</a><header class="mast"><a class="brand" href="../">zyxooo Lab</a><nav aria-label="位置"><a href="../#learning">Learn</a><a href="index.html">learn-SDE</a></nav></header>
+<main class="index"><article id="text"><h1 id="learn-sde-coding-agent">learn-SDE · 和 coding agent 一起开发软件</h1>
+<p>你已经能用 coding agent 把项目跑起来。现在运营同事告诉你，页面上调好的列，导出后又乱了。Agent 说“已修复，测试全部通过”。你现在能请她再试一次吗？</p>
+<p>这门课从一个已有需求出发，跟着一次改动走过规格、代码、测试和发布。七讲都可以直接读。</p>
+<p><strong><a href="lesson-1.html">从第一讲开始读</a></strong>。</p>
+<h2 id="section">七讲目录</h2>
+<ol>
+<li><a href="lesson-1.html">页面上调好了列，为什么导出的文件还是错的？</a></li>
+<li><a href="lesson-2.html">复制一张已经截止的表单，新表还要保留日期吗？</a></li>
+<li><a href="lesson-3.html">昨天跑通过的测试，为什么今天的 Agent 找不到？</a></li>
+<li><a href="lesson-4.html">页面说“已保存”，为什么重新打开还是旧名称？</a></li>
+<li><a href="lesson-5.html">团队成员能读文档了，为什么这次改动还得返工？</a></li>
+<li><a href="lesson-6.html">明明只点了一次保存，为什么会多一条记录？</a></li>
+<li><a href="lesson-7.html">整体成功率接近 99%，为什么还要暂停扩大开放？</a></li>
+</ol>
+<h2 id="section-1">课后选读</h2>
+<ul>
+<li><a href="handbook.html#lesson1">课堂案例：客服工单台</a> · 从给定的工程看一次完整示范。</li>
+<li><a href="assignment.html">自选作业：在已有软件里做一次小改动</a></li>
+<li><a href="library/reader.html#index">专题教材</a> · 按主题查阅软件工程概念。</li>
+</ul>
+<details class="sources"><summary>课程来源与 Stanford CS146S</summary>
+<p>Stanford CS146S 面向已有编程基础的学生，关心人怎样和 AI 一起构建、测试和改进软件，以及何时可以信任结果。本课面向产品经理，自行选择了按软件改动组织的七讲顺序。<a href="https://bulletin.stanford.edu/courses/cs-146s">Stanford 课程说明</a> · <a href="https://themodernsoftware.dev/">2026 秋季课站，讲次见 Syllabus</a></p>
+<div class="table-scroll" role="region" aria-label="对照表" tabindex="0"><table>
+<thead>
+<tr>
+<th>对应主课</th>
+<th>借鉴的范围</th>
+<th>原课内容与本课的处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第 1 讲</td>
+<td>课程目标；本课编写</td>
+<td>用一次完整改动解释“为什么可以相信这项交付”。导出示例和讲述顺序由本课编写。<a href="https://themodernsoftware.dev/">原课目标</a></td>
+</tr>
+<tr>
+<td>第 2 讲</td>
+<td>部分借鉴</td>
+<td>9 月 29 日的 propose 是在研究代码后比较同一功能的实现方案。本课先补上 PM 的工作：决定副本沿用哪条产品规则，再带着已定规格讨论实现。<a href="https://themodernsoftware.dev/materials/9-29-26-transcript.txt">9 月 29 日逐字稿</a></td>
+</tr>
+<tr>
+<td>第 3 讲</td>
+<td>具体讲次与作业</td>
+<td>9 月 24 日介绍 coding agent 的工作方式，10 月 13 日讨论仓库指令与工具配置。第四周作业要求为陌生仓库编写项目说明，并观察 Agent 做任务时是否用得上。本课借此解释上下文怎样获得和保留。<a href="https://themodernsoftware.dev/materials/9-24-26-transcript.txt">9 月 24 日逐字稿</a> · <a href="https://docs.google.com/presentation/d/152VaUifBKH4T6hxd6fCKKM9kJTSAuBmkF8zSYwuTYAo/edit">10 月 13 日课件，仅核对课表主题</a> · <a href="https://github.com/mihail911/modern-software-dev-assignments/blob/master/week4/assignment.md">第四周作业</a></td>
+</tr>
+<tr>
+<td>第 4 讲</td>
+<td>部分借鉴</td>
+<td>10 月 20 日讲仓库怎样为 Agent 做好准备。第四周作业有一步是查清仓库怎样构建、测试和运行。本课借用这一步探索陌生仓库的方法，追查保存故障的内容另行编写。<a href="https://docs.google.com/presentation/d/1yCxocmUrGIN7IrC42WB6NW08PtYYFLe1ombDj3Ay6_8/edit">10 月 20 日课件，仅核对课表主题</a> · <a href="https://github.com/mihail911/modern-software-dev-assignments/blob/master/week4/assignment.md">公开作业</a></td>
+</tr>
+<tr>
+<td>第 5 讲</td>
+<td>课表主题；本课编写</td>
+<td>10 月 27 日课表列有 Agent 代码评审。本课加入共享文档的权限变化，说明一次功能修复怎样在其他访问路径上引入问题。<a href="https://docs.google.com/presentation/d/1u8WYtFj0O9yc4H4JX9D4URYKhDzvrAGKLzn38DXSrak/edit">10 月 27 日课件，仅核对课表主题</a> · <a href="library/reader.html#foundations-ch10">已有安全讲义</a></td>
+</tr>
+<tr>
+<td>第 6、7 讲</td>
+<td>课程目标；本课编写</td>
+<td>自动测试与部署属于原课公开目标。偶发故障如何复现、怎样观察分批发布以及何时回退，按本课读者的需要组织，可对照已有工程教材阅读。<a href="https://themodernsoftware.dev/">原课目标</a> · <a href="library/reader.html#index">已有工程基础教材</a></td>
+</tr>
+</tbody>
+</table></div>
+</details></article></main></body></html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第七讲 · 新版放出去以后，怎样决定下一步 · learn-SDE · zyxooo Lab</title><link rel="stylesheet" href="course.css"></head>
+<body><a class="skip" href="#text">跳至正文</a><header class="mast"><a class="brand" href="../">zyxooo Lab</a><nav aria-label="位置"><a href="../#learning">Learn</a><a href="index.html">learn-SDE</a></nav></header>
+<main class="spread"><nav class="rail" aria-label="课程目录"><a href="index.html">七讲目录</a><ol><li><a href="lesson-1.html">一次软件改动是怎样发生的</a></li><li><a href="lesson-2.html">怎样把需求写到可以动手</a></li><li><a href="lesson-3.html">Coding agent 怎样看见一个项目</a></li><li><a href="lesson-4.html">在已有系统里找到该改的地方</a></li><li><a href="lesson-5.html">怎样和 Agent 一起审改动</a></li><li><a href="lesson-6.html">错误偶尔出现，怎样查下去</a></li><li><a href="lesson-7.html" aria-current="page">新版放出去以后，怎样决定下一步</a></li></ol><a href="handbook.html#lesson1">课堂案例</a> · <a href="assignment.html">自选作业</a></nav><details class="picker"><summary>第七讲 · 目录</summary><nav aria-label="切换讲次"><a href="index.html">七讲目录</a><ol><li><a href="lesson-1.html">一次软件改动是怎样发生的</a></li><li><a href="lesson-2.html">怎样把需求写到可以动手</a></li><li><a href="lesson-3.html">Coding agent 怎样看见一个项目</a></li><li><a href="lesson-4.html">在已有系统里找到该改的地方</a></li><li><a href="lesson-5.html">怎样和 Agent 一起审改动</a></li><li><a href="lesson-6.html">错误偶尔出现，怎样查下去</a></li><li><a href="lesson-7.html" aria-current="page">新版放出去以后，怎样决定下一步</a></li></ol><a href="handbook.html#lesson1">课堂案例</a> · <a href="assignment.html">自选作业</a></nav></details><article id="text"><h1 id="section">第七讲 · 新版放出去以后，怎样决定下一步</h1>
+<p>团队把一款文档工具的预览功能换成了新组件。测试环境里，打开文档可以正常看到第一页。周二上午十点，工程师把包含新旧两条预览路径的版本部署到了正式环境，只给少部分访问者开启新路径。半小时后，产品总览上的预览成功率仍接近 99%。有人提议把新组件开放给所有人。</p>
+<p>先看“成功”是怎样记下的。如果后台只数“文件接口返回成功”，浏览器拿到文件却绘不出第一页，报表照样很好看。这里用一个自编的发布案例，沿一条与用户有关的指标来判断。</p>
+<h2 id="section-1">一万次打开里，谁真正用到了新路径？</h2>
+<p>这次发布前，团队约定以每一次打开预览的动作作为一条样本，生成一个打开编号。浏览器在分到新旧路径时记下编号和所选路径，在第一页真正显示后，用同一个编号记下“已经显示”。同一次打开多次发出显示信号只算一次。这里说的成功率，具体指<strong>开始预览后十秒内显示第一页的打开次数，占全部打开次数的比例</strong>。它描述一次打开的结果，同一个人可以贡献多次打开，用这个数不能直接回答有多少人受影响。</p>
+<p>团队在发布前也定好了第一批的放量条件：<strong>新路径满 200 次打开时，若成功率比同期旧路径低至少 3 个百分点，就暂停扩大。</strong> 这个门槛来自本例团队对影响与恢复成本的判断。现在按实际走到的路径分组，只看已满十秒观察期的打开。</p>
+<div class="table-scroll" role="region" aria-label="对照表" tabindex="0"><table>
+<thead>
+<tr>
+<th>实际使用的预览路径</th>
+<th style="text-align: right;">打开次数</th>
+<th style="text-align: right;">十秒内显示第一页</th>
+<th style="text-align: right;">成功率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>旧路径</td>
+<td style="text-align: right;">9,800</td>
+<td style="text-align: right;">9,702</td>
+<td style="text-align: right;">99.0%</td>
+</tr>
+<tr>
+<td>新路径</td>
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">180</td>
+<td style="text-align: right;">90.0%</td>
+</tr>
+<tr>
+<td>合计</td>
+<td style="text-align: right;">10,000</td>
+<td style="text-align: right;">9,882</td>
+<td style="text-align: right;">98.82%</td>
+</tr>
+</tbody>
+</table></div>
+<p>新路径刚好有 200 次打开，其中 180 次及时显示；与旧路径的 99% 相差 <strong>9 个百分点</strong>，已经触发暂停扩大的条件。总数之所以还接近 99%，是因为一万次打开里有 9,800 次走了旧路径。</p>
+<h2 id="section-2">暂停需要的证据，和查出根因需要的证据</h2>
+<p>那 20 次到底发生了什么？只知道这些打开没有在十秒内留下第一页显示的信号。信号没传回来、用户很快关页、页面真的画不出来，都可能留下同样的空缺。一个人也可能打开多次，因此数据还推不出“20 名用户都看到了空白页”。</p>
+<p>可以请 coding agent 帮忙核对查询有没有混入旧版本、有没有重复计数，再让工程师看新路径的客户端错误及文档类型分布。比如，大文件碰巧更多落在新组，仅凭两行汇总就会高估版本本身的影响。团队眼下只需判断继续放量是否值得冒险；故障究竟由什么引起，可以另行查证。</p>
+<p>例子里，工程师发现部分超时样本伴随字体加载错误。他用一份不含客户资料、带同类字体的样本文档，在同一台设备上只切换预览开关。走旧路径时第一页显示；走新路径时页面停在加载中，并再次出现相同错误。这个对照足以说明新路径至少有一种真实故障，仍不能把全部 20 次都算在字体头上。</p>
+<h2 id="section-3">收回开关之后，还要看谁恢复了</h2>
+<p>本次修改只影响预览，不修改文档内容，旧路径在同一版本里仍可用。团队决定把这一批也切回旧路径，先恢复可读性。有些系统回退需要重新部署旧版本；这个例子只需关闭开关。关掉开关影响下一次选择路径，已经卡住的标签页仍停留在原地。</p>
+<p>工程师在正式环境用测试账户重新打开样本文档，记录显示走回了旧路径，第一页也随即出现。再看原先的试用组：关掉开关后，<strong>新发生的</strong> 200 次打开都走了旧路径。等每次都满十秒再统计，198 次及时显示，成功率回到 99%。</p>
+<p>一位同事若还看着先前卡住的标签页，它也算在这 200 次里吗？它是在关开关前打开的，没有重新选择路径。这时可以请她重新打开同一份文档，再核对她眼前是否出现了第一页。</p>
+<p>如果这次交付还改变了数据格式，就得多问一句：“旧代码还能读懂新版本刚写的数据吗？”答案不清楚时，切回旧代码可能继续伤害用户。提前设计出兼容期、备份或补偿办法，才知道紧急时手里究竟有哪些选择。上述预览功能能轻松回退，正得益于它没有这样的数据改动。</p>
+<p>下一次再提请放量，团队可以带来一份明确的新增证据：那份曾让预览卡住的文档，在修复版和旧版里是否都能显示；新一批的十秒内成功率与同期旧路径相比，是否重新满足放量约定。软件交给用户后，工程判断还在继续。能说清“哪一批、哪一种操作、在什么时间恢复到了什么程度”，比看一眼绿色总览更接近用户正在经历的事。</p>
+<p>本讲承接部署与可靠开发流程的课程目标。预览功能、分组数据和放量标准均由本课编写。<a href="https://themodernsoftware.dev/">Stanford CS146S 课程目标</a></p>
+<p id="reading" tabindex="-1"><strong>延伸阅读</strong>　<a href="library/reader.html#foundations-ch08">发布</a> · <a href="library/reader.html#foundations-ch09">观测与事故</a></p>
+<footer><nav aria-label="接着读"><a href="index.html">七讲目录</a> <a href="lesson-6.html">上一讲 · 错误偶尔出现，怎样查下去</a></nav></footer></article></main></body></html>

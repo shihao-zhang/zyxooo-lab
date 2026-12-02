@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="596" viewBox="0 0 1000 596" role="img" aria-labelledby="title desc">
+  <title id="title">learn-SDE · 七讲阅读地图</title>
+  <desc id="desc">从理解一次已有软件的改动出发，逐步学习规格、上下文、定位、评审、调试和发布判断；另有工单台案例、自选作业和专题教材。</desc>
+  <rect width="1000" height="596" fill="#f8f7f3"/>
+  <g fill="#263f36" font-family="system-ui,sans-serif">
+    <text x="44" y="64" font-size="38" font-weight="700">learn-SDE · 和 coding agent 一起开发软件</text>
+    <text x="46" y="109" font-size="22">同一次软件改动，七个值得追问的问题。</text>
+    <path d="M46 135H954 M46 518H954" fill="none" stroke="#c8d5cc"/>
+    <g fill="#eaf1ec"><path d="M44 156h912v141H44z"/><path fill="#edf0f4" d="M44 306h912v92H44z"/><path fill="#f2eee4" d="M44 407h912v94H44z"/></g>
+    <g font-size="24" font-weight="600"><text x="68" y="200">动手之前</text><text x="68" y="351">改动之中</text><text x="68" y="450">交付之前</text></g>
+    <g font-size="21">
+      <text x="284" y="192">01　一次软件改动牵涉哪些环节？</text>
+      <text x="284" y="236">02　需求要写到什么程度才能动手？</text>
+      <text x="284" y="280">03　Agent 能看见哪些项目上下文？</text>
+      <text x="284" y="340">04　从哪里追到真正该改的地方？</text>
+      <text x="284" y="381">05　功能通过了，为什么还要审改动？</text>
+      <text x="284" y="442">06　怎么复现偶尔才出现的故障？</text>
+      <text x="284" y="484">07　扩大开放、暂停，还是回退？</text>
+    </g>
+    <text x="46" y="560" font-size="22">选读　　课堂案例：客服工单台　 /　 自选作业　 /　 软件工程专题</text>
+  </g>
+</svg>

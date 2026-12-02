@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第三讲 · Coding agent 怎样看见一个项目 · learn-SDE · zyxooo Lab</title><link rel="stylesheet" href="course.css"></head>
+<body><a class="skip" href="#text">跳至正文</a><header class="mast"><a class="brand" href="../">zyxooo Lab</a><nav aria-label="位置"><a href="../#learning">Learn</a><a href="index.html">learn-SDE</a></nav></header>
+<main class="spread"><nav class="rail" aria-label="课程目录"><a href="index.html">七讲目录</a><ol><li><a href="lesson-1.html">一次软件改动是怎样发生的</a></li><li><a href="lesson-2.html">怎样把需求写到可以动手</a></li><li><a href="lesson-3.html" aria-current="page">Coding agent 怎样看见一个项目</a></li><li><a href="lesson-4.html">在已有系统里找到该改的地方</a></li><li><a href="lesson-5.html">怎样和 Agent 一起审改动</a></li><li><a href="lesson-6.html">错误偶尔出现，怎样查下去</a></li><li><a href="lesson-7.html">新版放出去以后，怎样决定下一步</a></li></ol><a href="handbook.html#lesson1">课堂案例</a> · <a href="assignment.html">自选作业</a></nav><details class="picker"><summary>第三讲 · 目录</summary><nav aria-label="切换讲次"><a href="index.html">七讲目录</a><ol><li><a href="lesson-1.html">一次软件改动是怎样发生的</a></li><li><a href="lesson-2.html">怎样把需求写到可以动手</a></li><li><a href="lesson-3.html" aria-current="page">Coding agent 怎样看见一个项目</a></li><li><a href="lesson-4.html">在已有系统里找到该改的地方</a></li><li><a href="lesson-5.html">怎样和 Agent 一起审改动</a></li><li><a href="lesson-6.html">错误偶尔出现，怎样查下去</a></li><li><a href="lesson-7.html">新版放出去以后，怎样决定下一步</a></li></ol><a href="handbook.html#lesson1">课堂案例</a> · <a href="assignment.html">自选作业</a></nav></details><article id="text"><h1 id="coding-agent">第三讲 · Coding agent 怎样看见一个项目</h1>
+<p>昨天你让 Agent 在一份预约系统的练习仓库里跑过测试。今天新开一个会话，说“照昨天的方法，再检查一次预约时间”，它立刻建议在项目根目录运行 <code>npm test</code>。你按它说的做，终端报告没有名为 <code>test</code> 的脚本。昨天的记录却明明写着“预约时间检查通过”。是今天的软件坏了吗？</p>
+<p>这条报错只解释了你刚才做的那件事：当前目录里的项目没有提供这个名字的命令。预约逻辑还没有被执行。要接着查，先弄清 Agent 那句流畅的建议，是从这份仓库里读来的，还是根据常见项目习惯猜的。</p>
+<h2 id="section">一次回答是怎样长出来的</h2>
+<p>模型根据这一步收到的材料决定接下来生成什么。这些材料合起来叫<strong>上下文</strong>，可以包括你刚发的任务、系统提供的项目说明、对话中仍然保留的信息，以及刚从工具拿到的结果。Agent 应用把读文件、查目录、运行命令等工具接给模型；每次工具返回一段内容，模型才有机会用它修正下一步。一个仓库即使在电脑上占了几百兆，模型此刻看到的也可能只有几行目录名。</p>
+<p>这次，让 Agent 把找到预约检查的过程留在记录里。读到每一步，手里的证据都多了一点。</p>
+<ol>
+<li><strong>读根目录。</strong> 根目录下有个 <code>web</code> 子目录。根目录的配置只列了启动服务的脚本。这就解释了为什么刚才的 <code>npm test</code> 跑不起来；预约时间的规则还没被检查。</li>
+<li><strong>读子目录的配置。</strong> <code>web/package.json</code> 里列出了 <code>test:booking</code> 脚本。现在能告诉同事该去 <code>web</code> 目录运行哪条命令。若此时没有执行权限，交接就停在这里。</li>
+<li><strong>实际运行。</strong> 在 <code>web</code> 目录运行 <code>npm run test:booking</code>，输出列出两项通过：“开始时间早于结束时间时允许预约”“起止时刻相同时拒绝预约”。这才是本次运行的结果。</li>
+</ol>
+<p>假如同事问“跨日预约也验证过了吗？”，这份输出还答不了。要看脚本是否提供了对应的跨日样例，以及那一项实际运行的结果。</p>
+<h2 id="section-1">什么值得让下次会话带走？</h2>
+<p>你希望下次少走一次弯路。最省事的念头是把整段对话复制到仓库里，可后来的同事真正用得着的只有一句话：“修改预约时间规则后，在 <code>web</code> 目录运行 <code>npm run test:booking</code>。这个命令只覆盖预约时间的基础规则。”最好把它放在团队已经维护的开发说明中，让读者能继续查到实际脚本。若项目采用 Agent 工具会读取的仓库指令，还可以在指令里指向那一节，避免两处命令越写越不一样。</p>
+<p>“今天这份副本上两项都通过”就不适合写成长期保证。它属于一次运行，会随着代码变化而过期。交接给下一位同事时，可以记下当时的代码版本、执行目录、命令和观察到的输出，再加一句“还没检查跨日预约”。一份能接着用的交接说明，也会告诉后来的人哪些问题仍然敞开。</p>
+<p>新会话会带入哪些历史，取决于具体工具和设置。长对话也可能因为一次能容纳的信息有限，被压缩成摘要，昨天读到的一行代码未必还在。你可以用一个有明确答案的问题检验它：“请指出此仓库预约检查的入口，并说明你依据哪个文件。”即便它答对了，仍值得核对它引用的是当前版本。长期资料保存的是寻找答案的路径，运行时的结果还得从眼前这份代码取得。</p>
+<h2 id="section-2">项目资料应该给到哪一步？</h2>
+<p>假设现实中的预约记录带有客户姓名、联系方式和访问凭据。要重现“结束时间与开始时间相同”，测试数据只要一条虚构预约和两个相同的时刻。把真实客户记录、登录口令或服务密钥贴进会话，既增加披露范围，也无助于看清时间判断。仓库说明可以写清检查假数据的命令、需要哪种本地配置，以及获准的开发者怎样取得测试环境；凭据的实际值留在团队指定的凭据管理位置。</p>
+<p>这也解释了为什么同一个模型换个环境，表现会很不一样。一处有准确的项目说明、能读脚本、能运行检查；另一处只有一句“帮我测一下”。给 Agent 准确的入口、足够的工具权限和一个可检查的结果，往往比反复催它“认真一点”更能改变下一次回答。</p>
+<p><strong>与原课的关系</strong>　9 月 24 日的课介绍 coding agent 的工作方式。原课第四周要求学生为陌生仓库写项目说明，并观察这些说明能否帮助 Agent 完成真实任务。预约项目、测试命令与数据是本课的教学例子。<a href="https://themodernsoftware.dev/materials/9-24-26-transcript.txt">9 月 24 日逐字稿</a> · <a href="https://github.com/mihail911/modern-software-dev-assignments/blob/master/week4/assignment.md">第四周作业</a></p>
+<p id="reading" tabindex="-1"><strong>延伸阅读</strong>　<a href="library/reader.html#foundations-ch03">环境与运行中的服务</a> · <a href="library/reader.html#network-os-ch02">文件、路径与权限</a></p>
+<footer><nav aria-label="接着读"><a href="index.html">七讲目录</a> <a href="lesson-2.html">上一讲 · 怎样把需求写到可以动手</a> <a href="lesson-4.html">下一讲 · 在已有系统里找到该改的地方</a></nav></footer></article></main></body></html>

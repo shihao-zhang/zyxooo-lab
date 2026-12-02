@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第四讲 · 在已有系统里找到该改的地方 · learn-SDE · zyxooo Lab</title><link rel="stylesheet" href="course.css"></head>
+<body><a class="skip" href="#text">跳至正文</a><header class="mast"><a class="brand" href="../">zyxooo Lab</a><nav aria-label="位置"><a href="../#learning">Learn</a><a href="index.html">learn-SDE</a></nav></header>
+<main class="spread"><nav class="rail" aria-label="课程目录"><a href="index.html">七讲目录</a><ol><li><a href="lesson-1.html">一次软件改动是怎样发生的</a></li><li><a href="lesson-2.html">怎样把需求写到可以动手</a></li><li><a href="lesson-3.html">Coding agent 怎样看见一个项目</a></li><li><a href="lesson-4.html" aria-current="page">在已有系统里找到该改的地方</a></li><li><a href="lesson-5.html">怎样和 Agent 一起审改动</a></li><li><a href="lesson-6.html">错误偶尔出现，怎样查下去</a></li><li><a href="lesson-7.html">新版放出去以后，怎样决定下一步</a></li></ol><a href="handbook.html#lesson1">课堂案例</a> · <a href="assignment.html">自选作业</a></nav><details class="picker"><summary>第四讲 · 目录</summary><nav aria-label="切换讲次"><a href="index.html">七讲目录</a><ol><li><a href="lesson-1.html">一次软件改动是怎样发生的</a></li><li><a href="lesson-2.html">怎样把需求写到可以动手</a></li><li><a href="lesson-3.html">Coding agent 怎样看见一个项目</a></li><li><a href="lesson-4.html" aria-current="page">在已有系统里找到该改的地方</a></li><li><a href="lesson-5.html">怎样和 Agent 一起审改动</a></li><li><a href="lesson-6.html">错误偶尔出现，怎样查下去</a></li><li><a href="lesson-7.html">新版放出去以后，怎样决定下一步</a></li></ol><a href="handbook.html#lesson1">课堂案例</a> · <a href="assignment.html">自选作业</a></nav></details><article id="text"><h1 id="section">第四讲 · 在已有系统里找到该改的地方</h1>
+<p>活动负责人把报名表「夏季班」改成「秋季班」，点了保存。页面立即显示新名称，还出现了“已保存”。可她离开再回来，标题又成了「夏季班」。这一次，大家对需求没有分歧：改过的名称要留得住。难的是决定从哪里改起。</p>
+<p>如果你问 coding agent “为什么没保存”，它可能列出浏览器缓存、网络和数据库等好几个原因。这个清单里的每一项听起来都合理。要缩小范围，得找出同一个值在哪一步仍然正确，又从哪一步开始偏离。我们用一个构造的练习应用走一遍。</p>
+<h2 id="section-1">一次保存，要经过哪些地方？</h2>
+<p>你在输入框里打字时，看见的是浏览器这张页面暂存的值。点保存后，页面通常会向服务器发出一条<strong>请求</strong>，说明要改哪条记录、改哪些字段。服务器处理请求，把结果作为<strong>响应</strong>送回浏览器。离开再回来，页面还会读取这条记录，用读到的值重画标题。这几步中的任何一步出错，用户都可能觉得“没保存”。</p>
+<p>先核实应用走了哪条路径。在这个例子里，Agent 找到了保存按钮和详情页的读取代码：保存按钮向服务端提交修改；每次重新进入详情页，页面都会向服务端读取表单。在练习副本中，你选了编号为 37 的虚构表单，打开浏览器的网络面板。它把每次请求和收到的响应列在一起。用编号追踪记录很重要，名称恰好相同的两张表单也可能是不同记录。</p>
+<div class="table-scroll" role="region" aria-label="对照表" tabindex="0"><table>
+<thead>
+<tr>
+<th>跟着 37 号表单看</th>
+<th>这一处的名称</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>打开详情页，读取响应</td>
+<td>夏季班（说明是「周六上午」）</td>
+</tr>
+<tr>
+<td>输入后，看名称输入框</td>
+<td>秋季班，此时还没发请求</td>
+</tr>
+<tr>
+<td>点击保存，看发出的请求</td>
+<td><strong>没有名称</strong>，只有说明「周六上午」</td>
+</tr>
+<tr>
+<td>看这次保存的响应</td>
+<td>夏季班。服务器报告保存成功，页面仍短暂显示「秋季班」。</td>
+</tr>
+<tr>
+<td>离开再进，重新读取</td>
+<td>夏季班。这次页面标题和读取结果一致。</td>
+</tr>
+</tbody>
+</table></div>
+<p>沿着表格往下看，「秋季班」该在哪一步传给服务器？输入框有新名称，紧接着发出的请求却只带了说明。接口允许按字段更新，服务端成功处理了它收到的说明。要找漏掉名称的那一行，先从浏览器组装请求的位置往回查。</p>
+<h2 id="section-2">把一次观察接到代码上</h2>
+<p>你请 Agent 找两处相邻的代码：“输入框把新名称记在哪里？点击保存时，发给服务器的字段从哪里来？”在练习代码里，输入框把名称写进编辑草稿。保存函数组装请求时，却只从草稿取了说明。屏幕上那行新标题取自草稿，“已保存”来自请求成功的响应。这就解释了为什么两个提示能同时出现。</p>
+<p>这时有个诱人的改法：让重新打开的页面继续显示上次在本机输入的名称。当前这台机器看起来会好些，可同事换个浏览器依然得到旧值。另一种改法是让服务端一律拒绝没有名称的请求。但 Agent 又在仓库里找到了「只改说明」的快捷入口，它正是靠只提交说明来工作。把名称设成所有请求的必填项，会让一项本来合法的修改失效。</p>
+<p>你可以把修改限定到详情编辑器：提交用户改动过的名称，沿用接口已有的字段名和局部更新规则。若有人提议把整个草稿原样发过去，值得问一句：草稿中有没有这次没碰过、却可能已被同事更新的字段？把旧副本里的值一起写回，改名就可能顺带覆盖别人的工作。只讨论这一处保存动作，也会改变对方案好坏的判断。</p>
+<h2 id="section-3">修完之后，去哪里看结果？</h2>
+<p>在练习副本里，你对同一张 37 号表单再做一次改名。发出的请求这回包含「秋季班」；服务端响应中相同编号的名称也变了。关掉编辑页，再从列表进入，重新读取的响应和标题都显示「秋季班」。随后你从快捷入口只改说明一次，新说明能读回来，名称也保留着。这给出了两个有用的结论：修改跨过了页面与服务端的边界，原来只改说明的入口仍能完成那项任务。</p>
+<p>换一个系统，如果保存请求里已经有新名称，最先要查的地方就会不同：写入响应认出了哪个字段？随后读的是同一条记录吗？读到新值后是谁又把旧值画到了屏幕上？<strong>下一步检查哪里，取决于上一处看到了什么。</strong> 这比让 Agent 从页面一路重写到数据库，更容易把一次小改动控制在能解释、能复验的范围里。</p>
+<p><strong>来源与改编</strong>　CS146S 第四周作业先让学生探索陌生仓库怎样构建、测试和运行，再编写供 Agent 使用的项目说明。本讲借用其中“回到仓库核实”的做法。保存表单、追踪字段以及决定修改范围的推演均为本课教学示例。<a href="https://github.com/mihail911/modern-software-dev-assignments/blob/master/week4/assignment.md">原课第四周作业</a></p>
+<p id="reading" tabindex="-1"><strong>延伸阅读</strong>　<a href="library/reader.html#systems-data-ch01">表与关系</a></p>
+<footer><nav aria-label="接着读"><a href="index.html">七讲目录</a> <a href="lesson-3.html">上一讲 · Coding agent 怎样看见一个项目</a> <a href="lesson-5.html">下一讲 · 怎样和 Agent 一起审改动</a></nav></footer></article></main></body></html>

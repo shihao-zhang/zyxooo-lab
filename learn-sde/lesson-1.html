@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第一讲 · 一次软件改动是怎样发生的 · learn-SDE · zyxooo Lab</title><link rel="stylesheet" href="course.css"></head>
+<body><a class="skip" href="#text">跳至正文</a><header class="mast"><a class="brand" href="../">zyxooo Lab</a><nav aria-label="位置"><a href="../#learning">Learn</a><a href="index.html">learn-SDE</a></nav></header>
+<main class="spread"><nav class="rail" aria-label="课程目录"><a href="index.html">七讲目录</a><ol><li><a href="lesson-1.html" aria-current="page">一次软件改动是怎样发生的</a></li><li><a href="lesson-2.html">怎样把需求写到可以动手</a></li><li><a href="lesson-3.html">Coding agent 怎样看见一个项目</a></li><li><a href="lesson-4.html">在已有系统里找到该改的地方</a></li><li><a href="lesson-5.html">怎样和 Agent 一起审改动</a></li><li><a href="lesson-6.html">错误偶尔出现，怎样查下去</a></li><li><a href="lesson-7.html">新版放出去以后，怎样决定下一步</a></li></ol><a href="handbook.html#lesson1">课堂案例</a> · <a href="assignment.html">自选作业</a></nav><details class="picker"><summary>第一讲 · 目录</summary><nav aria-label="切换讲次"><a href="index.html">七讲目录</a><ol><li><a href="lesson-1.html" aria-current="page">一次软件改动是怎样发生的</a></li><li><a href="lesson-2.html">怎样把需求写到可以动手</a></li><li><a href="lesson-3.html">Coding agent 怎样看见一个项目</a></li><li><a href="lesson-4.html">在已有系统里找到该改的地方</a></li><li><a href="lesson-5.html">怎样和 Agent 一起审改动</a></li><li><a href="lesson-6.html">错误偶尔出现，怎样查下去</a></li><li><a href="lesson-7.html">新版放出去以后，怎样决定下一步</a></li></ol><a href="handbook.html#lesson1">课堂案例</a> · <a href="assignment.html">自选作业</a></nav></details><article id="text"><h1 id="section">第一讲 · 一次软件改动是怎样发生的</h1>
+<p>周一上午，一位运营同事在客户列表里把「客户名称」拖到第一列，方便和手边的名单核对。她点了导出，打开 CSV 表格文件，第一列又变回了「负责人」。你请 coding agent 帮忙。几分钟后，它回报：“已修复，测试全部通过。”现在，你能告诉同事再导出一次吗？</p>
+<p>先把时间拨回点击导出的那一刻。我们借这个小问题，看看一个需求怎样经过代码、测试和发布，最终改变用户手上的那份文件。下面的程序和数据都是为讲解构造的；读这节课只需要看懂两列数据。</p>
+<h2 id="section-1">一句话需求，怎样变成程序能做到的事？</h2>
+<p>同事说：“导出顺序跟页面一致就好了。”她在说每一<strong>列</strong>的位置。听者也可能理解成每一<strong>行</strong>的排序，甚至以为要把系统的默认列顺序永久改掉。问她要一组改前、改后的例子，比直接让 Agent “优化导出体验”更能消除歧义。</p>
+<div class="table-scroll" role="region" aria-label="对照表" tabindex="0"><table>
+<thead>
+<tr>
+<th>同一条客户记录</th>
+<th>第一列</th>
+<th>第二列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>拖动前的页面</td>
+<td>负责人：小林</td>
+<td>客户名称：星舟</td>
+</tr>
+<tr>
+<td>拖动后的页面</td>
+<td>客户名称：星舟</td>
+<td>负责人：小林</td>
+</tr>
+<tr>
+<td>她现在拿到的文件</td>
+<td>负责人：小林</td>
+<td>客户名称：星舟</td>
+</tr>
+<tr>
+<td>她想拿到的文件</td>
+<td>客户名称：星舟</td>
+<td>负责人：小林</td>
+</tr>
+</tbody>
+</table></div>
+<p>和同事核对这张表后，你们约定了三件事：导出取的是<strong>点击时</strong>的页面列顺序；标题换位时，对应的值也跟着换位；用户没有拖动时，文件仍保持原来的顺序。这样写下来的可观察行为，就是一份很小的<strong>规格</strong>。如果只给 Agent 看最终截图，它完全可能把「客户名称」永远放在第一列。用另一种排列再导出一次，两种实现的区别才会显现。</p>
+<h2 id="section-2">程序在哪里把顺序弄丢了？</h2>
+<p>先在练习环境用同一条记录试两次。第一次保留默认顺序，页面和文件一致。第二次只把「客户名称」拖到前面再导出，文件仍把「负责人」排在前面。你已经重现了同事遇到的现象。顺序是从来没传给导出程序，还是传过去以后又被重新排列了？这两种原因都说得通。</p>
+<p>你让 coding agent 沿着“导出”按钮往下查。它先搜索按钮文字，在返回的代码里找到点击时执行的那一行。在这个示例里，那行代码相当于“生成文件（客户记录）”。这是一条线索，但函数仍有可能自己去取页面顺序。于是你再请它打开生成文件的函数，指给你看：<strong>实际写第一列时，列名是从哪里取的？</strong></p>
+<p>读到这里才看见，文件由浏览器生成，导出函数逐项读取的是预设列清单。再看拖动结束时执行的那几行：它们把新的列次序写回列表组件，页面随后按这份清单重新排列。点击导出时，按钮只传了客户记录，导出函数也没有再读取这份更新后的清单。这就解释了为什么<strong>没有拖动时一切正常，拖动后才出现差异</strong>。如果换一个应用，导出文件由服务器生成，相同症状就值得查浏览器发出的请求里有没有列顺序。先查软件实际走的路径，才知道这次该改哪个环节。</p>
+<h2 id="section-3">为什么只改表头也能得到一个看似正确的文件？</h2>
+<p>还是那条记录：客户叫星舟，负责人是小林。运营已经把客户名称拖到第一列。两种改法各导出了一份 CSV，哪份能拿去按客户名称分组？</p>
+<div class="table-scroll" role="region" aria-label="对照表" tabindex="0"><table>
+<thead>
+<tr>
+<th>CSV 里的位置</th>
+<th>文件 A</th>
+<th>文件 B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>表头</td>
+<td><code>客户名称,负责人</code></td>
+<td><code>客户名称,负责人</code></td>
+</tr>
+<tr>
+<td>第一行数据</td>
+<td><code>小林,星舟</code></td>
+<td><code>星舟,小林</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>文件 A 把小林写进了「客户名称」列。拿它分组，同一位负责人名下的客户会被归在一起。文件 B 的列名和值都随页面换了位置。要得到 B，按钮得把点击时的列顺序传给导出函数，函数写标题和每行数据时都按这组列取值。没有传入顺序的调用仍可用原来的默认顺序。</p>
+<p>看代码改动时可以抓住一个具体问题：<strong>写标题和写值，这两处读的是同一个顺序吗？</strong> 版本工具里的差异（diff）能显示相对旧版本新增和删去了哪些行；Agent 可以帮你定位，读者也能沿两处取值核对它的解释。代码评审核对的是修改怎样产生预期行为，这和自己打开文件看一次结果互相补充。</p>
+<h2 id="section-4">测试全绿，究竟多知道了什么？</h2>
+<p>假设原来的测试只检查“能下载文件，文件里有一条客户记录”。改动前后它都能通过。即使加一项检查，要求第一列表头是「客户名称」，上面的 A 和 B 也都会通过。</p>
+<p>一个更有区分力的检查，是输入「负责人＝小林、客户名称＝星舟」，把页面列顺序改为「客户名称、负责人」，然后读导出的<strong>完整表头和第一行</strong>。在改前的版本运行，它会因为顺序错误而失败；在只改标题的版本运行，它会因为第一行错配而失败；在标题和值一起调整的版本运行，它才会通过。再保留一次默认顺序的检查，能发现修复有没有破坏原来的用法。</p>
+<p>此时可以对同事说：“我在练习环境里复现了问题；用同一条记录验证了调换和默认两种顺序，结果都符合预期。”这句答复比“全绿”多告诉她两件事：你核实了哪种行为，以及核实发生在哪里。</p>
+<h2 id="section-5">为什么同事再试一次，可能还会遇到旧问题？</h2>
+<p>本地改好的文件，最初只在开发者自己的副本里。把修改保存为一次<strong>提交</strong>，本地就有了可追踪的版本。把分支推送到团队仓库后，通过<strong>拉取请求（Pull Request，简称 PR）</strong>，其他人可以读差异，自动检查也可以在一致的环境里重跑。团队接受并合并修改后，主分支包含这次修复。至于运营同事能否用到它，还取决于线上运行的是哪个版本。不同团队可以把这些步骤连成自动流程，也可以分开执行。</p>
+<p>回到周一的消息。如果你查到修复已经合并，但线上仍在运行昨天的版本，现在可以说“改动已合并，发布后才能重试”。稍后，部署记录显示新版已经到达目标环境。同事上午打开的标签页却可能仍在运行旧脚本：这个例子里的导出是在她的浏览器里执行的。请她重新加载自己刚才操作的页面。如果页面显示构建号（用于识别这份软件的版本编号），她可以先对照发布记录，确认自己加载了哪一版。随后她在这个页面把同一条示例记录的「客户名称」拖到第一列，再导出一次。她打开文件，第一列表头是「客户名称」，下面的值是「星舟」。这时你们核实的是：她刚才遇到的那种列错位，在她现在使用的页面上已经修复。</p>
+<p>从需求到软件，中间每一步回答的问题都不同。规格说清同事期待什么；读代码解释旧行为怎样产生；差异显示这次改变了什么；测试给出指定条件下的结果；运行版本决定谁能用到它。coding agent 能帮你穿过这些环节。理解它们之间的关系，你才能把它的进度报告翻译成一句对使用者准确、有用的话。</p>
+<p><strong>课程来源</strong>　本讲依照 CS146S 对人机协作开发和可信判断的课程目标组织，由 learn-SDE 编写导出示例。关于 Agent 如何获得仓库上下文，可对读原课第四周的仓库探索任务。<a href="https://bulletin.stanford.edu/courses/cs-146s">Stanford 课程简介</a> · <a href="https://github.com/mihail911/modern-software-dev-assignments/blob/master/week4/assignment.md">CS146S 第四周材料</a></p>
+<p id="reading" tabindex="-1"><strong>延伸阅读</strong>　<a href="library/reader.html#foundations-ch04">一次修改的全过程</a></p>
+<footer><nav aria-label="接着读"><a href="index.html">七讲目录</a> <a href="lesson-2.html">下一讲 · 怎样把需求写到可以动手</a></nav></footer></article></main></body></html>

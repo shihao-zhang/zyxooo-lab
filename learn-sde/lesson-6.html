@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第六讲 · 错误偶尔出现，怎样查下去 · learn-SDE · zyxooo Lab</title><link rel="stylesheet" href="course.css"></head>
+<body><a class="skip" href="#text">跳至正文</a><header class="mast"><a class="brand" href="../">zyxooo Lab</a><nav aria-label="位置"><a href="../#learning">Learn</a><a href="index.html">learn-SDE</a></nav></header>
+<main class="spread"><nav class="rail" aria-label="课程目录"><a href="index.html">七讲目录</a><ol><li><a href="lesson-1.html">一次软件改动是怎样发生的</a></li><li><a href="lesson-2.html">怎样把需求写到可以动手</a></li><li><a href="lesson-3.html">Coding agent 怎样看见一个项目</a></li><li><a href="lesson-4.html">在已有系统里找到该改的地方</a></li><li><a href="lesson-5.html">怎样和 Agent 一起审改动</a></li><li><a href="lesson-6.html" aria-current="page">错误偶尔出现，怎样查下去</a></li><li><a href="lesson-7.html">新版放出去以后，怎样决定下一步</a></li></ol><a href="handbook.html#lesson1">课堂案例</a> · <a href="assignment.html">自选作业</a></nav><details class="picker"><summary>第六讲 · 目录</summary><nav aria-label="切换讲次"><a href="index.html">七讲目录</a><ol><li><a href="lesson-1.html">一次软件改动是怎样发生的</a></li><li><a href="lesson-2.html">怎样把需求写到可以动手</a></li><li><a href="lesson-3.html">Coding agent 怎样看见一个项目</a></li><li><a href="lesson-4.html">在已有系统里找到该改的地方</a></li><li><a href="lesson-5.html">怎样和 Agent 一起审改动</a></li><li><a href="lesson-6.html" aria-current="page">错误偶尔出现，怎样查下去</a></li><li><a href="lesson-7.html">新版放出去以后，怎样决定下一步</a></li></ol><a href="handbook.html#lesson1">课堂案例</a> · <a href="assignment.html">自选作业</a></nav></details><article id="text"><h1 id="section">第六讲 · 错误偶尔出现，怎样查下去</h1>
+<p>同事登记了一次到货，刷新后看见两条一模一样的记录。她记得自己只点过一次“保存”。你拿练习账号照着点了五次，每次都正常。coding agent 建议保存后立刻禁用按钮。这个改法值得做吗？先想想，它能拦住哪一种重复。</p>
+<p>两条记录可能来自两次点击，也可能来自一次点击后软件自动重发。同事记错或网络不稳都只是猜测。眼前还有个更便宜的检查：列表里的两行有没有不同的记录编号？如果编号相同，也许只是同一条记录在页面上画了两遍。下面这个教学例子中，工程师从服务端读回了两条不同编号的记录，确认系统确实写入了两次。用户当时到底点了几次，仍然未知。</p>
+<h2 id="section-1">一次点击怎样变成两次写入</h2>
+<p>在练习环境里，用一张虚构的到货单做对照。这个版本的页面有一条已从代码中查到的规则：请求发出两秒还没收到回信，就自动再试一次。每轮从相同的空列表开始，输入同一份样例。记录里只保留点击、请求和新增记录的编号，无需抄录客户资料。</p>
+<div class="table-scroll" role="region" aria-label="对照表" tabindex="0"><table>
+<thead>
+<tr>
+<th>练习条件</th>
+<th style="text-align: right;">点击</th>
+<th style="text-align: right;">请求</th>
+<th style="text-align: right;">新增记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>点一次，回信立即送达</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td>等第一次保存完再点一次，两次回信都立即送达</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>点一次，第一次写入成功后把回信延迟三秒</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>后两轮都新增两条，只有一轮点了两次。让 Agent 调出<strong>第三轮的记录</strong>，按发生顺序读：</p>
+<ol>
+<li>用户点了一次保存。服务端收到请求，写入记录 <strong>41</strong>，发往页面的回信被延迟。</li>
+<li>等了两秒，页面还没收到回信，按约定自动重发。服务端又写入记录 <strong>42</strong>。</li>
+<li>第一次请求的回信随后才到。页面等过两秒这件事，只说明它当时没收到回信；记录 41 那时已经写好了。</li>
+</ol>
+<p>这一次就算按钮在点击后立刻变灰，第二个请求照样会发出。</p>
+<p>现在可以回答同事：“我们已经在一次点击、回信迟到的条件下重现了重复写入。你那一单缺少当时的请求记录，还无法确定是同一个原因。”这既给出了可修的缺陷，也保留了对原事件应有的分寸。</p>
+<h2 id="section-2">先决定什么叫“同一笔”</h2>
+<p>到货登记允许两批货物品种和数量完全相同。用“内容一样就过滤”来修复，会吞掉第二批。仅仅关闭自动重发也有代价：如果第一次请求连服务端都没到，网页就失去了自行恢复的一次机会。</p>
+<p>在这个产品里，团队决定把<strong>一次有意提交的登记</strong>算作一笔操作。页面在这笔操作开始时生成一个操作编号，自动重发沿用它；用户明确登记下一批货时，才换新编号。即使两批货物的品种和数量相同，也能凭不同编号各记一笔。</p>
+<h3 id="section-3">两个请求同时来，先查编号够吗？</h3>
+<p>假设 Agent 的修法是“先查这个账户的操作编号，查不到就新增”。试着让两次请求带着<strong>同一个操作编号</strong>到达：</p>
+<ol>
+<li>第一个请求查询，没查到。它还没来得及写入。</li>
+<li>第二个请求也查询，同样查不到。</li>
+<li>两个请求各按自己的查询结果新增。若存储允许同一编号写两次，一次提交仍会生成两条记录。</li>
+</ol>
+<p>这是评审修法时推演的一种顺序。前面第三轮已经观察到的是先写入 41、再超时重发，两种顺序需要分别考虑。</p>
+<p>这个案例的修复用数据库约束保证同一账户的操作编号只出现一次。操作编号和登记结果在同一个事务中写入，两者一起成功或一起撤销。遇到已成功的同一操作，后到的请求可以取回原有记录编号。这就做到了<strong>幂等</strong>：同一笔操作即使重试，也只产生一次业务效果。</p>
+<h2 id="section-4">把偶发现象变成以后也用得上的检查</h2>
+<p>测试里的<strong>断言</strong>，就是让程序比较观察值和预期值的一句话。这里若只断言“最后页面显示保存成功”，重复写入的旧版本也可能通过。更有用的断言是，在那轮故意延迟回信的试验结束后，从服务端读回这笔登记，新增记录数必须为一，两次请求取得的记录编号也必须相同。</p>
+<p>把这项检查先交给旧版本，它会在数量或编号上失败；再用相同数据、相同延迟和同一检查运行修复版。还要试另一件事：用两个新的操作编号先后登记两批相同货物，应该能读回两条不同编号的记录。前一个检查会拦住重复登记，后一个会拦住误把两批货合成一笔的改法。</p>
+<p>能反复制造特定故障的这组条件，比“再试十次看看”更值得留下。把数据、回信延迟和服务端断言一同保存在自动测试里，以后的改动如果重新引入这类错，它就会再次失败。这就是一条回归测试。它保护的是这条已查明的路径；是否还有别的重复写入来源，要看别的运行证据。</p>
+<p>本讲按自动测试的课程目标编写。到货登记、对照数据和故障过程均为教学构造。<a href="https://themodernsoftware.dev/">Stanford CS146S 课程目标</a></p>
+<p id="reading" tabindex="-1"><strong>延伸阅读</strong>　<a href="library/reader.html#foundations-ch07">验证与调试</a> · <a href="library/reader.html#systems-data-ch05">超时、重试与幂等</a></p>
+<footer><nav aria-label="接着读"><a href="index.html">七讲目录</a> <a href="lesson-5.html">上一讲 · 怎样和 Agent 一起审改动</a> <a href="lesson-7.html">下一讲 · 新版放出去以后，怎样决定下一步</a></nav></footer></article></main></body></html>

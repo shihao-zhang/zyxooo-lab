@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自选作业 · learn-SDE · zyxooo Lab</title><link rel="stylesheet" href="course.css"></head>
+<body><a class="skip" href="#text">跳至正文</a><header class="mast"><a class="brand" href="../">zyxooo Lab</a><nav aria-label="位置"><a href="../#learning">Learn</a><a href="index.html">learn-SDE</a></nav></header>
+<main class="index"><article id="text"><h1 id="section">自选作业 · 在已有软件里做一次小改动</h1>
+<p>选一个自己愿意读、能启动的产品，带着一项小需求进入。可以用自己的想法、团队已经明确的需求，或开源项目的一条 issue。两次作业使用同一项目和版本。公开仓库可以在个人 fork 上开分支；需要交付给评审者的是能读懂、能复验的改动。</p>
+<h2 id="section-1">从哪里挑题</h2>
+<p>一个合适的题目能在一个具体入口观察，例如复制后某个字段要不要沿用、重开页面是否保留名称、导出是否跟随当前列序。先跑一次原版，记下版本、操作和现象。如果连期望行为都说不清，可以把待定项写出来，先按一个明确的教学假设缩小范围。</p>
+<p>开源表单和客服系统都能提供选题线索。可以从 <a href="https://github.com/formbricks/formbricks">Formbricks</a> 或 <a href="https://github.com/chatwoot/chatwoot">Chatwoot</a> 的 Issues 查看需求，再判断本地环境和改动大小是否合适。已关闭的 issue 也能用：选定修复前的提交，从那个版本观察旧行为。SaaSBench 的种子项目表可用于找其他产品类型；整套评测环境无需安装。<a href="https://arxiv.org/html/2605.17526v1">SaaSBench 论文，表 9</a></p>
+<h2 id="section-2">第一次 · 写一份能被别人检验的规格</h2>
+<p>用一条虚构记录把当前行为走一遍。交一页说明，写清入口、版本、操作、实际结果、希望看到的结果，另给一种改完以后应当保持原样的情形。有待决定的业务规则时，写下候选做法、各自影响和你在这次练习中采用的决定。完成标准是：另一位读者只看这页，就能在同一版本找到现象，并能判断将来的实现是否符合规格。</p>
+<h2 id="section-3">第二次 · 提交一个可评审的改动</h2>
+<p>在个人分支让 coding agent 帮忙调查和实施。交出代码差异、一次改前改后的对照，以及一项原有行为的复验结果。选出最影响用户结果的一处改动，用自己的话说明它从哪里取值、谁会用到它；如果撤回，哪条观察应当改变？附上复验所需的命令或操作、版本与数据。能让评审者从需求追到关键修改，再独立重现结果，就达到了这次练习的目标。</p>
+<p>如果团队愿意，可把同一份改动整理成 PR；课程评阅看个人副本即可。没有合适的自选题时，可以先读<a href="handbook.html#lesson1">教师预设的工单台案例</a>，再决定自己的改动范围。</p>
+<p><a href="index.html">返回七讲目录</a></p>
+</article></main></body></html>
