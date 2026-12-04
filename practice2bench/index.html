@@ -30,7 +30,6 @@
 <header>
 <h1>Practice → Bench (p2b)：让每个专家都成为 Benchmaker</h1>
 <p class="meta">Sean · <time datetime="2026-12-03">2026-12-03</time> · <a href="https://github.com/shihao-zhang/practice2bench" target="_blank" rel="noopener">开源仓库 ↗</a></p>
-<p>同一份差旅报销单，Agent 算出 2180 元，你复核后是 1740 元。怎样把你判断哪一笔该报、哪一笔不该报的依据，变成一道下次还能用的题？</p>
 <figure><a class="figure-link" href="images/cover.png"><img src="images/cover.png" alt="封面：从专家实践到回归决策" width="1344" height="770"></a><figcaption>封面 · 从专家实践到回归决策</figcaption></figure>
 </header>
 <nav class="toc" aria-label="目录"><details open><summary>目录</summary><ol><li><a href="#引言">引言</a></li><li><a href="#一公开榜单为什么帮不了专家">一、公开榜单为什么帮不了专家？</a></li><li><a href="#二好题从哪里来">二、好题从哪里来？</a></li><li><a href="#三怎么把一眼看出好坏变成判据">三、怎么把“一眼看出好坏”变成判据？</a></li><li><a href="#四题目怎么跑起来又不越界">四、题目怎么跑起来，又不越界？</a></li><li><a href="#五分数变了是真的吗">五、分数变了，是真的吗？</a></li><li><a href="#六题目能交给别人用吗">六、题目能交给别人用吗？</a></li><li><a href="#七尚未验证的假设">七、尚未验证的假设</a></li><li><a href="#附录-a资料索引">附录 A：资料索引</a></li><li><a href="#附录-b设计演变时间线">附录 B：设计演变时间线</a></li></ol></details></nav>
@@ -122,7 +121,6 @@
 <li><strong>每条判据标明依据类型：</strong> 业务硬约束、机构约定或个人偏好。这样"违反了工作要求"和"只是我更喜欢另一种做法"就不会被混为一谈。</li>
 <li><strong>每道题至少配四份对照样本：</strong> 应通过、应失败、不同但正确、相邻案例。"不同但正确"专门防止 SWE-bench 那样误杀合理解法。"相邻案例"借自 NLP 的 <a href="https://aclanthology.org/2020.acl-main.442/" target="_blank" rel="noopener">CheckList</a> 行为测试：只改变一个条件，并事先写明结果应该保持不变还是应该随之改变。</li>
 </ul>
-<p><a href="https://github.com/shihao-zhang/practice2bench/blob/main/docs/review.md">看一道实际做出来的题：差旅报销（合成案例） ↗</a></p>
 <h2 id="四题目怎么跑起来又不越界">四、题目怎么跑起来，又不越界？</h2>
 <p>一道题要能跑，需要当时的材料和工具；要能跑得放心，还要限定被测 Agent 能写哪里、能向外发什么。当时的环境还原得越完整，工程量越大，所以我们按需还原。</p>
 <h3 id="外部怎么做_3">外部怎么做</h3>
@@ -528,7 +526,7 @@
 <figure><a class="figure-link" href="images/flipped-judgments.png"><img src="images/flipped-judgments.png" alt="设计过程中推翻过的 6 个判断：一开始以为 vs 后来发现" loading="lazy" width="1344" height="770"></a><figcaption>被推翻的判断 · 一开始以为 vs 后来发现</figcaption></figure>
 <footer id="try-p2b" aria-label="试用与反馈">
 <p><strong>试用范围。</strong> v0.1.0 支持出题、题包校验、隔离运行、五类结果和回归报告。当前只测 Codex 的指令文件与模型设置，不测工具、MCP 或技能加载方式。其他 Agent、外部调用录制重放、容器环境和来源记录导出不在这版范围内。<a href="https://github.com/shihao-zhang/practice2bench/blob/v0.1.0/docs/release-v0.1.0.md">发布验收记录</a></p>
-<p><strong>自己试一道题。</strong> 准备好 Git 和 uv 后，运行下面三行，用预录判定复核合成差旅报销样本。首次获取代码和依赖需要联网；离线演示不会发起新的 Codex 作答。</p>
+<p><strong>复查判分器。</strong> 这个<a href="https://github.com/shihao-zhang/practice2bench/blob/main/docs/review.md">合成差旅报销样例</a>只演示一件事：能否拒绝原来的错答，又不把另一种合理处理判错。准备好 Git 和 uv 后，用下面三行重放预录判定。首次获取代码和依赖需要联网；离线演示不会发起新的 Codex 作答。</p>
 <pre><code>git clone --branch v0.1.0 --depth 1 https://github.com/shihao-zhang/practice2bench.git
 cd practice2bench
 uv run --locked p2b demo --offline --out runs/first-review</code></pre>
