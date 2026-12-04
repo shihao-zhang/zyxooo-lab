@@ -20,7 +20,6 @@ article h2 { margin:3rem 0 .6rem; border-top:1px solid var(--rule); padding-top:
 article h3 { margin:1.8rem 0 .5rem; font-size:19px; }
 p { margin:1rem 0; }
 .meta,figcaption { color:var(--muted); font-size:14px; }
-article header aside { padding-left:1rem; border-left:2px solid var(--rule); }
 article footer { margin-top:2rem; border-top:1px solid var(--rule); }
 ul,ol { padding-inline-start:1.5rem; }
 li + li { margin-top:.35rem; }

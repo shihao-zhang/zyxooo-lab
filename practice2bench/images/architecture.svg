@@ -1,96 +1,59 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 436" width="760" height="436" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" role="img" aria-label="practice2bench 的结构：Skill 提议，CLI 把关">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">Practice → Bench：出题、执行与判分的分工</title>
+  <desc id="desc">专家用当时的材料给出判断。出题 Agent 加载 Skill 主持盲访谈并提交题稿。CLI 冻结材料、校验题包，只将题面和可见材料交给被测 Agent；判分器接收产物与判据，不接收被测配置。本地保存题包、运行证据与回归报告。</desc>
   <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0 0L10 5L0 10z" fill="#c3c2b7"/>
-    </marker>
-    <marker id="arr-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M0 0L10 5L0 10z" fill="#2a78d6"/>
-    </marker>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#607e70"/></marker>
+    <style>
+      text{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#263f36}
+      .title{font:700 44px Georgia,serif}.sub{font-size:24px;fill:#496456}.label{font-size:18px;font-weight:700;fill:#496456}
+      .head{font-size:27px;font-weight:700}.detail{font-size:20px;fill:#455d50}.edge{font-size:17px;fill:#496456}
+      .flow{fill:none;stroke:#607e70;stroke-width:2.5;marker-end:url(#arrow)}
+    </style>
   </defs>
-  <rect width="760" height="436" fill="#ffffff"/>
-
-  <!-- title -->
-  <text x="24" y="34" font-size="16" font-weight="600" fill="#191919">practice2bench 的结构：Skill 提议，CLI 把关</text>
-  <text x="24" y="56" font-size="12" fill="#515151">专家只做判断；方法交给可替换的 Agent，能不能信交给代码</text>
-
-  <!-- lane labels -->
-  <g font-size="11.5" font-weight="600" fill="#515151">
-    <text x="24" y="92">人</text>
-    <text x="172" y="92">方法层</text>
-    <text x="362" y="92">信任层</text>
-    <text x="604" y="92">外部与本地</text>
+  <rect width="1200" height="690" fill="#f8f7f3"/>
+  <text class="title" x="56" y="68">Practice → Bench</text>
+  <text class="sub" x="56" y="109">谁来出题，谁来作答，谁能看到判据？</text>
+  <path d="M56 137H1144" stroke="#c8d5cc"/>
+  <text class="label" x="56" y="175">出题 · 专家判断与访谈</text>
+  <text class="label" x="423" y="175">本地 · 题包与运行控制</text>
+  <text class="label" x="889" y="175">评测 · 各自独立的上下文</text>
+  <g>
+    <rect x="56" y="198" width="250" height="104" rx="6" fill="#edf1eb" stroke="#c8d5cc"/>
+    <text class="head" x="78" y="240">领域专家</text>
+    <text class="detail" x="78" y="276">选定事件，给出判断依据</text>
+    <path class="flow" marker-start="url(#arrow)" d="M177 306V351"/>
+    <text class="edge" x="192" y="335">盲访谈</text>
+    <rect x="56" y="355" width="250" height="114" rx="6" fill="#edf1eb" stroke="#c8d5cc"/>
+    <text class="head" x="78" y="400">出题 Agent</text>
+    <text class="detail" x="78" y="439">用 Skill 起草判据与样本</text>
   </g>
-
-  <!-- expert -->
-  <rect x="24" y="160" width="112" height="120" rx="8" fill="none" stroke="#c3c2b7" stroke-width="1.25"/>
-  <text x="36" y="184" font-size="13" font-weight="600" fill="#191919">专家</text>
-  <g font-size="11.5" fill="#515151">
-    <text x="36" y="206">点名事件</text>
-    <text x="36" y="225">确认材料够答题</text>
-    <text x="36" y="244">说出当时的要求</text>
-    <text x="36" y="263">给样本标对错</text>
+  <g>
+    <rect x="423" y="198" width="294" height="271" rx="6" fill="#e5eee8" stroke="#b6c8bc"/>
+    <text class="head" x="447" y="247">p2b CLI</text>
+    <path d="M447 267H693" stroke="#b6c8bc"/>
+    <text class="detail" x="447" y="308">冻结当时可见的材料</text>
+    <text class="detail" x="447" y="348">校验题包与判据来源</text>
+    <text class="detail" x="447" y="388">隔离运行，收集产物</text>
+    <text class="detail" x="447" y="428">汇总判定与回归结果</text>
+    <path class="flow" d="M420 382H309"/><text class="edge" x="330" y="372">冻结材料</text>
+    <path class="flow" d="M309 440H420"/><text class="edge" x="338" y="431">题稿</text>
   </g>
-
-  <!-- skill -->
-  <rect x="172" y="150" width="150" height="136" rx="8" fill="#e1ecf9" stroke="#2a78d6" stroke-width="2"/>
-  <text x="184" y="174" font-size="13" font-weight="600" fill="#191919">出题 Agent</text>
-  <text x="184" y="192" font-size="11.5" fill="#515151">加载 p2b-author Skill</text>
-  <g font-size="11.5" fill="#191919">
-    <text x="184" y="218">主持盲访谈</text>
-    <text x="184" y="237">起草判据</text>
-    <text x="184" y="256">造四类对照样本</text>
+  <g>
+    <rect x="889" y="198" width="255" height="114" rx="6" fill="#eef0f4" stroke="#cbd2dd"/>
+    <text class="head" x="912" y="242">被测 Agent</text>
+    <text class="detail" x="912" y="282">依题面和可见材料作答</text>
+    <path class="flow" d="M720 235H886"/><text class="edge" x="748" y="224">题面、材料</text>
+    <path class="flow" d="M886 291H720"/><text class="edge" x="770" y="281">产物</text>
+    <rect x="889" y="355" width="255" height="114" rx="6" fill="#f3eee3" stroke="#d8cbb0"/>
+    <text class="head" x="912" y="400">判分器</text>
+    <text class="detail" x="912" y="439">不加载被测配置</text>
+    <path class="flow" d="M720 382H886"/><text class="edge" x="747" y="372">产物、判据</text>
+    <path class="flow" d="M886 440H720"/><text class="edge" x="760" y="430">逐项判定</text>
   </g>
-  <text x="184" y="276" font-size="11" fill="#515151">草稿要过 CLI 校验</text>
-
-  <!-- cli -->
-  <rect x="362" y="104" width="206" height="276" rx="8" fill="none" stroke="#c3c2b7" stroke-width="1.25"/>
-  <text x="374" y="128" font-size="13" font-weight="600" fill="#191919">p2b CLI</text>
-  <text x="556" y="128" font-size="11" fill="#515151" text-anchor="end">Python，不含模型 SDK</text>
-  <g font-size="11.5" fill="#191919">
-    <rect x="374" y="144" width="182" height="30" rx="6" fill="#f0f0ed"/>
-    <text x="384" y="164">导入轨迹 · 切片冻结材料</text>
-    <rect x="374" y="182" width="182" height="30" rx="6" fill="#f0f0ed"/>
-    <text x="384" y="202">盲上下文 · 揭开候选终稿</text>
-    <rect x="374" y="220" width="182" height="30" rx="6" fill="#f0f0ed"/>
-    <text x="384" y="240">题包校验：锚点、版本、可计分</text>
-    <rect x="374" y="258" width="182" height="30" rx="6" fill="#f0f0ed"/>
-    <text x="384" y="278">隔离运行 · 无害标记</text>
-    <rect x="374" y="296" width="182" height="30" rx="6" fill="#f0f0ed"/>
-    <text x="384" y="316">评分 · 五类结果</text>
-    <rect x="374" y="334" width="182" height="30" rx="6" fill="#f0f0ed"/>
-    <text x="384" y="354">回归报告 · 先 A/A 再 A/B</text>
-  </g>
-
-  <!-- external -->
-  <rect x="604" y="228" width="132" height="64" rx="8" fill="none" stroke="#c3c2b7" stroke-width="1.25"/>
-  <text x="616" y="252" font-size="13" font-weight="600" fill="#191919">被测 Codex</text>
-  <text x="616" y="274" font-size="11.5" fill="#515151">快照配置 · 只读</text>
-
-  <rect x="604" y="312" width="132" height="64" rx="8" fill="none" stroke="#c3c2b7" stroke-width="1.25"/>
-  <text x="616" y="336" font-size="13" font-weight="600" fill="#191919">judge Codex</text>
-  <text x="616" y="358" font-size="11.5" fill="#515151">看不到被测配置</text>
-
-  <rect x="604" y="144" width="132" height="68" rx="8" fill="none" stroke="#c3c2b7" stroke-width="1.25" stroke-dasharray="3 3"/>
-  <text x="616" y="168" font-size="13" font-weight="600" fill="#191919">本地存储</text>
-  <text x="616" y="190" font-size="11.5" fill="#515151">题库 · 运行记录</text>
-  <text x="616" y="206" font-size="11.5" fill="#515151">使用历史</text>
-
-  <!-- arrows: expert <-> skill -->
-  <path d="M138 218H170" fill="none" stroke="#c3c2b7" stroke-width="1.25" marker-start="url(#arr)" marker-end="url(#arr)"/>
-  <text x="154" y="210" font-size="11" fill="#515151" text-anchor="middle">访谈</text>
-
-  <!-- skill <-> cli -->
-  <path d="M324 196H360" fill="none" stroke="#2a78d6" stroke-width="1.5" marker-end="url(#arr-a)"/>
-  <text x="342" y="188" font-size="11" fill="#2a78d6" text-anchor="middle">提议</text>
-  <path d="M360 244H324" fill="none" stroke="#c3c2b7" stroke-width="1.25" marker-end="url(#arr)"/>
-  <text x="342" y="236" font-size="11" fill="#515151" text-anchor="middle">上下文</text>
-
-  <!-- cli -> external -->
-  <path d="M568 178H602" fill="none" stroke="#c3c2b7" stroke-width="1.25" marker-start="url(#arr)" marker-end="url(#arr)"/>
-  <path d="M568 273H602" fill="none" stroke="#c3c2b7" stroke-width="1.25" marker-end="url(#arr)"/>
-  <path d="M568 311H586V344H602" fill="none" stroke="#c3c2b7" stroke-width="1.25" marker-end="url(#arr)"/>
-
-  <!-- footer notes -->
-  <text x="24" y="410" font-size="11.5" fill="#515151">发给被测 Codex 和 judge 的内容，都可以先用 --plan 列出来再决定是否运行</text>
-  <text x="736" y="428" font-size="11" fill="#7a7a7a" text-anchor="end">只画 v0.1 已实现的部分</text>
+  <path class="flow" marker-start="url(#arrow)" d="M570 473V531"/>
+  <text class="edge" x="587" y="509">本地读写</text>
+  <rect x="56" y="535" width="1088" height="78" rx="6" fill="#edf1eb" stroke="#c8d5cc"/>
+  <text class="head" x="78" y="583">本地存储</text>
+  <text class="detail" x="320" y="581">冻结的题包</text><text class="detail" x="563" y="581">运行记录与产物</text><text class="detail" x="895" y="581">回归对比报告</text>
+  <text class="edge" x="56" y="655">出题时先记录专家的要求，再揭开候选终稿。终稿是一个可能的答案，不是唯一的判据。</text>
 </svg>
