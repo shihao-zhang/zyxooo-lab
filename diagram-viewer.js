@@ -13,18 +13,19 @@
     const project = thumbnail.closest('.project');
     const preview = thumbnail.querySelector('img');
     const name = project.querySelector('h3').firstChild.textContent.trim();
+    const caption = thumbnail.dataset.caption || '架构图';
     const links = [...project.querySelectorAll('a')].filter(link => link.href === thumbnail.href);
     for (const link of links) {
       link.setAttribute('aria-haspopup', 'dialog');
       link.setAttribute('aria-controls', dialog.id);
-      link.setAttribute('aria-label', '预览 ' + name + ' 架构图');
-      link.title = '预览架构图';
+      link.setAttribute('aria-label', '预览 ' + name + ' ' + caption);
+      link.title = '预览' + caption;
       link.querySelector('.arrow')?.remove();
       link.addEventListener('click', event => {
         if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         opener = link;
-        title.textContent = name;
+        title.textContent = thumbnail.dataset.caption ? name + ' · ' + caption : name;
         original.href = link.href;
         image.src = preview.src;
         image.alt = preview.alt;

@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice → Bench (p2b)：让每个专家都成为 Benchmaker</title>
+<meta name="description" content="大模型进入专业工作之后，问题从“它能不能做”变成了“它能不能按我的标准做好我的活”。practice2bench（p2b）想让每个专家都成为 Benchmaker：从自己的实践里萃取评测题，检验自己日常使用的 Agent。">
+<meta name="author" content="Sean">
+<link rel="canonical" href="https://zyxooo.com/practice2bench/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Practice → Bench (p2b)：让每个专家都成为 Benchmaker">
+<meta property="og:description" content="大模型进入专业工作之后，问题从“它能不能做”变成了“它能不能按我的标准做好我的活”。practice2bench（p2b）想让每个专家都成为 Benchmaker：从自己的实践里萃取评测题，检验自己日常使用的 Agent。">
+<meta property="og:url" content="https://zyxooo.com/practice2bench/">
+<meta property="og:image" content="https://zyxooo.com/practice2bench/images/cover.png">
+<meta property="og:image:width" content="1344">
+<meta property="og:image:height" content="770">
+<meta property="article:published_time" content="2026-12-03">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Practice → Bench (p2b)：让每个专家都成为 Benchmaker">
+<meta name="twitter:description" content="大模型进入专业工作之后，问题从“它能不能做”变成了“它能不能按我的标准做好我的活”。practice2bench（p2b）想让每个专家都成为 Benchmaker：从自己的实践里萃取评测题，检验自己日常使用的 Agent。">
+<meta name="twitter:image" content="https://zyxooo.com/practice2bench/images/cover.png">
+<style>
+:root {
+  --text: #1f2328;
+  --muted: #59636e;
+  --line: #d8dee4;
+  --soft: #f6f8fa;
+  --accent: #1f6feb;
+  --bg: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #e6edf3;
+    --muted: #9198a1;
+    --line: #30363d;
+    --soft: #161b22;
+    --accent: #4493f8;
+    --bg: #0d1117;
+  }
+  figure img { background: #ffffff; }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+    "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  font-size: 17px;
+  line-height: 1.85;
+}
+article { max-width: 760px; margin: 0 auto; padding: 48px 20px 96px; }
+header h1 { font-size: 30px; line-height: 1.35; margin: 0 0 12px; letter-spacing: 0.01em; }
+.meta { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
+.article-nav { display:flex; flex-wrap:wrap; gap:1.5em; margin-bottom:1.2rem; font-size:14px; }
+h2 { font-size: 23px; line-height: 1.4; margin: 56px 0 16px; padding-top: 8px; border-top: 1px solid var(--line); }
+h3 { font-size: 18px; margin: 32px 0 10px; }
+p { margin: 0 0 16px; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+strong { font-weight: 600; }
+ul, ol { padding-left: 1.4em; margin: 0 0 16px; }
+li { margin: 6px 0; }
+blockquote {
+  margin: 20px 0; padding: 12px 18px; border-left: 3px solid var(--line);
+  background: var(--soft); color: var(--muted); font-size: 15px; border-radius: 0 6px 6px 0;
+}
+blockquote p { margin: 0; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em;
+  background: var(--soft); padding: 1px 5px; border-radius: 4px; }
+figure { margin: 28px 0; }
+figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 8px; }
+figcaption { color: var(--muted); font-size: 13px; text-align: center; margin-top: 8px; }
+.table-wrap { overflow-x: auto; margin: 0 0 20px; -webkit-overflow-scrolling: touch; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; line-height: 1.6; }
+th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+th { background: var(--soft); font-weight: 600; white-space: nowrap; }
+.toc { margin: 0 0 32px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 8px; font-size: 15px; }
+.toc summary { cursor: pointer; font-weight: 600; }
+.toc ol { margin: 10px 0 0; padding-left: 1.2em; list-style: none; }
+.toc li { margin: 4px 0; }
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  article { padding-top: 28px; }
+  header h1 { font-size: 24px; }
+  h2 { font-size: 20px; }
+}
+</style>
+</head>
+<body>
+<article>
+<header>
+<nav class="article-nav" aria-label="项目导航"><a href="../#practice">← zyxooo Lab · Build</a><a href="https://github.com/shihao-zhang/practice2bench">开源仓库 ↗</a></nav>
+<h1>Practice → Bench (p2b)：让每个专家都成为 Benchmaker</h1>
+<p class="meta">Sean · 2026-12-03</p>
+<figure><img src="images/cover.png" alt="封面：从专家实践到回归决策" width="1344"><figcaption>封面 · 从专家实践到回归决策</figcaption></figure>
+</header>
+<nav class="toc" aria-label="目录"><details open><summary>目录</summary><ol><li><a href="#引言">引言</a></li><li><a href="#一公开榜单为什么帮不了专家">一、公开榜单为什么帮不了专家？</a></li><li><a href="#二好题从哪里来">二、好题从哪里来？</a></li><li><a href="#三怎么把一眼看出好坏变成判据">三、怎么把“一眼看出好坏”变成判据？</a></li><li><a href="#四题目怎么跑起来又不越界">四、题目怎么跑起来，又不越界？</a></li><li><a href="#五分数变了是真的吗">五、分数变了，是真的吗？</a></li><li><a href="#六题目能交给别人用吗">六、题目能交给别人用吗？</a></li><li><a href="#七尚未验证的假设">七、尚未验证的假设</a></li><li><a href="#附录-a资料索引">附录 A：资料索引</a></li><li><a href="#附录-b设计演变时间线">附录 B：设计演变时间线</a></li></ol></details></nav>
+<h2 id="引言">引言</h2>
+<p>大模型和 Agent 进入律师、医生、财务、工程师的日常工作之后，问题变了：大家不再关心“它能不能做”，而是关心“它能不能按我的标准做好我的活”。公开榜单回答不了后一个问题，能回答它的只有你自己出的题。我们把给 AI 出题的人叫作 <strong>Benchmaker</strong>。<strong>practice2bench（简称 p2b）想做的，是让每个专家都能成为 Benchmaker：从自己的实践里萃取出能反映自己判断标准的评测题，再用这些题检验自己日常使用的 Agent 配置。</strong></p>
+<p>这篇文章按问题组织，每章回答一个问题，结构相同：先看业界和学界怎么做，再写我们的思考（包括我们一开始想错的地方），最后说明 practice2bench 具体怎么做。第七章列出项目尚未被证明的假设，以及什么样的结果会证明我们错了。附录 A 是资料索引，标明了每条资料的核实状态；附录 B 是设计演变的时间线。</p>
+<blockquote>
+<p><em>关于这篇文章的来历：项目的 v0 设计是作者和 Claude 通过一轮逐层追问（reframe、grilling）得出的。之后作者在文档评论区挑出了一些设计矛盾，Claude 以此为例自己做了整体复盘，作者又请 GPT 6.2 Astra 和 Gemini 4 Carbon 两个模型做了独立评审，最后才有了 v1。文中凡是说“我们一开始以为”的地方，都是这个过程中真的被推翻过的判断。</em></p>
+</blockquote>
+<h2 id="一公开榜单为什么帮不了专家">一、公开榜单为什么帮不了专家？</h2>
+<p>公开榜单衡量的是模型在一个公共题库上的平均水平，而专家关心的是它做自己手上的活、按自己的标准衡量时表现如何。两者之间差在三处：题目不是你的工作，标准不是你的标准，题目还可能早已出现在训练数据里。</p>
+<h3 id="外部怎么做">外部怎么做</h3>
+<p>业界已经开始让专家出题。OpenAI 的 <a href="https://openai.com/index/gdpval/" target="_blank" rel="noopener">GDPval</a> 从 44 个职业中挑选平均从业 14 年的专业人士，以他们真实的工作产物（法律文书、工程图纸、护理计划等）为基础出题，再由同行业专家在不知道哪份出自模型的情况下，比较模型产物和人类产物。<a href="https://openai.com/index/healthbench/" target="_blank" rel="noopener">HealthBench</a> 走得更细：262 位医生为 5000 段对话分别写了专属的评分细则，总计 48,562 条判据。</p>
+<p>在机构之外，自己动手出题的做法已经形成一条从个人到社区的谱系：</p>
+<ul>
+<li><strong>个人。</strong> Nicholas Carlini 的 <a href="https://github.com/carlini/yet-another-applied-llm-benchmark" target="_blank" rel="noopener">yet-another-applied-llm-benchmark</a>（GitHub 约 1.1k star）收录了近 100 道测试，全部从他自己与各家模型的真实对话记录里抽出。他为此写了一套描述测试的小语言，模型生成的代码会放进容器实际运行后再判分；他也明说这不是严谨的学术评测。此后不少人（例如 ezyang）<a href="https://blog.ezyang.com/2025/04/why-you-should-maintain-a-personal-llm-coding-benchmark/" target="_blank" rel="noopener">照此搭建</a>了自己的题库；Simon Willison 甚至只用<a href="https://simonwillison.net/2024/Oct/25/pelicans-on-a-bicycle/" target="_blank" rel="noopener">一道“画一只骑自行车的鹈鹕”</a>，就长期跟踪各家模型。</li>
+<li><strong>专业领域的个人。</strong> <a href="https://github.com/zenzen-sol/personal-benchmark" target="_blank" rel="noopener">personal-benchmark</a> 把同样的思路带进律师工作：先自己写下答案要点，再拿模型的回答来对照，对外发送前先去标识化，亲手抽查 judge 的评分。它的结构很规范，但项目还处于早期。</li>
+<li><strong>社区。</strong> <a href="https://scale.com/blog/humanitys-last-exam" target="_blank" rel="noopener">Humanity's Last Exam</a> 向全球专家征题，近千位专家投稿，奖池 50 万美元，入选者受邀成为论文合著者。<a href="https://github.com/openai/evals" target="_blank" rel="noopener">OpenAI Evals</a>（约 1.96 万 star）提供写评测的框架，既能用自己的数据建私有评测，也接受社区提交。Terminal-Bench 也持续接受社区提交新题。</li>
+</ul>
+<p>这条谱系的共同点是：题目来自出题人自己的真实经验。两侧各有短板：个人这一侧大多是单轮任务，测的是模型本身，而不是在你的工作环境里多步操作的整套 Agent，也没有判断分数变化是否可信的协议；社区这一侧的题目一旦公开，就要面对被针对、被训练的风险。</p>
+<figure><img src="images/eval-landscape-map.png" alt="评测项目定位地图：按评测为谁而做、测的是模型还是整套 Agent 分区" loading="lazy" width="1344"><figcaption>评测项目定位 · 按评测为谁而做、测的是模型还是整套 Agent 分区</figcaption></figure>
+
+<p>图中只标出各项目所在的区域，区域内的位置不代表程度高低。虚线箭头是私有题库进入公共一侧的路径：脱敏后向社区贡献题目，或者只公开成绩、不公开题目（SWE-Bench Pro 的商业子集就是这样做的）。走前一条路的代价是题目一旦公开，就失去了“私有、没被训练过”的价值。图上没有画出的另一个差别是题库形态：公共榜单多是一次性发布的快照，个人题库则随工作持续增长。</p>
+<h3 id="我们的思考">我们的思考</h3>
+<p>机构级的做法擅长规模、公开和交叉复核，但有三处难点，个人从自己的实践出题更有条件处理，这样出的题对机构乃至前沿模型团队也有价值（见第六章）：</p>
+<ul>
+<li><strong>题目离开了现场。</strong> 专家在外部平台上凭记忆出题，当时的材料和出错的那一刻大都丢在了转述里；真实的案卷、病历和生产数据又不能上传到第三方标注平台，能进入公开评测的，多是改写或脱敏过的版本。</li>
+<li><strong>指标会扭曲出题。</strong> 当平台用"至少挑出 N 个错"或"基线模型得分低于某个值"来决定题目能否入选时，出题人就会去抠细枝末节，或者编造脱离实际的难题。</li>
+<li><strong>先写标准还是先看输出。</strong> 只盯着输出挑错，标准容易变成针对个别错误的补丁；在白纸上先写完整的评分细则，门槛又太高，还会漏掉实际会出的错。</li>
+</ul>
+<h3 id="practice2bench-的做法">practice2bench 的做法</h3>
+<p>题目来自专家自己的实践，首要用途是回归：检验自己日常使用的 Agent harness 或 Model 改动后变好还是变坏。评测题是一把量具，量的是 Agent 能不能按你的标准做好你的活。要让它可信，得回答五个问题，这也是后面四章的主线：</p>
+<ul>
+<li><strong>题从现场切出来。</strong> 现场有专家自己都说不全的东西：当时的材料、出错的那一刻、改前改后的差异。凭记忆写题会把它们丢掉，所以 p2b 从 Agent 实际出错、或专家实际避免了出错的会话轨迹里切题（见第二章）。</li>
+<li><strong>收题看价值，不看模型得分。</strong> 一旦“难倒模型”成了门槛，难度就会来自歧义和陷阱，而不是专业判断。所以收录只问两句：这道题愿意长期留着吗？考的是真正的判断还是陷阱？（见第二章）</li>
+<li><strong>先说要求，再看终稿。</strong> 终稿里混着事后才出现的信息，拿它当标准，会冤枉按当时要求作答的 Agent。所以专家先在看不到终稿时说出要求，再拿终稿对照；每条判据都要能追溯到当时材料里的原文（见第三章）。</li>
+<li><strong>能跑，也确实能解。</strong> 题目附带当时的材料快照和判分脚本。快照缺了关键材料，考的就成了另一道“缺材料”的题，所以只有专家确认仅凭这些材料就能作答的题，才计分（见第四章）。</li>
+<li><strong>分数变了，先问是不是噪声。</strong> 几十道题上的分数变化，多半是运行波动。先用同一配置重复运行，测出波动；差异超出波动才下结论，否则如实报告“差异不足以判断”（见第五章）。</li>
+</ul>
+<p>把题目交给同行或买方使用，是另一个核心场景（见第六章）。</p>
+<h2 id="二好题从哪里来">二、好题从哪里来？</h2>
+<p>好题出自专家真实遇到过的工作现场，而且专家愿意把它长期留在题库里。题目难不难，不是判断标准。</p>
+<h3 id="外部怎么做_1">外部怎么做</h3>
+<p>Hamel Husain 和 Shreya Shankar 把<a href="https://hamel.dev/blog/posts/evals-faq/why-is-error-analysis-so-important-in-llm-evals-and-how-is-it-performed.html" target="_blank" rel="noopener">错误分析</a>视为评测工作的起点：先逐条阅读真实轨迹，给每条写下自由形式的问题笔记（开放编码），再把这些笔记归纳成一份失败分类表（轴向编码）。这个方法借自社会学的扎根理论，核心是先看数据、再定类别，以免只找到自己事先想象过的失败。</p>
+<p>Anthropic 的 <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Agent 评测实践</a>给出了一个务实的起点：不需要几百道题，从真实失败中整理出 20–50 道简单的题就足够开始。文中还提醒，如果前沿模型在大量尝试中一次都没通过（文中的例子是 100 次全失败），通常说明题目或评分器本身有问题，而不是 Agent 无能。个人题库只跑几次，不能直接套用这条。</p>
+<h3 id="我们的思考_1">我们的思考</h3>
+<p><strong>别让专家写题，让专家在现场做判断。</strong> 这是我们对“好题从哪里来”最根本的回答，理由有三层。</p>
+<ol>
+<li><strong>隐性知识本来就说不全。</strong> 哲学家 Polanyi 把这一点概括为 we can know more than we can tell（<a href="https://infed.org/dir/michael-polanyi-and-tacit-knowledge/" target="_blank" rel="noopener">The Tacit Dimension</a>，1966）。让专家在空白表单上把经验写成题目，等于要求他做最不擅长的事。</li>
+<li><strong>专家的判断由情境触发。</strong> Klein 的识别启动决策模型认为，专家是看到具体情况才认出问题、做出判断的，关键决策法正是据此围绕具体事件提问（<a href="https://www.taylorfrancis.com/books/9780429134845/chapters/10.1201/9780849375477-612" target="_blank" rel="noopener">Klein 与 Armstrong，2005</a>）。脱离情境凭空出题，这种判断就触发不了。所以要保留情境，让专家在情境里判断，而不是请他描述判断。</li>
+<li><strong>每多一道转述，信息只会少、不会多。</strong> 借信息论里“数据处理不等式”的直觉打个比方：从工作现场到专家的记忆、再到写出来的题，每一步处理都不会增加关于原事件的信息。所以要从源头取材，人只补充源头里没有的那部分：为什么这样判断。</li>
+</ol>
+<p>这也解释了专家网络平台上人工出题的局限：专家在外部平台上凭记忆写题，现场材料、出错的那一刻、改前改后的差异，大都在重新转述时丢掉了，留下的是记得住、写得出的部分，而这恰恰是隐性经验最薄弱的地方。当然，这种模式也有个人从现场取材做不到的优势：题目可以公开、可以大规模生产、可以由多位专家交叉复核。</p>
+<p>v0 设计最初选的是自动挖掘：从轨迹中识别"会话内纠正""反复返工""会话结束后专家又手动修改"这几类信号，每周自动推荐候选题。两位评审都指出了它的盲点：</p>
+<ul>
+<li><strong>只挖失败，会漏掉专家价值最集中的地方。</strong> 一次提前的追问可能避免了一整天的返工，但轨迹里不会留下任何纠正或返工的信号。专家的隐性经验，往往恰恰体现在"没出错"的地方。我们把这一类称为成功避错事件。</li>
+<li><strong>用已经推荐出来的候选去调整推荐规则，永远看不到漏掉的那部分。</strong></li>
+<li><strong>自动化做得太早。</strong> 在还不知道哪类题真正有价值之前，花大力气做挖掘器，等于在优化一个还没验证过的环节。</li>
+</ul>
+<p><strong>验收指标本身会被钻空子。</strong> 一旦“基线模型做不对”成为准入门槛，出题方就可以靠歧义、陷阱或缺失信息，批量制造难倒模型却没有价值的题；用这样的数据训练，能刷高榜单，却学不到真实的能力。公开案例里也能看到这种激励的副作用：Humanity's Last Exam 的入选标准正是难倒前沿模型；<a href="https://www.futurehouse.org/research/hle-exam" target="_blank" rel="noopener">FutureHouse</a> 抽查了其中纯文本的化学与生物题，发现约 29% 的答案与同行评审文献直接冲突，并认为原因出在建题时使用的激励。所以我们明确放弃了“模型得分低才是好题”这个标准。心理测量学在命题时看的是区分度，即一道题能不能把强和弱分开，而不是有多少人答错。对个人来说，标准还可以更简单：这道题我愿意长期留着吗？</p>
+<h3 id="practice2bench-的做法_1">practice2bench 的做法</h3>
+<ul>
+<li><strong>第一版（v0.1）由专家点名事件。</strong> 失败事件和成功避错事件都可以点名。事件发生时只需记一句线索，每周集中出题时再展开。</li>
+<li><strong>收录只问两句话：</strong> 这道题我愿意长期留着吗？它考的是这个领域里真正的判断，还是一个陷阱？</li>
+<li><strong>检查难点来源。</strong> 难点必须来自领域判断；如果来自歧义、陷阱或缺材料，就不收，或者改成可澄清项。“不同但正确”的对照样本也在防这个问题（可澄清项和对照样本见第三章）。</li>
+<li><strong>价值评分只作权重。</strong> 出现频率、做错的代价、是否代表专业门槛，各打 1–3 分，只用于排序和加权，不作为收录条件。</li>
+<li><strong>自动挖掘延后。</strong> 等作者自用 6 周、积累了工时和弃题记录，确认值得做之后再做。</li>
+</ul>
+<h2 id="三怎么把一眼看出好坏变成判据">三、怎么把“一眼看出好坏”变成判据？</h2>
+<p>把专家的直觉变成判据，关键不在于问得多，而在于问的顺序：先让专家在看不到终稿的情况下说出要求，再拿终稿来对照。</p>
+<h3 id="外部怎么做_2">外部怎么做</h3>
+<p>认知心理学做专家知识萃取已有几十年的历史。<a href="https://www.cs.ox.ac.uk/publications/publication13410-abstract.html" target="_blank" rel="noopener">关键决策法</a>（Critical Decision Method）不让专家泛泛地谈经验，而是围绕一个具体事件，用探针式的问题做多轮回溯，产出一份关键线索清单。<a href="https://uwe-repository.worktribe.com/output/9887108/applied-cognitive-task-analysis-acta-a-practitioners-toolkit-for-understanding-cognitive-task-demands" target="_blank" rel="noopener">ACTA</a>（Applied Cognitive Task Analysis）把这套方法简化到非心理学背景的人也能上手，其中的"知识审计"一步专门问专家与新手的差别。</p>
+<p>大模型评测领域也碰到了怎么把人的判断写成判据的问题。<a href="https://arxiv.org/abs/2404.12272" target="_blank" rel="noopener">EvalGen</a> 的用户研究发现了"判据漂移"：人需要先有判据才能评分，但评分的过程又会改变判据本身。HealthBench 给了一种判据的写法：每道题有自己的一组判据，每条判据带 −10 到 10 的分值，负分用来惩罚不该出现的行为。</p>
+<p>还有一个反面案例。OpenAI 在整理 <a href="https://openai.com/index/introducing-swe-bench-verified/" target="_blank" rel="noopener">SWE-bench Verified</a> 时发现，有一道 scikit-learn 的题，issue 只说某个参数被忽略了，测试却要求输出一条文字完全一致的弃用警告，而这段文字是在 issue 之后的 PR 讨论中才定下来的，做题的人根本看不到。在抽检的 1,699 个原始 SWE-bench 样本中，61.1% 被标记为测试过于具体或不公平，38.3% 被标记为问题描述不充分（同一样本可能同时带两类标记）。</p>
+<h3 id="我们的思考_2">我们的思考</h3>
+<p>SWE-bench 踩到的坑，我们的 v0 设计也踩了，而且踩了两次：</p>
+<ol>
+<li><strong>把专家终稿直接当作满分答案。</strong> 终稿里可能包含事后才出现的信息。比如客户在初稿之后才把收入口径从订单改成回款，那么一个完全按当时指令作答的 Agent 反而会被扣分。这是两位评审都指出的最严重的问题。</li>
+<li><strong>先给专家看终稿，再访谈。</strong> 我们设计了一份三栏对照报告，开头就展示专家后来的修改，结果恰恰诱导专家用事后的理解去解释当时的判断。</li>
+</ol>
+<p>判据漂移消除不了，能做的是把它安排到流程里正确的位置：先做盲访谈（回溯时暂不展示终稿），让专家按当时的信息口述要求；再揭开终稿，把终稿和判据的差异当成需要判断的信息，而不是直接照着终稿改判据。</p>
+<figure><img src="images/authoring-protocol.png" alt="出题协议：8 步，揭开终稿前后分开" loading="lazy" width="1344"><figcaption>出题协议 · 8 步，揭开终稿前后分开</figcaption></figure>
+
+<h3 id="practice2bench-的做法_2">practice2bench 的做法</h3>
+<ul>
+<li><strong>盲访谈由 CLI 强制执行，不只写在说明里。</strong> 揭开之前，交给 Skill 的上下文里根本不包含终稿；揭开之后新写或修改的判据，会被自动标记，提醒复核时重点看。</li>
+<li><strong>终稿只是候选答案。</strong> 每条判据都必须有一个来源锚点，指向当时材料中的一段原文，并由 CLI 校验这段原文确实存在。从当时材料推不出的要求，要么转为可澄清项（Agent 主动问到就得分），要么不计分。</li>
+<li><strong>每条判据标明依据类型：</strong> 业务硬约束、机构约定或个人偏好。这样"违反了工作要求"和"只是我更喜欢另一种做法"就不会被混为一谈。</li>
+<li><strong>每道题至少配四份对照样本：</strong> 应通过、应失败、不同但正确、相邻案例。"不同但正确"专门防止 SWE-bench 那样误杀合理解法。"相邻案例"借自 NLP 的 <a href="https://aclanthology.org/2020.acl-main.442/" target="_blank" rel="noopener">CheckList</a> 行为测试：只改变一个条件，并事先写明结果应该保持不变还是应该随之改变。</li>
+</ul>
+<p><a href="https://github.com/shihao-zhang/practice2bench/blob/main/docs/review.md">看一道实际做出来的题：差旅报销（合成案例） ↗</a></p>
+<h2 id="四题目怎么跑起来又不越界">四、题目怎么跑起来，又不越界？</h2>
+<p>一道题要能跑，需要当时的材料和工具；要能跑得放心，还要限定被测 Agent 能写哪里、能向外发什么。当时的环境还原得越完整，工程量越大，所以我们按需还原。</p>
+<h3 id="外部怎么做_3">外部怎么做</h3>
+<p><a href="https://arxiv.org/abs/2601.11868" target="_blank" rel="noopener">Terminal-Bench</a> 把一道题定义为四件套：预装相关文件的容器、任务说明、验证测试、人工编写的参考解。它的运行框架 <a href="https://docs.harborframework.com/tasks/overview" target="_blank" rel="noopener">Harbor</a> 将这个格式通用化：由 <code>tests/test.sh</code> 做验证并写出分数；环境也不一定非得是 Dockerfile，只要运行方支持就行。<a href="https://arxiv.org/abs/2504.21798" target="_blank" rel="noopener">SWE-smith</a> 展示了另一种分工：先让 Agent 自己尝试安装仓库、跑通测试，再由开发者参考它的操作写出环境描述。软件测试领域的 <a href="https://github.com/kevin1024/vcrpy" target="_blank" rel="noopener">VCR.py</a> 则用录制与重放解决外部依赖：第一次运行时录下 HTTP 交互，之后直接重放。</p>
+<p>多轮任务是另一个难点。<a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener">τ-bench</a> 用语言模型模拟用户。<a href="https://arxiv.org/html/2506.07982v1" target="_blank" rel="noopener">τ²-Bench</a> 在电信场景里做了一个很有启发的对照：同一个任务，把所有工具都交给 Agent 的模式，与 Agent 必须指导用户自己操作的模式相比，gpt-4.1 的单次通过率下降约 18%，o4-mini 下降约 25%。Harbor 也提供了<a href="https://docs.harborframework.com/jobs/simulate-a-user" target="_blank" rel="noopener">模拟用户模式</a>，只是这种试验往往要跑很长时间。</p>
+<h3 id="我们的思考_3">我们的思考</h3>
+<p>v0 定了一个四级的环境保真度阶梯（文档包 → 目录快照 → 外部调用录制重放 → 容器），这一点评审认可了。但 v0 有三个假设是错的：</p>
+<ul>
+<li><strong>以为临时目录就等于安全。</strong> 一个真实的 Agent 可能继承了发消息、发邮件的权限，重复运行一次就重复发一次；它也可能顺着绝对路径改到原文件。我们原来只防了"数据发到哪里"，没防"Agent 会做什么"。</li>
+<li><strong>以为还原不完整也能将就。</strong> 假如原来的 Agent 漏读了文件夹里的一份补充协议，轨迹里就不会有它的读取记录，逆推出来的目录里也就没有这个附件。这时任何配置都会失败，而且每次都稳定失败——但考的已经是另一道"缺材料"的题了。</li>
+<li><strong>以为从旧轨迹中途开始重放没有问题。</strong> 如果新配置的长处恰恰是更早发现问题、主动追问，那么从出错前一刻才开始重放，它根本没有机会表现。τ²-Bench 的对照也说明了同一件事：信息和权限条件一变，考的就是另一道题。</li>
+</ul>
+<h3 id="practice2bench-的做法_3">practice2bench 的做法</h3>
+<ul>
+<li><strong>第一版只做两级环境：</strong> 文档包和当时材料的目录快照。录制重放和容器等到确实遇到靠快照无法复现的题时再做。</li>
+<li><strong>无人值守运行前必须具备五项保护：</strong> 临时副本、可验证的写入边界、对外发送限制、超时、预算。还要在工作目录外放一个无害的标记文件，用它检验隔离是否生效。</li>
+<li><strong>只有快照完整、且专家确认仅凭这些材料就能作答的题，才计分。</strong> 快照不完整的题仍然保存，作为不计分的经验档案留作参考。</li>
+<li><strong>出题时先定测试点：</strong> 这道题考的是首个关键决策，还是完整交付。多轮任务在第一版先把前几轮固化成上下文，之后再引入用户模拟器。</li>
+<li><strong>题包按 Harbor 的结构写，但不宣称整个题库都能直接运行。</strong> 只有在一个明确声明的环境中实际跑通的题，才承诺兼容。</li>
+</ul>
+<h2 id="五分数变了是真的吗">五、分数变了，是真的吗？</h2>
+<p>在只有几十道题的个人题库上，大多数"分数变了"都可能只是运行波动。一个好的回归工具，必须敢于说"差异不足以判断"。</p>
+<h3 id="外部怎么做_4">外部怎么做</h3>
+<p><a href="https://arxiv.org/abs/2507.02825" target="_blank" rel="noopener">Agentic Benchmark Checklist</a>（ABC）把 Agent 评测的可信度拆成两个问题：任务效度问的是"题目做对与否，是否只取决于被测的能力"；结果效度问的是"判分结果是否真的代表做对了"。它举了两个例子：SWE-bench-Verified 里错误的补丁也能通过测试；τ-bench 把空回复计为成功。这类问题会把 Agent 的表现高估或低估，偏差最高可达 100%（相对值）。</p>
+<p>judge 本身也需要被评测。Hamel Husain 建议用人工标注去校准 LLM judge，并分别看它在"该过"和"该不过"两类样本上的准确率（TPR 和 TNR）。personal-benchmark 也要求用户先亲手批改一批样本，确认 judge 和自己一致，再信任它。</p>
+<p>运行框架（harness）也会改变成绩。<a href="https://arxiv.org/abs/2405.15793" target="_blank" rel="noopener">SWE-agent</a> 的实验里，同样使用 GPT-4 Turbo，只用 Shell 的 Agent 在 SWE-bench Lite 上解决了 11%，SWE-agent 解决了 18%；把文件查看窗口从 100 行缩到 30 行，结果降到 14.3%。可靠性方面，τ-bench 提出了 pass^k，即 k 次运行全部成功的概率。Anthropic 给的例子很直观：单次成功率 75%，连续三次成功的概率只有约 42%。</p>
+<h3 id="我们的思考_4">我们的思考</h3>
+<p>v0 在这里的错误最多：</p>
+<ul>
+<li><strong>用 k 次运行结果给题目贴标签。</strong> v0 把 k 次全过的题标为"防退化哨兵"。但如果单次通过率只有 0.7，连续三次全过的概率也有 34.3%。这个标签不会让第四次更可靠。</li>
+<li><strong>用 3–5 份样本认证 judge。</strong> 一条判据如果只有两个正例、三个反例，各错一个，TPR 和 TNR 就是 1/2 和 2/3，没有任何意义。少量样本只能用来发现判据的歧义，不能证明 judge 可靠。</li>
+<li><strong>用配置哈希追溯配置。</strong> 主指令文件没变，但 skill 里的脚本更新了，哈希可能照样一致。而且一旦无法把旧配置装回去，就没法在今天的环境里重测。</li>
+<li><strong>在"谁来调用模型"上来回摇摆。</strong> v0 让 CLI 直接调用 LLM；作者在评论区追问后，改为 CLI 完全不调模型、judge 必须经无头 Agent（不开界面、由命令行直接运行的 Agent）调用；两位评审又指出这个硬约束没必要。最后定下来的做法是：judge 是一个接口，只约定输入、输出和错误语义，实现可以替换。</li>
+</ul>
+<h3 id="practice2bench-的做法_4">practice2bench 的做法</h3>
+<ul>
+<li><strong>先做 A/A，再做 A/B。</strong> 先用同一配置重复运行，测出每道题的波动；再交替运行新旧配置做比较。差异没有超出 A/A 波动范围时，结论就是"差异不足以判断"。这是一条启发式规则，不是统计检验，报告里会如实标注。</li>
+<li><strong>每次实验只改一个变量，并事先登记预期。</strong> 改配置之前先写下会受影响的题和判据，跑完再对照。</li>
+<li><strong>结果分五类：</strong> 通过、有效失败、超时、基础设施错误、无法判定。只有前两类计入能力分数。限流、judge 返回乱码这类问题，绝不能记成模型失败。</li>
+<li><strong>judge 还没经过独立盲标验证的判据，结果一律标为需人工复核。</strong></li>
+<li><strong>用配置清单代替配置哈希。</strong> 清单列出指令文件、skills、工具许可、模型版本等所有配置来源；发布前至少实际演练一次"导出 A → 切到 B → 恢复 A"。</li>
+<li><strong>judge 默认用干净配置调用用户已在用的 Agent。</strong> 它看不到被测配置，也不知道产物来自哪个配置。</li>
+</ul>
+<figure><img src="images/run-outcomes.png" alt="五类运行结果：三个判断点、五个去向，只有两类计入能力分数" loading="lazy" width="1344"><figcaption>五类运行结果 · 三个判断点、五个去向</figcaption></figure>
+
+<h2 id="六题目能交给别人用吗">六、题目能交给别人用吗？</h2>
+<p>能，前提是题包自己说清三件事：每条判据是硬性要求还是个人偏好，材料从哪里来，这组题曾经被谁用过。</p>
+<h3 id="外部怎么做_5">外部怎么做</h3>
+<p>GDPval 的评分方式揭示了一个容易被个人评测掩盖的区别：同行专家盲评时给出的是"更好 / 一样好 / 更差"的偏好判断，而题目作者另外提供了评分细则。"我更喜欢 A"和"B 违反了工作要求"是两种不同的结论。GDPval 也坦承自己只做一次性交付，还没有覆盖多轮修改和模糊需求。</p>
+<p>专家题目的交付已经有现成的形式。<a href="https://labs.scale.com/papers/swe_bench_pro" target="_blank" rel="noopener">SWE-Bench Pro</a> 把 41 个仓库分成三组：11 个公开、12 个留出、18 个来自创业公司的商业仓库；后两组的题目不公开，但商业组的成绩会公布。<a href="https://www.mercor.com/apex/off-the-shelf-data/" target="_blank" rel="noopener">Mercor</a> 向潜在客户提供样本，供购买前评估，并把数据集授权给 AI 实验室用于模型训练。</p>
+<p>个人专家也有现成的贡献路径：Humanity's Last Exam 向全球专家征题，并以奖金和论文署名作为回报；Terminal-Bench 持续接受社区提交新题。</p>
+<p>题目一旦用于训练，就会影响评测的独立性。<a href="https://arxiv.org/abs/2412.21139" target="_blank" rel="noopener">SWE-Gym</a> 用 491 条成功轨迹微调 Qwen2.5-Coder-32B，让它在 SWE-bench Verified 上的解决率从 7.0% 升到 20.6%，说明这条训练路径是真实可行的。<a href="https://aclanthology.org/2025.acl-long.1008.pdf" target="_blank" rel="noopener">AdaptAgent</a> 则在 Mind2Web 的训练集和测试集之间发现了近乎重复的任务："把某部电影加入片单"只换了片名，"查最便宜的航班"只换了航线和日期。</p>
+<h3 id="我们的思考_5">我们的思考</h3>
+<p><strong>专家的实践是一种熵源。</strong> 用模型生成的数据反复训练模型，内容会越来越同质化。Shumailov 等人在 Nature 上的研究发现，不加区分地用模型生成的内容训练，会让原始数据分布的长尾逐渐消失（<a href="https://www.nature.com/articles/s41586-024-07566-y" target="_blank" rel="noopener">Nature, 2024</a>）。真正能提升能力的数据，需要来自真实世界、信息量高的原始素材，我们把它称为“熵源”：真实的业务记录、专家的隐性经验、真实场景里的异常案例。专家日常工作中的每一次纠错和避错都是熵源，而且无法靠合成批量制造。没有熵源支撑的题，只是模板化的“换皮题”，只能刷分。</p>
+<p>这也让 Benchmaker 有了经济上的意义：如果专家能直接产出可交付、可验证的题包，熵源与使用方之间的链条就可以变短。</p>
+<p>v0 的设想是：训练只用题目的变体，原题永远留作评测，用一个记录来源关系的字段来防泄漏。AdaptAgent 的发现正好是这个设想的反例：换掉人名和数字的变体，仍然会把原题特有的判断顺序教给模型。评审还指出了一个更隐蔽的问题：即使从不训练，反复看同一批题的失分项再去改配置，题库也会慢慢变成开发集。</p>
+<p>出售是作者认定的核心场景之一，但我们划了一条边界：practice2bench 负责让题包能够交接，脱敏、许可和商务交付由专家自己处理。工具要做的，是让专家在处理这些事之前知道自己手里有什么。</p>
+<h3 id="practice2bench-的做法_5">practice2bench 的做法</h3>
+<ul>
+<li><strong>每条判据都标明依据类型。</strong> 个人偏好可以保留，但需要写清它的适用范围，不必硬凑一个“行业标准答案”。</li>
+<li><strong>按题族管理。</strong> 同一个事件派生的题归为一个题族。参与过某个系统训练或调优的题族，退出对该系统的独立评测，并抽查跨题族的近重复。</li>
+<li><strong>三库分离，并记录独占与授权。</strong> 题库、运行记录、使用历史分开存放。使用历史除了记录哪个题族曾给谁看过、用于什么目的，还记录独占期和已授权对象，并能导出一份可核验的清单。授权本身仍由专家处理。</li>
+<li><strong>来源记录（第一版之后）。</strong> 题包可以附上轨迹哈希、事件时间、判据依据等来源记录，供接手的人回查材料和修订历史。哈希只能说明记录没被改过，不能单独证明题目来自真实工作；真实性还要靠可信的来源和其他可核验的记录。这些记录也可能是将来合规审查需要的材料。</li>
+<li><strong>贡献到公共一侧时，优先只公开成绩。</strong> 如果要公开题目，先脱敏，并接受它从此会被针对、被训练。</li>
+<li><strong>同行交接测试放到后续。</strong> 先让没看过轨迹的同行只凭题面作答；再请另一位同行根据评分说明，复核匿名产物。接手的人每一次不得不回头问作者，都说明题包还缺了一样东西。</li>
+</ul>
+<h2 id="七尚未验证的假设">七、尚未验证的假设</h2>
+<p>前六章的设计都建立在八个尚未被证明的假设之上。第一版发布后，作者会先自己用 6 周，就是为了检验它们。每条假设都写明了用什么去观察，以及什么样的结果会证明我们错了。6 周后会回来更新这一章。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>假设</th>
+<th>观察方式</th>
+<th>什么结果说明我们错了</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>隐性判断可以在一道题约 15 分钟的时间内被问出来</td>
+<td>每道题从点名到通过校验的实际工时</td>
+<td>多数题要花 30 分钟以上（预算的两倍），或者专家开始回避出题</td>
+</tr>
+<tr>
+<td>盲访谈能减少事后信息混入判据</td>
+<td>揭开终稿后新写或修改的判据占多少，以及每条修改的依据当时是否可得</td>
+<td>多数判据都是揭开之后才写出来的，说明盲访谈没有问出东西</td>
+</tr>
+<tr>
+<td>成功避错事件能被专家记住并点名</td>
+<td>记下的线索里避错事件的占比</td>
+<td>6 周内几乎没有避错事件被记下</td>
+</tr>
+<tr>
+<td>只靠当时材料的快照，大多数题就能计分</td>
+<td>快照完整、能计分的题占多少</td>
+<td>多数题只能进经验档案，说明必须尽早做事发时的自动快照</td>
+</tr>
+<tr>
+<td>在可接受的预算内，A/A 波动能压到可用的水平</td>
+<td>每道题需要跑多少次才能稳定</td>
+<td>每道题要跑十次以上才稳定，成本无法承受</td>
+</tr>
+<tr>
+<td>个人题库的回归结论能帮助决定保留还是回滚配置</td>
+<td>每次回归后记下：结论是否改变了保留或回滚的决定</td>
+<td>结论大多是"差异不足以判断"，或者作者最终忽略了报告</td>
+</tr>
+<tr>
+<td>题包不需要作者解释，别人就能使用</td>
+<td>同行交接测试（第一版之后进行）</td>
+<td>接手的人反复需要回头问作者</td>
+</tr>
+<tr>
+<td>专家题包对外部使用方有价值（熵源假设）</td>
+<td>第一次对外交付时，记录对方审过样包后的决定</td>
+<td>审过样包后，没有人愿意进入试点</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果前三条假设不成立，说明出题协议要重做。如果第五、第六条不成立，说明“拿题库给自己的配置打分”这个用途站不住；那时题目的价值更可能在于留住专家的判断、交给别人使用，项目重心要转向第六章的交付场景。这两种结果都值得公开写出来。</p>
+<h2 id="附录-a资料索引">附录 A：资料索引</h2>
+<p>下面两张表共 34 条资料，全部在 2026-12-03 打开原文核实过。核实结果分两种：✅ 表示正文的用法与原文一致；⚠️ 表示只有部分一致，差异写在备注里。其中有两条是评审报告引用过、但说法超出了原文，正文已按原文修正。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>资料</th>
+<th>是什么</th>
+<th>我们借了什么（章节）</th>
+<th>类比在哪里失效</th>
+<th>核实</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://openai.com/index/gdpval/" target="_blank" rel="noopener">GDPval</a></td>
+<td>OpenAI 的专家出题评测，44 个职业</td>
+<td>以真实工作产物出题；区分"偏好"与"违反要求"（一、六）</td>
+<td>机构级、一次性交付，不测个人配置</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://openai.com/index/healthbench/" target="_blank" rel="noopener">HealthBench</a></td>
+<td>262 位医生为 5000 段对话写评分细则</td>
+<td>每题独立判据、带正负分值（三）</td>
+<td>对话类任务，不涉及执行环境</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://github.com/zenzen-sol/personal-benchmark" target="_blank" rel="noopener">personal-benchmark</a></td>
+<td>律师用自己的案件出题的指南</td>
+<td>先写答案要点、去标识化、抽查 judge（一、五）</td>
+<td>只做可简单判分的问答，不从 Agent 轨迹出发</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://hamel.dev/blog/posts/evals-faq/why-is-error-analysis-so-important-in-llm-evals-and-how-is-it-performed.html" target="_blank" rel="noopener">错误分析 FAQ</a></td>
+<td>Hamel Husain 与 Shreya Shankar 的评测方法</td>
+<td>开放编码与轴向编码（二）</td>
+<td>面向产品团队的大量轨迹，不是个人</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">Demystifying evals for AI agents</a></td>
+<td>Anthropic 的 Agent 评测实践</td>
+<td>从真实失败中整理 20–50 道题；评最终状态；pass^k（二、五）</td>
+<td>—</td>
+<td>⚠️ 评审报告提到的"拿掉 Skill、保留工具"的消融，原文中未找到</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2404.12272" target="_blank" rel="noopener">EvalGen</a></td>
+<td>让 LLM 评估器对齐人类偏好的研究（UIST 2024）</td>
+<td>判据漂移；少量标样只适合调试（三、五）</td>
+<td>研究的是通用输出，不是专业工作</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://www.cs.ox.ac.uk/publications/publication13410-abstract.html" target="_blank" rel="noopener">关键决策法</a></td>
+<td>Hoffman 等，1998，认知任务分析方法</td>
+<td>围绕具体事件回溯、关键线索（三）</td>
+<td>面向人的训练与系统设计，不产出可执行判据</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://uwe-repository.worktribe.com/output/9887108/applied-cognitive-task-analysis-acta-a-practitioners-toolkit-for-understanding-cognitive-task-demands" target="_blank" rel="noopener">ACTA</a></td>
+<td>Militello 与 Hutton，1998，Ergonomics 41(11)</td>
+<td>知识审计的问法、专家与新手的差别（三）</td>
+<td>未验证过 15 分钟这样的时间预算</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://openai.com/index/introducing-swe-bench-verified/" target="_blank" rel="noopener">SWE-bench Verified</a></td>
+<td>OpenAI 对 SWE-bench 的人工复核</td>
+<td>scikit-learn 案例：测试要求事后才定下的文字（三）</td>
+<td>—</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2020.acl-main.442/" target="_blank" rel="noopener">CheckList</a></td>
+<td>Ribeiro 等，ACL 2020，NLP 行为测试</td>
+<td>只改变一个条件、并事先写明结果应不变还是应变的测试（三）</td>
+<td>面向分类模型，而不是开放式交付</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2601.11868" target="_blank" rel="noopener">Terminal-Bench</a></td>
+<td>终端任务评测</td>
+<td>题目四件套、参考解试跑（四）</td>
+<td>题目由人专门编写，不从工作现场切出</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://docs.harborframework.com/tasks/overview" target="_blank" rel="noopener">Harbor</a></td>
+<td>Terminal-Bench 团队的任务格式与运行框架</td>
+<td>题包结构；环境不限于 Dockerfile；<a href="https://docs.harborframework.com/jobs/simulate-a-user" target="_blank" rel="noopener">模拟用户</a>（四）</td>
+<td>格式兼容不等于能运行，需要实际验证</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2504.21798" target="_blank" rel="noopener">SWE-smith</a></td>
+<td>自动合成软件工程任务的流水线</td>
+<td>先让 Agent 摸索环境、再由人确认（四）</td>
+<td>只针对 Python 仓库，并依赖 Docker</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://github.com/kevin1024/vcrpy" target="_blank" rel="noopener">VCR.py</a></td>
+<td>HTTP 交互的录制与重放库</td>
+<td>L2 环境的思路；录制前过滤敏感信息（四）</td>
+<td>只覆盖 HTTP，不覆盖其他外部状态</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener">τ-bench</a></td>
+<td>工具、Agent 与用户交互的评测</td>
+<td>用户模拟器；pass^k（四、五）</td>
+<td>模拟用户的反应和专家客户的真实反应差异很大</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/html/2506.07982v1" target="_blank" rel="noopener">τ²-Bench</a></td>
+<td>双方共同操作环境的评测</td>
+<td>改变信息和权限条件，等于换了一道题（四）</td>
+<td>—</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2507.02825" target="_blank" rel="noopener">ABC</a></td>
+<td>Agentic Benchmark Checklist</td>
+<td>任务效度与结果效度（五）</td>
+<td>面向公开评测集的建设者</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2405.15793" target="_blank" rel="noopener">SWE-agent</a></td>
+<td>软件工程 Agent 与其消融实验</td>
+<td>harness 会改变成绩：11% 对 18%，窗口 30 行时降到 14.3%（五）</td>
+<td>—</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://en.wikipedia.org/wiki/Delta_debugging" target="_blank" rel="noopener">Delta debugging</a></td>
+<td>Zeller 的失败输入最小化算法</td>
+<td>自动切片的思路（后续版本）</td>
+<td>专业工作的"失败"没有二元的判定，需要用判据近似</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://labs.scale.com/papers/swe_bench_pro" target="_blank" rel="noopener">SWE-Bench Pro</a></td>
+<td>Scale 的软件工程评测，分公开、留出、商业三组</td>
+<td>题目不公开、只公开成绩的交付方式（六）</td>
+<td>—</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://www.mercor.com/apex/off-the-shelf-data/" target="_blank" rel="noopener">Mercor 现成数据集</a></td>
+<td>专家数据的商业供应</td>
+<td>购买前先审阅样本（六）</td>
+<td>—</td>
+<td>⚠️ 评审报告说它"单列商业训练许可"；原文只说数据集可授权用于训练，没有描述单独的许可条款</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2412.21139" target="_blank" rel="noopener">SWE-Gym</a></td>
+<td>用可执行任务训练软件工程 Agent</td>
+<td>491 条轨迹把解决率从 7.0% 提到 20.6%（六）</td>
+<td>—</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://aclanthology.org/2025.acl-long.1008.pdf" target="_blank" rel="noopener">AdaptAgent</a></td>
+<td>ACL 2025，网页 Agent 的少样本适配</td>
+<td>Mind2Web 训练集与测试集之间的近重复任务（六）</td>
+<td>—</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/1803.09010" target="_blank" rel="noopener">Datasheets for Datasets</a></td>
+<td>Gebru 等提出的数据集文档规范</td>
+<td>题包元数据的思路（六）</td>
+<td>为大数据集设计，不是单道题</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://developers.openai.com/blog/eval-skills" target="_blank" rel="noopener">Agent Skill 评测</a></td>
+<td>OpenAI 博客，2026-01</td>
+<td>应触发与不应触发的对照样例，可用来评测出题 Skill 本身</td>
+<td>只测是否触发，不测产出质量</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table></div>
+<p>下表的 9 条是公开前评论讨论阶段新增的，同样都打开原文核实过。</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>资料</th>
+<th>是什么</th>
+<th>我们借了什么（章节）</th>
+<th>类比在哪里失效</th>
+<th>核实</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/carlini/yet-another-applied-llm-benchmark" target="_blank" rel="noopener">yet-another-applied-llm-benchmark</a></td>
+<td>Nicholas Carlini 的个人评测，近 100 道测试来自他与 LLM 的真实对话，约 1.1k star</td>
+<td>个人自建评测的代表（一）</td>
+<td>测模型、单轮任务；作者自述不是严谨的学术评测</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://blog.ezyang.com/2025/04/why-you-should-maintain-a-personal-llm-coding-benchmark/" target="_blank" rel="noopener">ezyang 的博客</a></td>
+<td>照 Carlini 的思路维护个人编码题库</td>
+<td>个人题库可以随日常使用积累（一）</td>
+<td>只收“模型一次没做对”的任务，恰是我们放弃的标准</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://simonwillison.net/2024/Oct/25/pelicans-on-a-bicycle/" target="_blank" rel="noopener">鹈鹕测试</a></td>
+<td>Simon Willison 用一道题长期跟踪各家模型</td>
+<td>极简的个人探针（一）</td>
+<td>只有一道题，不是规范的评测</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2501.14249" target="_blank" rel="noopener">Humanity's Last Exam</a></td>
+<td>CAIS 与 Scale AI 向全球专家征集的难题集，论文发表于 Nature</td>
+<td>社区出题与回报路径（一、六）</td>
+<td>入选标准是难倒前沿模型，正是我们反对的准入方式</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://github.com/openai/evals" target="_blank" rel="noopener">OpenAI Evals</a></td>
+<td>开源评测框架与评测注册表，约 1.96 万 star</td>
+<td>私有评测与社区提交（一）</td>
+<td>面向模型调用，不含工作环境的还原</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://www.futurehouse.org/research/hle-exam" target="_blank" rel="noopener">FutureHouse 对 HLE 的抽查</a></td>
+<td>对 HLE 纯文本化学与生物题的审查</td>
+<td>验收激励会扭曲题目（二）</td>
+<td>只覆盖化学与生物子集；HLE 作者另做的定向复核（生物、化学与健康子集）报告的是约 18% 的专家分歧率，指标和范围都不同，不能与 29% 直接比较</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://www.nature.com/articles/s41586-024-07566-y" target="_blank" rel="noopener">AI models collapse when trained on recursively generated data</a></td>
+<td>Shumailov 等，Nature 2024</td>
+<td>熵源的论证（六）</td>
+<td>研究的是训练数据，不是评测题</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://infed.org/dir/michael-polanyi-and-tacit-knowledge/" target="_blank" rel="noopener">The Tacit Dimension</a></td>
+<td>Polanyi，1966，隐性知识的经典论述</td>
+<td>隐性知识说不全（二）</td>
+<td>—</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><a href="https://www.taylorfrancis.com/books/9780429134845/chapters/10.1201/9780849375477-612" target="_blank" rel="noopener">识别启动决策模型</a></td>
+<td>Klein 的自然主义决策模型，关键决策法的理论基础</td>
+<td>专家判断由情境触发（二）</td>
+<td>—</td>
+<td>✅</td>
+</tr>
+</tbody>
+</table></div>
+<p>评审报告还引用了 <a href="https://arxiv.org/abs/2610.12975" target="_blank" rel="noopener">SmartSalesBench</a>（用会抵触的模拟买家测试销售 Agent 的多轮评测），核实确有此文，但正文没有用到。</p>
+<h2 id="附录-b设计演变时间线">附录 B：设计演变时间线</h2>
+<p>从第一轮提问到 v1 定稿，每一步都推翻了前一步的至少一个判断。</p>
+<ol>
+<li><strong>问题重构（reframe）。</strong> 作者先写了一份项目背景和能力边界。Claude 把它归类为"从轨迹整理评测集"，并拆出两个子问题：环境复现和专家知识萃取。项目从 BenchDistill 改名为 practice2bench。</li>
+<li><strong>逐层追问（grilling）。</strong> 五轮提问定下了：第一个用户是作者本人；第一版用途是回归；数据只发给已在用的服务商；题目格式兼容 Harbor；第一版先做批量挖掘。产出 v0 设计文档和 10 条架构决策记录（ADR）。</li>
+<li><strong>评论区追问。</strong> 作者追问了三个问题：CLI 和 Skill 为什么要分成两层、核心能力放在哪一层、CLI 该不该自己调用模型。结论是"CLI 厚在代码，Skill 厚在方法"：CLI 负责让结果可信（校验格式、隔离运行、留下记录），Skill 负责出好题的方法（引导访谈、起草判据）；Skill 提议，CLI 把关。另外，CLI 不直接调用模型（新增 ADR-010）。</li>
+<li><strong>设计者自审。</strong> Claude 列出 8 条局限，包括贯穿各模块的通用原则没有单独审过、核心方法的设计不足、多轮任务无法复现、judge 会加载被测配置。</li>
+<li><strong>异构评审。</strong> Codex 和 Gemini 4 Carbon 在看不到设计者自审的情况下各自评审 v0，由 Codex 汇总出 14 条发现，其中 4 条为阻断级。最重要的一条：终稿可能把事后才出现的信息变成满分要求。</li>
+<li><strong>作者澄清意图。</strong> 作者决定 build in public（做出来就开源，同时自己开始用），把"可售"定为核心场景之一，并把脱敏和许可划出范围。</li>
+<li><strong>v1 定稿。</strong> 10 条 ADR 中保留 2 条、改写或缩窄 6 条、推翻 2 条，另新增 4 条。出题协议成为设计重心，自动化全部延后。</li>
+<li><strong>交接。</strong> 产出 AGENTS.md、术语表、M1 任务卡和验收交接说明。分工是：Codex 在作者本机实现，Claude 验收，作者拍板。</li>
+</ol>
+<p>公开之前，作者又在评论区推动了一轮修改：标题改为“Practice → Bench”并引入 Benchmaker 这个词；单个先例换成从个人到社区的谱系；定位地图的纵轴从“评分方式”改为“测的是模型还是整套 Agent”；“好题从哪里来”改为先讲第一性原理；并补上了验收指标与熵源两段论证。</p>
+<p>回头看，十四条发现中最关键的几条，都集中在最初设计得最粗糙的部分：经验蒸馏的方法本身。</p>
+<figure><img src="images/flipped-judgments.png" alt="设计过程中推翻过的 6 个判断：一开始以为 vs 后来发现" loading="lazy" width="1344"><figcaption>被推翻的判断 · 一开始以为 vs 后来发现</figcaption></figure>
+</article>
+</body>
+</html>
