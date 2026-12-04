@@ -43,6 +43,8 @@ summary { color:var(--ink); font-weight:600; cursor:pointer; }
 .p2b .prose > h2:first-child { margin-top:1rem; border:0; padding-top:0; }
 .p2b figcaption { width:fit-content; max-width:100%; margin-inline:auto; text-align:start; }
 .p2b figcaption.figure-note { width:auto; }
+/* Show the five-step row of the 1344 x 770 share card without its masthead or footer. */
+.p2b .workflow-strip { aspect-ratio:1344 / 210; object-fit:cover; object-position:50% 44%; }
 .p2b .toc { position:sticky; top:0; z-index:1; align-self:start; margin:.5rem 0 0; padding:0; background:var(--paper); }
 .p2b .toc summary { padding:.55rem 0; }
 .p2b .toc ol { overflow:auto; max-height:55vh; max-height:55dvh; overscroll-behavior:contain; margin:0; padding:0 .25rem .55rem; }

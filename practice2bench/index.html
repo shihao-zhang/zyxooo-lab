@@ -34,7 +34,10 @@
 <nav class="toc" aria-label="目录"><details><summary>目录</summary><ol><li><a href="#引言">引言</a></li><li><a href="#一公开榜单为什么帮不了专家">一、公开榜单为什么帮不了专家？</a></li><li><a href="#二好题从哪里来">二、好题从哪里来？</a></li><li><a href="#三怎么把一眼看出好坏变成判据">三、怎么把“一眼看出好坏”变成判据？</a></li><li><a href="#四题目怎么跑起来又不越界">四、题目怎么跑起来，又不越界？</a></li><li><a href="#五分数变了是真的吗">五、分数变了，是真的吗？</a></li><li><a href="#六题目能交给别人用吗">六、题目能交给别人用吗？</a></li><li><a href="#七尚未验证的假设">七、尚未验证的假设</a></li><li><a href="#附录-a资料索引">附录 A：资料索引</a></li><li><a href="#附录-b设计演变时间线">附录 B：设计演变时间线</a></li></ol></details></nav>
 <div class="prose">
 <h2 id="引言">引言</h2>
-<p>大模型和 Agent 进入律师、医生、财务、工程师的日常工作之后，问题变了：大家不再关心“它能不能做”，而是关心“它能不能按我的标准做好我的活”。公开榜单回答不了后一个问题，能回答它的只有你自己出的题。我们把给 AI 出题的人叫作 <strong>Benchmaker</strong>。<strong>practice2bench（简称 p2b）想做的，是让每个专家都能成为 Benchmaker：从自己的实践里萃取出能反映自己判断标准的评测题，再用这些题检验自己日常使用的 Agent 配置。</strong></p>
+<p>大模型和 Agent 进入律师、医生、财务、工程师的日常工作之后，问题变了：大家不再关心“它能不能做”，而是关心“它能不能按我的标准做好我的活”。公开榜单回答不了后一个问题，能回答它的只有你自己出的题。我们把给 AI 出题的人叫作 <strong>Benchmaker</strong>。</p>
+<p><strong>practice2bench（简称 p2b）想做的，是让每个专家都能成为 Benchmaker：从自己的实践里萃取出能反映自己判断标准的评测题，再用这些题检验自己日常使用的 Agent 配置。</strong></p>
+<figure id="practice-to-bench"><a class="figure-link" href="images/cover.png"><img class="workflow-strip" src="images/cover.png" alt="从工作中发现或避免的一次错误出发，先访谈、再揭开终稿，把材料和判据封成题包；先测波动，再比较配置，最后决定保留、回滚或暂不判断。" width="1344" height="210"></a><figcaption>从工作现场到回归决策</figcaption></figure>
+<p>把这条路径落到工具里，有两处要分清：出题时，专家在什么时候看终稿？作答时，哪些材料给被测 Agent，哪些只给判分器？</p>
 <figure id="architecture"><a class="figure-link" href="images/architecture-white.png"><img src="images/architecture-white.png" alt="专家给出判断，出题 Agent 加载 Skill 访谈并起草判据。p2b CLI 校验题包、隔离运行和汇总报告；被测 Codex 与判分器各自只接收所需材料。" loading="lazy" width="1344" height="771"></a><figcaption>整体架构 · Skill 提议，CLI 把关</figcaption></figure>
 <p>这篇文章按问题组织，每章回答一个问题，结构相同：先看业界和学界怎么做，再写我们的思考（包括我们一开始想错的地方），最后说明 practice2bench 具体怎么做。第七章列出项目尚未被证明的假设，以及什么样的结果会证明我们错了。附录 A 是资料索引，标明了每条资料的核实状态；附录 B 是设计演变的时间线。</p>
 <blockquote>
