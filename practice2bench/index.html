@@ -32,7 +32,7 @@
 <p class="meta">Sean · <time datetime="2026-12-03">2026-12-03</time> · <a href="https://github.com/shihao-zhang/practice2bench" target="_blank" rel="noopener">开源仓库 ↗</a></p>
 <aside aria-label="版本更新">
 <p><strong><time datetime="2026-12-04">2026-12-04</time> 更新：v0.1.0 实验版已开源。</strong>本文写于实现之前。现在可以按出题协议制作并校验题包，在隔离环境中运行 Codex，再按五类结果查看回归报告。</p>
-<p>这版测的是 <strong>Codex 指令文件和模型设置</strong>的改动，不测工具、MCP 或技能加载。外部调用的录制与重放、容器环境和来源记录导出也不在本版范围内。<a href="https://github.com/shihao-zhang/practice2bench/blob/v0.1.0/docs/release-v0.1.0.md">查看发布验收记录</a> · <a href="#try-p2b">试跑离线示例</a></p>
+<p>这版只测 <strong>Codex 的指令文件和模型设置</strong>，不测工具、MCP 或技能加载方式，也不运行其他 Agent。外部调用的录制与重放、容器环境和来源记录导出不在本版范围内。<a href="https://github.com/shihao-zhang/practice2bench/blob/v0.1.0/docs/release-v0.1.0.md">查看发布验收记录</a> · <a href="#try-p2b">试跑离线示例</a></p>
 </aside>
 <figure><a class="figure-link" href="images/cover.png"><img src="images/cover.png" alt="封面：从专家实践到回归决策" width="1344" height="770"></a><figcaption>封面 · 从专家实践到回归决策</figcaption></figure>
 </header>
@@ -73,6 +73,7 @@
 <li><strong>能跑，也确实能解。</strong> 题目附带当时的材料快照和判分脚本。快照缺了关键材料，考的就成了另一道“缺材料”的题，所以只有专家确认仅凭这些材料就能作答的题，才计分（见第四章）。</li>
 <li><strong>分数变了，先问是不是噪声。</strong> 几十道题上的分数变化，多半是运行波动。先用同一配置重复运行，测出波动；差异超出波动才下结论，否则如实报告“差异不足以判断”（见第五章）。</li>
 </ul>
+<figure id="architecture"><a class="figure-link" href="images/architecture.svg"><img src="images/architecture.svg" alt="专家确认当时的材料和判断标准；出题 Agent 用 Skill 主持盲访谈、起草判据；CLI 冻结材料、校验题包，分开运行被测 Codex 与判分器，并汇总回归结果。" loading="lazy" width="760" height="436"></a><figcaption>整体结构 · Skill 提议，CLI 把关</figcaption></figure>
 <p>把题目交给同行或买方使用，是另一个核心场景（见第六章）。</p>
 <h2 id="二好题从哪里来">二、好题从哪里来？</h2>
 <p>好题出自专家真实遇到过的工作现场，而且专家愿意把它长期留在题库里。题目难不难，不是判断标准。</p>
@@ -529,7 +530,11 @@
 <p>回头看，十四条发现中最关键的几条，都集中在最初设计得最粗糙的部分：经验蒸馏的方法本身。</p>
 <figure><a class="figure-link" href="images/flipped-judgments.png"><img src="images/flipped-judgments.png" alt="设计过程中推翻过的 6 个判断：一开始以为 vs 后来发现" loading="lazy" width="1344" height="770"></a><figcaption>被推翻的判断 · 一开始以为 vs 后来发现</figcaption></figure>
 <footer id="try-p2b" aria-label="试用与反馈">
-<p><strong>自己试一道题。</strong> 按<a href="https://github.com/shihao-zhang/practice2bench#五分钟差旅示例">中文快速上手</a>准备好仓库和 uv 后，在仓库根目录运行 <code>uv run --locked p2b demo --offline --out runs/first-review</code>（再次运行请换一个新目录）。这会用预录判定复核合成报销样本，不会发起新的 Codex 作答。</p>
+<p><strong>自己试一道题。</strong> 准备好 Git 和 uv 后，运行下面三行，用预录判定复核合成差旅报销样本。首次获取代码和依赖需要联网；离线演示不会发起新的 Codex 作答。</p>
+<pre><code>git clone --branch v0.1.0 --depth 1 https://github.com/shihao-zhang/practice2bench.git
+cd practice2bench
+uv run --locked p2b demo --offline --out runs/first-review</code></pre>
+<p>在终端核对三份样本：原错误输出应为 <code>valid_fail</code>，正确输出和另一种合理答案都应为 <code>pass</code>。再次运行请换一个新的输出目录。要让 Codex 现场作答并生成 <code>report.json</code>，见<a href="https://github.com/shihao-zhang/practice2bench#五分钟差旅示例">中文快速上手</a>。</p>
 <p>遇到问题可到 <a href="https://github.com/shihao-zhang/practice2bench/issues">GitHub Issues</a> 反馈，不要贴私有轨迹或客户材料。六周自用计划要验证什么、哪些结果会推翻假设，见<a href="#七尚未验证的假设">第七章</a>；后续结果也会更新在那里。</p>
 <p><a href="../#practice">返回 zyxooo Lab · Build</a></p>
 </footer>

@@ -26,6 +26,8 @@ ul,ol { padding-inline-start:1.5rem; }
 li + li { margin-top:.35rem; }
 blockquote { margin:1rem 0; padding:.25rem 1rem; border-left:2px solid var(--rule); background:var(--soft); }
 code { padding:.08em .25em; background:var(--soft); }
+article pre { padding:.75rem 1rem; max-width:100%; overflow-x:auto; background:var(--soft); }
+article pre code { padding:0; }
 figure { margin:1.5rem 0; }
 .figure-link { display:block; cursor:zoom-in; }
 figure img { display:block; width:100%; height:auto; background:white; }

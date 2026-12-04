@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 428" width="760" height="428" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif" role="img" aria-label="Practice → Bench：Skill 提议，CLI 把关">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#c3c2b7"/>
+    </marker>
+  </defs>
+  <rect width="760" height="428" fill="#ffffff"/>
+  <text x="40" y="78" font-size="30" font-weight="700" fill="#191919">Practice → Bench</text>
+  <text x="40" y="114" font-size="17" fill="#515151">Skill 提议，CLI 把关：把纠正或提前避免的错误变成回归题</text>
+
+  <g font-size="19" font-weight="600" fill="#191919" text-anchor="middle">
+    <rect x="40" y="170" width="148" height="118" rx="10" fill="none" stroke="#c3c2b7" stroke-width="1.5"/>
+    <text x="114" y="220">专家</text>
+    <rect x="216" y="170" width="148" height="118" rx="10" fill="#e1ecf9" stroke="#2a78d6" stroke-width="2.5"/>
+    <text x="290" y="220">出题 Skill</text>
+    <rect x="392" y="170" width="148" height="118" rx="10" fill="none" stroke="#c3c2b7" stroke-width="1.5"/>
+    <text x="466" y="220">p2b CLI</text>
+    <rect x="568" y="170" width="152" height="118" rx="10" fill="none" stroke="#c3c2b7" stroke-width="1.5"/>
+    <text x="644" y="220">回归报告</text>
+  </g>
+  <g font-size="14" fill="#515151" text-anchor="middle">
+    <text x="114" y="250">点名事件</text>
+    <text x="114" y="270">说出当时的要求</text>
+    <text x="290" y="250">盲访谈</text>
+    <text x="290" y="270">起草判据和样本</text>
+    <text x="466" y="250">校验 · 隔离运行</text>
+    <text x="466" y="270">五类结果</text>
+    <text x="644" y="250">先 A/A，再 A/B</text>
+    <text x="644" y="270">差异是否可信</text>
+  </g>
+  <g fill="none" stroke="#c3c2b7" stroke-width="1.5" marker-end="url(#arr)">
+    <path d="M190 229H213"/>
+    <path d="M366 229H389"/>
+    <path d="M542 229H565"/>
+  </g>
+  <text x="40" y="372" font-size="14" fill="#515151">本地优先 · 发给模型的数据可用 --plan 先列出 · v0.1 已开源</text>
+</svg>
