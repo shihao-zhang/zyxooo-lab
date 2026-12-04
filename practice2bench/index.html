@@ -35,6 +35,7 @@
 <nav class="toc" aria-label="目录"><details open><summary>目录</summary><ol><li><a href="#引言">引言</a></li><li><a href="#一公开榜单为什么帮不了专家">一、公开榜单为什么帮不了专家？</a></li><li><a href="#二好题从哪里来">二、好题从哪里来？</a></li><li><a href="#三怎么把一眼看出好坏变成判据">三、怎么把“一眼看出好坏”变成判据？</a></li><li><a href="#四题目怎么跑起来又不越界">四、题目怎么跑起来，又不越界？</a></li><li><a href="#五分数变了是真的吗">五、分数变了，是真的吗？</a></li><li><a href="#六题目能交给别人用吗">六、题目能交给别人用吗？</a></li><li><a href="#七尚未验证的假设">七、尚未验证的假设</a></li><li><a href="#附录-a资料索引">附录 A：资料索引</a></li><li><a href="#附录-b设计演变时间线">附录 B：设计演变时间线</a></li></ol></details></nav>
 <h2 id="引言">引言</h2>
 <p>大模型和 Agent 进入律师、医生、财务、工程师的日常工作之后，问题变了：大家不再关心“它能不能做”，而是关心“它能不能按我的标准做好我的活”。公开榜单回答不了后一个问题，能回答它的只有你自己出的题。我们把给 AI 出题的人叫作 <strong>Benchmaker</strong>。<strong>practice2bench（简称 p2b）想做的，是让每个专家都能成为 Benchmaker：从自己的实践里萃取出能反映自己判断标准的评测题，再用这些题检验自己日常使用的 Agent 配置。</strong></p>
+<figure id="architecture"><a class="figure-link" href="images/architecture-original.svg"><img src="images/architecture-original.svg" alt="专家给出判断，出题 Agent 加载 Skill 访谈并起草判据。p2b CLI 校验题包、隔离运行和汇总报告；被测 Codex 与判分器各自只接收所需材料。" loading="lazy" width="760" height="436"></a><figcaption>整体架构 · Skill 提议，CLI 把关</figcaption></figure>
 <p>这篇文章按问题组织，每章回答一个问题，结构相同：先看业界和学界怎么做，再写我们的思考（包括我们一开始想错的地方），最后说明 practice2bench 具体怎么做。第七章列出项目尚未被证明的假设，以及什么样的结果会证明我们错了。附录 A 是资料索引，标明了每条资料的核实状态；附录 B 是设计演变的时间线。</p>
 <blockquote>
 <p><em>关于这篇文章的来历：项目的 v0 设计是作者和 Claude 通过一轮逐层追问（reframe、grilling）得出的。之后作者在文档评论区挑出了一些设计矛盾，Claude 以此为例自己做了整体复盘，作者又分别请 Codex 和 Gemini 4 Carbon 独立评审，最后才有了 v1。文中凡是说“我们一开始以为”的地方，都是这个过程中真的被推翻过的判断。</em></p>
@@ -69,7 +70,6 @@
 <li><strong>能跑，也确实能解。</strong> 题目附带当时的材料快照和判分脚本。快照缺了关键材料，考的就成了另一道“缺材料”的题，所以只有专家确认仅凭这些材料就能作答的题，才计分（见第四章）。</li>
 <li><strong>分数变了，先问是不是噪声。</strong> 几十道题上的分数变化，多半是运行波动。先用同一配置重复运行，测出波动；差异超出波动才下结论，否则如实报告“差异不足以判断”（见第五章）。</li>
 </ul>
-<figure id="architecture"><a class="figure-link" href="images/architecture.svg"><img src="images/architecture.svg" alt="专家和出题 Skill 提议判据；CLI 冻结材料、校验题包，分别向被测 Agent 和判分器提供所需输入，将结果写入本地回归报告。" loading="lazy" width="1200" height="690"></a><figcaption>整体结构 · Skill 提议，CLI 把关</figcaption></figure>
 <p>把题目交给同行或买方使用，是另一个核心场景（见第六章）。</p>
 <h2 id="二好题从哪里来">二、好题从哪里来？</h2>
 <p>好题出自专家真实遇到过的工作现场，而且专家愿意把它长期留在题库里。题目难不难，不是判断标准。</p>
