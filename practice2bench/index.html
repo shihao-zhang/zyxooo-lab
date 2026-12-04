@@ -23,16 +23,16 @@
 <link rel="stylesheet" href="../reading-article.css">
 <link rel="stylesheet" href="../diagram-viewer.css">
 </head>
-<body>
+<body class="p2b">
 <a class="skip" href="#article">跳至正文</a>
 <header class="mast"><a class="brand" href="../">zyxooo Lab</a><nav class="article-nav" aria-label="位置"><a href="../#practice">Build</a><span aria-current="page">Practice → Bench</span></nav></header>
 <main><article id="article" tabindex="-1">
 <header>
 <h1>Practice → Bench (p2b)：让每个专家都成为 Benchmaker</h1>
 <p class="meta">Sean · <time datetime="2026-12-03">2026-12-03</time> · <a href="https://github.com/shihao-zhang/practice2bench" target="_blank" rel="noopener">开源仓库 ↗</a></p>
-<figure><a class="figure-link" href="images/cover.png"><img src="images/cover.png" alt="封面：从专家实践到回归决策" width="1344" height="770"></a><figcaption>封面 · 从专家实践到回归决策</figcaption></figure>
 </header>
-<nav class="toc" aria-label="目录"><details open><summary>目录</summary><ol><li><a href="#引言">引言</a></li><li><a href="#一公开榜单为什么帮不了专家">一、公开榜单为什么帮不了专家？</a></li><li><a href="#二好题从哪里来">二、好题从哪里来？</a></li><li><a href="#三怎么把一眼看出好坏变成判据">三、怎么把“一眼看出好坏”变成判据？</a></li><li><a href="#四题目怎么跑起来又不越界">四、题目怎么跑起来，又不越界？</a></li><li><a href="#五分数变了是真的吗">五、分数变了，是真的吗？</a></li><li><a href="#六题目能交给别人用吗">六、题目能交给别人用吗？</a></li><li><a href="#七尚未验证的假设">七、尚未验证的假设</a></li><li><a href="#附录-a资料索引">附录 A：资料索引</a></li><li><a href="#附录-b设计演变时间线">附录 B：设计演变时间线</a></li></ol></details></nav>
+<nav class="toc" aria-label="目录"><details><summary>目录</summary><ol><li><a href="#引言">引言</a></li><li><a href="#一公开榜单为什么帮不了专家">一、公开榜单为什么帮不了专家？</a></li><li><a href="#二好题从哪里来">二、好题从哪里来？</a></li><li><a href="#三怎么把一眼看出好坏变成判据">三、怎么把“一眼看出好坏”变成判据？</a></li><li><a href="#四题目怎么跑起来又不越界">四、题目怎么跑起来，又不越界？</a></li><li><a href="#五分数变了是真的吗">五、分数变了，是真的吗？</a></li><li><a href="#六题目能交给别人用吗">六、题目能交给别人用吗？</a></li><li><a href="#七尚未验证的假设">七、尚未验证的假设</a></li><li><a href="#附录-a资料索引">附录 A：资料索引</a></li><li><a href="#附录-b设计演变时间线">附录 B：设计演变时间线</a></li></ol></details></nav>
+<div class="prose">
 <h2 id="引言">引言</h2>
 <p>大模型和 Agent 进入律师、医生、财务、工程师的日常工作之后，问题变了：大家不再关心“它能不能做”，而是关心“它能不能按我的标准做好我的活”。公开榜单回答不了后一个问题，能回答它的只有你自己出的题。我们把给 AI 出题的人叫作 <strong>Benchmaker</strong>。<strong>practice2bench（简称 p2b）想做的，是让每个专家都能成为 Benchmaker：从自己的实践里萃取出能反映自己判断标准的评测题，再用这些题检验自己日常使用的 Agent 配置。</strong></p>
 <figure id="architecture"><a class="figure-link" href="images/architecture-white.png"><img src="images/architecture-white.png" alt="专家给出判断，出题 Agent 加载 Skill 访谈并起草判据。p2b CLI 校验题包、隔离运行和汇总报告；被测 Codex 与判分器各自只接收所需材料。" loading="lazy" width="1344" height="771"></a><figcaption>整体架构 · Skill 提议，CLI 把关</figcaption></figure>
@@ -534,7 +534,8 @@ uv run --locked p2b demo --offline --out runs/first-review</code></pre>
 <p>遇到问题可到 <a href="https://github.com/shihao-zhang/practice2bench/issues">GitHub Issues</a> 反馈，不要贴私有轨迹或客户材料。六周自用计划要验证什么、哪些结果会推翻假设，见<a href="#七尚未验证的假设">第七章</a>；后续结果也会更新在那里。</p>
 <p><a href="../#practice">返回 zyxooo Lab · Build</a></p>
 </footer>
-</article></main>
+</div></article></main>
+<script src="toc.js"></script>
 <script src="../diagram-viewer.js"></script>
 </body>
 </html>
