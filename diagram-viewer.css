@@ -1,0 +1,22 @@
+.viewer { box-sizing:border-box; padding:0; border:0; width:min(1440px,92vw); height:90vh; height:90dvh; color:var(--ink,#2c3e50); background:var(--paper,white); }
+.viewer:not([open]) { display:none; }
+.viewer[open] { display:grid; grid-template-rows:auto minmax(0,1fr); }
+.viewer::backdrop { background:rgb(20 30 35 / 65%); }
+html:has(.viewer[open]) { overflow:hidden; }
+.viewer-bar { display:flex; align-items:center; gap:12px; padding:6px 12px 6px 18px; border-bottom:1px solid var(--rule); }
+.viewer-bar h2 { flex:1; margin:0; font-size:16px; line-height:1.4; overflow-wrap:anywhere; }
+.viewer-bar a { white-space:nowrap; font-size:14px; }
+.viewer-close { border:0; background:transparent; color:inherit; font:28px/1 sans-serif; min-width:44px; height:44px; cursor:pointer; }
+.viewer-pane { overflow:auto; overscroll-behavior:contain; }
+.viewer-zoom { display:grid; place-items:center; width:100%; height:100%; padding:0; border:0; background:white; cursor:zoom-in; }
+.viewer-zoom:disabled { cursor:default; opacity:1; }
+.viewer-zoom img { display:block; width:100%; height:100%; object-fit:contain; }
+.viewer-zoom[data-format="raster"] img { max-width:var(--diagram-width); object-fit:scale-down; }
+.viewer-zoom[aria-pressed="true"] { width:max(150%,var(--diagram-width)); height:auto; min-height:100%; cursor:zoom-out; }
+.viewer-zoom[aria-pressed="true"] img { height:auto; }
+.viewer-zoom[data-format="raster"][aria-pressed="true"] { width:max(100%,var(--diagram-width)); }
+.viewer-zoom[data-format="raster"][aria-pressed="true"] img { width:var(--diagram-width); }
+.viewer button:focus-visible { outline:2px solid var(--link); outline-offset:-3px; }
+@media (max-width:640px) {
+  .viewer { margin:0; width:100%; max-width:none; height:100vh; height:100dvh; max-height:none; }
+}

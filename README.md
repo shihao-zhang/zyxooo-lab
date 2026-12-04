@@ -9,6 +9,7 @@ AI PM & Builder. 持续学习，持续构建。分享过程中的思考与作品
 ## 维护
 
 - 页面入口：`index.html`，无构建步骤或运行时依赖。
+- 新增或改版阅读页前，先对照[阅读页约定](docs/reading-pages.md)核对导航、排版、插图及手机验收。
 - 图解素材：`assets/ai-native-pm-architecture.svg`，来源与许可见 `NOTICE.md`。
 - GitHub Pages 发布源：`main` 分支根目录，自定义域名由 `CNAME` 声明。
 - 不提交私人调研、原型比较稿、审查日志或本机配置；新增内容前核对公开范围、链接与素材许可。
