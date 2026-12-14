@@ -1,5 +1,6 @@
 (() => {
   const menu = document.querySelector('.toc details');
+  if (!menu) return;
   const wide = matchMedia('(min-width:70rem)');
   const links = [...menu.querySelectorAll('a')];
   const sections = links.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1))));
