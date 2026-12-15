@@ -34,7 +34,7 @@
 <div class="prose">
 <h2 id="引言">引言</h2>
 <p>大模型和 Agent 进入律师、医生、财务、工程师的日常工作之后，问题变了：大家不再关心“它能不能做”，而是关心“它能不能按我的标准做好我的活”。公开榜单回答不了后一个问题，能回答它的只有你自己出的题。我们把给 AI 出题的人叫作 <strong>Benchmaker</strong>。</p>
-<p><strong>practice2bench（简称 p2b）想做的，是让每个专家都能成为 Benchmaker：从自己使用 Agent 的实践（也就是本地留下的 Agent 轨迹：你下的指令、你在哪一步纠正了它、它读写过的文件和交出的结果）里，萃取出能反映自己判断标准的评测题，再用这些题检验自己日常使用的 Agent 在换了模型或 harness 之后还靠不靠得住。</strong></p>
+<p>practice2bench（简称 p2b）想做的，是<strong>让每个专家都能成为 Benchmaker</strong>：从自己使用 Agent 的实践（也就是本地留下的 Agent 轨迹：你下的指令、你在哪一步纠正了它、它读写过的文件和交出的结果）里，萃取出能反映自己判断标准的评测题，再用这些题检验自己日常使用的 Agent 在换了模型或 harness 之后还靠不靠得住。</p>
 <figure id="practice-to-bench"><a class="figure-link" href="images/cover.png"><img class="workflow-strip" src="images/cover.png" alt="从工作中发现或避免的一次错误出发，先访谈、再揭开终稿，把材料和判据封成题包；先测波动，再比较配置，最后决定保留、回滚或暂不判断。" width="1344" height="210"></a><figcaption>从工作现场到回归决策</figcaption></figure>
 <figure id="architecture"><a class="figure-link" href="images/architecture-white.png"><img src="images/architecture-white.png" alt="专家带来委托、材料或轨迹，出题 Agent 通过 Skill 访谈并起草判据。CLI 校验题包、预检返修、分版导出，隔离运行后由脚本和不同厂商的 judge 评分，再做回归比较。已接入 Codex、Claude Code、OpenCode、Antigravity。" loading="lazy" width="1521" height="920"></a><figcaption>整体架构 &#183; Skill 提议，CLI 把关</figcaption></figure>
 <p>这篇文章按问题组织，每章回答一个问题，结构相同：先看业界和学界怎么做，再写我们的思考（包括我们一开始想错的地方），最后说明 practice2bench 具体怎么做。第七章列出项目尚未被证明的假设，以及什么样的结果会证明我们错了。附录 A 是资料索引，标明了每条资料的核实状态；附录 B 是设计演变的时间线。</p>
