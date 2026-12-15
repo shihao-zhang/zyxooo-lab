@@ -36,7 +36,8 @@
     const name = project?.querySelector('h3').firstChild.textContent.trim();
     const caption = thumbnail.dataset.caption || '架构图';
     const heading = project ? (thumbnail.dataset.caption ? name + ' · ' + caption : name)
-      : thumbnail.closest('figure').querySelector('figcaption').textContent.split(' · ')[0];
+      : thumbnail.closest('figure').querySelector('figcaption').textContent
+          .trim().replace(/^图\s*\d+\s*·\s*/, '').split(' · ')[0];
     const label = '预览' + (project ? ' ' + name + ' ' + caption : ' ' + heading);
     const links = project ? [...project.querySelectorAll('a')].filter(link => link.href === thumbnail.href) : [thumbnail];
     for (const link of links) {

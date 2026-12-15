@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="716" viewBox="0 0 1200 716" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">Practice → Bench：从专家判断到回归评测</title>
+  <desc id="desc">专家提供委托、材料或工作轨迹。出题 Agent 用 Skill 主持盲访谈。CLI 冻结材料、校验判据、预检返修，向接手方交付作答版；在隔离环境中运行被测 Agent，用脚本和不同厂商的判分模型核验结果，最后对照基线。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#607e70"/>
+    </marker>
+    <style>
+      text { font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#263f36 }
+      .title { font:700 44px Georgia,serif }
+      .sub { font-size:24px; fill:#496456 }
+      .heading { font-size:26px; font-weight:700 }
+      .label { font-size:20px; font-weight:600 }
+      .detail { font-size:20px; fill:#455d50 }
+      .edge { font-size:18px; fill:#496456 }
+      .flow { fill:none; stroke:#607e70; stroke-width:2.5; marker-end:url(#arrow) }
+    </style>
+  </defs>
+  <rect width="1200" height="716" fill="#f8f7f3"/>
+  <text x="56" y="68" class="title">Practice → Bench</text>
+  <text x="56" y="110" class="sub">把专家的判断变成回归题，检验换模型或改 harness 后的表现。</text>
+  <path d="M56 140H1144" stroke="#c8d5cc"/>
+  <g>
+    <rect x="56" y="170" width="274" height="134" rx="7" fill="#edf1eb" stroke="#c8d5cc"/>
+    <text x="80" y="210" class="heading">领域专家</text>
+    <text x="80" y="248" class="detail">提供委托、材料或轨迹</text>
+    <text x="80" y="279" class="detail">说清要求，核对样本</text>
+    <path class="flow" marker-start="url(#arrow)" d="M181 308V378"/>
+    <text class="edge" x="197" y="350">盲访谈</text>
+    <rect x="56" y="382" width="274" height="156" rx="7" fill="#edf1eb" stroke="#c8d5cc"/>
+    <text x="80" y="425" class="heading">出题 Agent</text>
+    <text x="80" y="468" class="detail">加载 p2b-author Skill</text>
+    <text x="80" y="504" class="detail">起草判据与对照样本</text>
+  </g>
+  <g>
+    <rect x="450" y="170" width="292" height="368" rx="7" fill="#dfebe3" stroke="#b6c8bc"/>
+    <text x="474" y="211" class="heading">p2b CLI</text>
+    <path d="M474 230H718 M474 374H718" stroke="#b6c8bc"/>
+    <text x="474" y="265" class="label">出题与交付</text>
+    <text x="474" y="299" class="detail">冻结材料，校验判据来源</text>
+    <text x="474" y="333" class="detail">预检、返修与分版导出</text>
+    <text x="474" y="415" class="label">运行与判分</text>
+    <text x="474" y="449" class="detail">隔离运行，收集产物</text>
+    <text x="474" y="483" class="detail">执行脚本，汇总五类结果</text>
+    <path class="flow" d="M446 425H334"/>
+    <text x="390" y="412" text-anchor="middle" class="edge">盲访谈材料</text>
+    <path class="flow" d="M334 504H446"/>
+    <text x="390" y="491" text-anchor="middle" class="edge">题稿</text>
+  </g>
+  <g>
+    <rect x="883" y="170" width="261" height="108" rx="7" fill="#f3eee3" stroke="#d8cbb0"/>
+    <text x="906" y="213" class="heading">接手人或机构</text>
+    <text x="906" y="251" class="detail">只接收作答版</text>
+    <path class="flow" d="M745 234H879"/>
+    <text x="812" y="221" text-anchor="middle" class="edge">交付题包</text>
+    <rect x="883" y="300" width="261" height="108" rx="7" fill="#eef0f4" stroke="#cbd2dd"/>
+    <text x="906" y="344" class="heading">被测 Agent</text>
+    <text x="906" y="381" class="detail">可换模型或 harness</text>
+    <path class="flow" marker-start="url(#arrow)" d="M746 364H879"/>
+    <text class="edge" x="812" y="351" text-anchor="middle">题面与产物</text>
+    <rect x="883" y="430" width="261" height="108" rx="7" fill="#eef0f4" stroke="#cbd2dd"/>
+    <text x="906" y="474" class="heading">判分模型</text>
+    <text x="906" y="511" class="detail">与被测模型分属不同厂商</text>
+    <path class="flow" marker-start="url(#arrow)" d="M746 494H879"/>
+    <text x="812" y="481" text-anchor="middle" class="edge">送评与判定</text>
+  </g>
+  <path class="flow" marker-start="url(#arrow)" d="M596 542V577"/>
+  <rect x="56" y="581" width="1088" height="66" rx="7" fill="#edf1eb" stroke="#c8d5cc"/>
+  <text x="81" y="623" class="label">本地存储</text>
+  <text x="302" y="623" class="detail">材料与题包</text>
+  <text x="509" y="623" class="detail">运行记录与产物</text>
+  <text x="851" y="623" class="detail">回归报告</text>
+  <text x="56" y="690" class="detail">先用 A/A 测波动，再用 A/B 比较改动。差异不够大时，保留“无法判断”的结论。</text>
+</svg>
