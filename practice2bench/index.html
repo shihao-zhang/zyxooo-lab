@@ -14,7 +14,7 @@
 <meta property="og:image:width" content="1344">
 <meta property="og:image:height" content="770">
 <meta property="article:published_time" content="2026-12-03">
-<meta property="article:modified_time" content="2026-12-05">
+<meta property="article:modified_time" content="2026-12-14">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Practice → Bench (p2b)：让每个专家都成为 Benchmaker">
 <meta name="twitter:description" content="大模型进入专业工作之后，问题从“它能不能做”变成了“它能不能按我的标准做好我的活”。practice2bench（p2b）想让每个专家都成为 Benchmaker：从自己的实践里萃取评测题，检验自己日常使用的 Agent。">
@@ -28,7 +28,8 @@
 <main><article id="article" tabindex="-1">
 <header>
 <h1>Practice → Bench (p2b)：让每个专家都成为 Benchmaker</h1>
-<p class="meta"><time datetime="2026-12-03">2026-12-03</time> · <a href="https://github.com/shihao-zhang/practice2bench" target="_blank" rel="noopener">开源仓库 ↗</a></p>
+<p class="meta"><time datetime="2026-12-03">2026-12-03</time> · <a href="https://github.com/shihao-zhang/practice2bench" target="_blank" rel="noopener">开源仓库 ↗</a><br>
+<time datetime="2026-12-14">2026-12-14</time> 更新 · 按 v0.3.0 修订了架构图、出题与判分说明和<a href="#try-p2b">试用步骤</a>。</p>
 </header>
 <nav class="toc" aria-label="目录"><details><summary>目录</summary><ol><li><a href="#引言">引言</a></li><li><a href="#一公开榜单为什么帮不了专家">一、公开榜单为什么帮不了专家？</a></li><li><a href="#二好题从哪里来">二、好题从哪里来？</a></li><li><a href="#三怎么把一眼看出好坏变成判据">三、怎么把“一眼看出好坏”变成判据？</a></li><li><a href="#四题目怎么跑起来又不越界">四、题目怎么跑起来，又不越界？</a></li><li><a href="#五分数变了是真的吗">五、分数变了，是真的吗？</a></li><li><a href="#六题目能交给别人用吗">六、题目能交给别人用吗？</a></li><li><a href="#七尚未验证的假设">七、尚未验证的假设</a></li><li><a href="#附录-a资料索引">附录 A：资料索引</a></li><li><a href="#附录-b设计演变时间线">附录 B：设计演变时间线</a></li></ol></details></nav>
 <div class="prose">
@@ -36,7 +37,7 @@
 <p>大模型和 Agent 进入律师、医生、财务、工程师的日常工作之后，问题变了：大家不再关心“它能不能做”，而是关心“它能不能按我的标准做好我的活”。公开榜单回答不了后一个问题，能回答它的只有你自己出的题。我们把给 AI 出题的人叫作 <strong>Benchmaker</strong>。</p>
 <p><strong>practice2bench（简称 p2b）想做的，是让每个专家都能成为 Benchmaker：从自己使用 Agent 的实践（也就是本地留下的 Agent 轨迹：你下的指令、你在哪一步纠正了它、它读写过的文件和交出的结果）里，萃取出能反映自己判断标准的评测题，再用这些题检验自己日常使用的 Agent 在换了模型或 harness 之后还靠不靠得住。</strong></p>
 <figure id="practice-to-bench"><a class="figure-link" href="images/cover.png"><img class="workflow-strip" src="images/cover.png" alt="从工作中发现或避免的一次错误出发，先访谈、再揭开终稿，把材料和判据封成题包；先测波动，再比较配置，最后决定保留、回滚或暂不判断。" width="1344" height="210"></a><figcaption>从工作现场到回归决策</figcaption></figure>
-<figure id="architecture"><a class="figure-link" href="images/architecture-white.png"><img src="images/architecture-white.png" alt="专家给出判断，出题 Agent 加载 Skill 访谈并起草判据，CLI 校验题包、隔离运行和汇总报告。被测 Agent 可换模型或 harness，judge 看不到被测改动；v0.1.0 只接入了 Codex。" loading="lazy" width="1344" height="771"></a><figcaption>整体架构 &#183; Skill 提议，CLI 把关</figcaption></figure>
+<figure id="architecture"><a class="figure-link" href="images/architecture-white.png"><img src="images/architecture-white.png" alt="专家带来委托、材料或轨迹，出题 Agent 通过 Skill 访谈并起草判据。CLI 校验题包、预检返修、分版导出，隔离运行后由脚本和不同厂商的 judge 评分，再做回归比较。已接入 Codex、Claude Code、OpenCode、Antigravity。" loading="lazy" width="1521" height="920"></a><figcaption>整体架构 &#183; Skill 提议，CLI 把关</figcaption></figure>
 <p>这篇文章按问题组织，每章回答一个问题，结构相同：先看业界和学界怎么做，再写我们的思考（包括我们一开始想错的地方），最后说明 practice2bench 具体怎么做。第七章列出项目尚未被证明的假设，以及什么样的结果会证明我们错了。附录 A 是资料索引，标明了每条资料的核实状态；附录 B 是设计演变的时间线。</p>
 <blockquote>
 <p><em>关于这篇文章的来历：项目的 v0 设计是作者和 Claude 通过一轮逐层追问（reframe、grilling）得出的。之后作者在文档评论区挑出了一些设计矛盾，Claude 以此为例自己做了整体复盘，作者又分别请 Codex 和 Gemini 4 Carbon 独立评审，最后才有了 v1。文中凡是说“我们一开始以为”的地方，都是这个过程中真的被推翻过的判断。</em></p>
@@ -63,9 +64,9 @@
 </ul>
 <p>这三处难点，个人从自己的实践出题更容易处理。这样出的题对机构乃至前沿模型团队也有价值：验收不必再靠“模型做不对”（把题目交给同行或买方使用，也是这篇文章设想的读者最需要的场景之一，见第六章）。</p>
 <h3 id="practice2bench-的做法">practice2bench 的做法</h3>
-<p>题目来自专家自己的实践，首要用途是回归：Agent 换了模型，或者 harness 变了（提示词、工具、Skill 这些包在模型外面的部分），同一件事还能不能按你的标准做好？测的对象是你在用的任何 Agent：Claude Code、OpenCode、Codex 等各类 harness 都可以，背后的模型也可以换。评测题是一把量具。要让它可信，得回答四个问题，前三个分别对应上面三处难点，这也是后面四章的主线：</p>
+<p>题目来自专家自己的实践，首要用途是回归：Agent 换了模型，或者 harness 变了（提示词、工具、Skill 这些包在模型外面的部分），同一件事还能不能按你的标准做好？测的对象是你日常使用的 Agent。Codex、Claude Code、OpenCode、Antigravity 这四种 harness 都能接入，背后的模型也可以换。评测题是一把量具。要让它可信，得回答四个问题，前三个分别对应上面三处难点，这也是后面四章的主线：</p>
 <ul>
-<li><strong>题由 Agent 从本地轨迹里挖出来。</strong> 不让专家手工搬运：专家只需点名是哪一次出错或避错，Agent 到本地轨迹里找到那次工作，切片时冻结当时的材料，材料齐不齐、缺了什么都记在题里；只有专家确认仅凭这些材料就能作答的题，才计分（见第二、四章）。</li>
+<li><strong>有本地轨迹时，Agent 可以从中挖出题目。</strong> 不让专家手工搬运：专家只需点名是哪一次出错或避错，Agent 到本地轨迹里找到那次工作，切片时冻结当时的材料，材料齐不齐、缺了什么都记在题里；只有专家确认仅凭这些材料就能作答的题，才计分（见第二、四章）。</li>
 <li><strong>标出难点来源，只让难在专业判断的题计分。</strong> 每道题都要标明它难在哪里：专业判断、题面歧义、陷阱，还是缺材料。只有难在专业判断的题才计分，收录也不看模型得分（见第二章）。</li>
 <li><strong>从两侧检验答案的边界。</strong> 专家先在看不到终稿时说出要求，让圈按当时能知道的信息来画，而不是照着终稿；再用对照样本从两侧检验：原来的错答和只改了一个条件的相邻错例必须落在圈外，另一种合理做法必须落在圈内。每条判据还要能追溯到当时材料里的原文（见第三章）。</li>
 <li><strong>分数变了，先问是不是噪声。</strong> 先用同一套模型和 harness 重复运行测出波动，差异超出波动才下结论，否则如实报告“差异不足以判断”（见第五章）。</li>
@@ -92,7 +93,7 @@
 <p><strong>验收指标本身会被钻空子。</strong> 一旦“基线模型做不对”成为准入门槛，出题方就可以靠歧义、陷阱或缺失信息，批量制造难倒模型却没有价值的题；用这样的数据训练，能刷高榜单，却学不到真实的能力。公开案例里也能看到这种激励的副作用：Humanity's Last Exam 的入选标准正是难倒前沿模型；<a href="https://www.futurehouse.org/research/hle-exam" target="_blank" rel="noopener">FutureHouse</a> 抽查了其中纯文本的化学与生物题，发现约 29% 的答案与同行评审文献直接冲突，并认为原因出在建题时使用的激励。所以我们明确放弃了“模型得分低才是好题”这个标准。心理测量学在命题时看的是区分度，即一道题能不能把强和弱分开，而不是有多少人答错。对个人来说，标准还可以更简单：这道题我愿意长期留着吗？</p>
 <h3 id="practice2bench-的做法_1">practice2bench 的做法</h3>
 <ul>
-<li><strong>第一版（v0.1.0）由专家点名事件。</strong> 失败事件和成功避错事件都可以点名。事件发生时只需记一句线索，每周集中出题时再展开。</li>
+<li><strong>第一版（v0.1.0）由专家点名事件。</strong> 失败事件和成功避错事件都可以点名。事件发生时只需记一句线索，每周集中出题时再展开。v0.3 起也可以不依赖轨迹，从一份委托或指定材料开始出题。</li>
 <li><strong>收录只问两句话：</strong> 这道题我愿意长期留着吗？它考的是这个领域里真正的判断，还是一个陷阱？</li>
 <li><strong>检查难点来源。</strong> 难点必须来自领域判断；如果来自歧义、陷阱或缺材料，就不计分，或者改成可澄清项。“不同但正确”的对照样本也在防这个问题（可澄清项和对照样本见第三章）。</li>
 <li><strong>价值评分只作权重。</strong> 出现频率、做错的代价、是否代表专业门槛，各打 1–3 分，只用于排序和加权，不作为收录条件。</li>
@@ -115,7 +116,7 @@
 <figure><a class="figure-link" href="images/authoring-protocol.png"><img src="images/authoring-protocol.png" alt="出题协议：8 步，揭开终稿前后分开" loading="lazy" width="1344" height="770"></a><figcaption>出题协议 &#183; 8 步，揭开终稿前后分开</figcaption></figure>
 <h3 id="practice2bench-的做法_2">practice2bench 的做法</h3>
 <ul>
-<li><strong>盲访谈由 CLI 强制执行，不只写在说明里。</strong> 揭开之前，交给 Skill 的上下文里根本不包含终稿；揭开之后新写或修改的判据，会被自动标记，提醒复核时重点看。</li>
+<li><strong>盲访谈由 CLI 把关，不只写在说明里。</strong> 揭开之前，CLI 交给访谈会话的上下文里根本不包含终稿。访谈在只拿到这份上下文的独立会话里进行。CLI 可以审计访谈记录，发现终稿独有的片段混入就拒绝继续。揭开之后新写或修改的判据，会被自动标记，提醒复核时重点看。</li>
 <li><strong>终稿只是候选答案。</strong> 每条判据都必须有一个来源锚点，指向当时材料中的一段原文，并由 CLI 校验这段原文确实存在。从当时材料推不出的要求，要么转为可澄清项（Agent 主动问到就得分），要么不计分。</li>
 <li><strong>每条判据标明依据类型：</strong> 业务硬约束、机构约定或个人偏好。这样“违反了工作要求”和“只是我更喜欢另一种做法”就不会被混为一谈。</li>
 <li><strong>每道题至少配四份对照样本：</strong> 应通过、应失败、不同但正确、相邻案例。“不同但正确”专门防止 SWE-bench 那样误杀合理解法。“相邻案例”借自 NLP 的 <a href="https://aclanthology.org/2020.acl-main.442/" target="_blank" rel="noopener">CheckList</a> 行为测试：只改变一个条件，并事先写明结果应该保持不变还是应该随之改变。</li>
@@ -156,12 +157,12 @@
 </ul>
 <h3 id="practice2bench-的做法_4">practice2bench 的做法</h3>
 <ul>
-<li><strong>先做 A/A，再做 A/B。</strong> 先用同一套模型和 harness 重复运行，测出每道题的波动；再交替运行新旧两套做比较。差异没有超出 A/A 波动范围时，结论就是“差异不足以判断”。这是一条启发式规则，不是统计检验，报告里会如实标注。</li>
+<li><strong>先做 A/A，再做 A/B。</strong> 先用同一套模型和 harness 重复运行，测出每道题的波动；再交替运行新旧两套做比较。要给出“更好”或“更差”，样本要够、统计检验要显著、差异还要超出单独跑的 A/A 波动。任何一条不满足，结论都是“差异不足以判断”，报告会写明原因。</li>
 <li><strong>每次实验只改一个变量，并事先登记预期。</strong> 换模型或改 harness 之前先写下会受影响的题和判据，跑完再对照。</li>
 <li><strong>结果分五类：</strong> 通过、有效失败、超时、基础设施错误、无法判定。只有前两类计入能力分数。限流、judge 返回乱码这类问题，绝不能记成模型失败。</li>
 <li><strong>judge 还没经过独立盲标验证的判据，结果一律标为需人工复核。</strong></li>
 <li><strong>用组成清单代替哈希。</strong> 清单列出指令文件、skills、工具许可、模型版本等所有组成部分；发布前至少实际演练一次“导出 A → 切到 B → 恢复 A”。</li>
-<li><strong>judge 默认调用用户已在用的 Agent，但不带任何被测的 harness 改动。</strong> 它看不到被测的改动，也不知道产物来自哪一套模型和 harness。</li>
+<li><strong>judge 调用用户已在用的 Agent，但不带任何被测的 harness 改动，模型也必须来自与所有被测模型不同的厂商。</strong> 它看不到被测的改动，也不知道产物来自哪一套模型和 harness。找不到符合条件的 judge 时，只跑脚本能确认的判据，其余记为无法判定。</li>
 </ul>
 <figure><a class="figure-link" href="images/run-outcomes.png"><img src="images/run-outcomes.png" alt="五类运行结果：三个判断点、五个去向，只有两类计入能力分数" loading="lazy" width="1344" height="798"></a><figcaption>五类运行结果 &#183; 三个判断点、五个去向</figcaption></figure>
 <h2 id="六题目能交给别人用吗">六、题目能交给别人用吗？</h2>
@@ -523,13 +524,14 @@
 <p>回头看，十四条发现中最关键的几条，都集中在最初设计得最粗糙的部分：经验蒸馏的方法本身。</p>
 <figure><a class="figure-link" href="images/flipped-judgments.png"><img src="images/flipped-judgments.png" alt="设计过程中推翻过的 6 个判断：一开始以为 vs 后来发现" loading="lazy" width="1344" height="770"></a><figcaption>被推翻的判断 &#183; 一开始以为 vs 后来发现</figcaption></figure>
 <footer id="try-p2b" aria-label="试用与反馈">
-<p><strong>试用范围。</strong> v0.1.0 支持出题、题包校验、隔离运行、五类结果和回归报告。目前发布版只接入了 Codex，能比较换模型和改 AGENTS.md 两类变化，还不测工具、MCP 和 Skill；Claude Code、OpenCode 等其他 harness 会在下一版接入。外部调用录制重放、容器环境和来源记录导出不在这版范围内。详见<a href="https://github.com/shihao-zhang/practice2bench/blob/v0.1.0/docs/release-v0.1.0.md">发布验收记录</a></p>
-<p><strong>复查判分器。</strong> 这个<a href="https://github.com/shihao-zhang/practice2bench/blob/main/docs/review.md">合成差旅报销样例</a>只演示一件事：能否拒绝原来的错答，又不把另一种合理处理判错。准备好 Git 和 uv 后，用下面三行重放预录判定。首次获取代码和依赖需要联网；离线演示不会发起新的 Codex 作答。</p>
-<pre><code class="language-sh">git clone --branch v0.1.0 --depth 1 https://github.com/shihao-zhang/practice2bench.git
+<p><strong>试用范围。</strong> 本文以 v0.3.0 为例。这个版本支持从一份委托、指定材料或 Agent 轨迹出题，以及题包校验、预检与返修、分版导出、隔离运行、五类结果和回归报告。已接入 Codex、Claude Code、OpenCode、Antigravity 四家 harness，可以指定背后的模型。judge 必须来自与所有被测模型不同的厂商。题目默认不给工具、只交文档。声明为工具题的，在材料的临时副本上用受控工具作答。外部调用录制重放和来源记录导出仍不在范围内。详见<a href="https://github.com/shihao-zhang/practice2bench/blob/v0.3.0/docs/release-v0.3.0.md">发布记录</a>。</p>
+<p><strong>复查判分器。</strong> 这个<a href="https://github.com/shihao-zhang/practice2bench/blob/v0.3.0/examples/travel-expense/README.md">合成差旅报销样例</a>只演示一件事：能否拒绝原来的错答，又不把另一种合理处理判错。准备好 Git 和 uv 后，用下面三行重放预录判定。首次获取代码和依赖需要联网；离线演示不会调用任何模型。</p>
+<pre><code class="language-sh">git clone --branch v0.3.0 --depth 1 https://github.com/shihao-zhang/practice2bench.git
 cd practice2bench
 uv run --locked p2b demo --offline --out runs/first-review
 </code></pre>
-<p>在终端核对三份样本：原错误输出应为 <code>valid_fail</code>，正确输出和另一种合理答案都应为 <code>pass</code>。再次运行请换一个新的输出目录。要让 Codex 现场作答并生成 <code>report.json</code>，见<a href="https://github.com/shihao-zhang/practice2bench#%E4%BA%94%E5%88%86%E9%92%9F%E5%B7%AE%E6%97%85%E7%A4%BA%E4%BE%8B">中文快速上手</a>。</p>
+<p>在终端核对四份样本。原错误输出应为 <code>valid_fail</code>，正确输出和两份不同但正确的答案都应为 <code>pass</code>。再次运行请换一个新的输出目录。要让自己在用的 Agent 现场作答并生成报告，见<a href="https://github.com/shihao-zhang/practice2bench/blob/v0.3.0/docs/harness.md">使用指南</a>。</p>
+<p>如果你用的是 <a href="https://github.com/shihao-zhang/practice2bench/blob/v0.3.1/examples/travel-expense/README.md">v0.3.1</a>，还会多看到一份漏写总额的样本（<code>missing_total</code>），结果也应为 <code>valid_fail</code>。</p>
 <p>遇到问题可到 <a href="https://github.com/shihao-zhang/practice2bench/issues">GitHub Issues</a> 反馈，不要贴私有轨迹或客户材料。六周自用计划要验证什么、哪些结果会推翻假设，见<a href="#七尚未验证的假设">第七章</a>；后续结果也会更新在那里。</p>
 <p><strong>延伸阅读。</strong> <a href="../hybridorg/">HybridOrg：在人-AI 混编组织里评测 Agent</a>。当评测从一道题走向一个岗位，组织本身也成了评测环境的一部分。</p>
 <p><a href="../#practice">返回 zyxooo Lab · Build</a></p>
