@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" role="img" aria-labelledby="title desc" lang="zh-CN">
   <title id="title">HybridOrg：把组织作为被测 AI 的环境</title>
-  <desc id="desc">题集层定义工作和判据，组织层定义岗位、同事、权限和时间，Harbor 运行层接入被测 AI。AI 在一个岗位上办事。既看工作是否按时合规完成，也按岗位估算人力投入。</desc>
+  <desc id="desc">题集层 HybridOrg-Bench 定义工作和判据，组织层 HybridOrg 定义岗位、同事、权限和时间，运行层 Harbor 接入被测 AI。AI 在一个岗位上办事。既看工作是否按时合规完成，也按岗位估算人力投入。</desc>
   <defs>
     <style>
       text { font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#263f36 }
@@ -19,10 +19,10 @@
   <text x="56" y="68" class="title">HybridOrg</text>
   <text x="56" y="111" class="sub">被测的是 AI，组织是它工作的环境。</text>
   <rect x="56" y="150" width="760" height="93" rx="7" fill="#edf1eb" stroke="#c8d5cc"/>
-  <text x="82" y="190" class="heading">题集层</text>
+  <text x="82" y="190" class="heading">题集层 · HybridOrg-Bench</text>
   <text x="82" y="222" class="detail">做什么，怎么判</text>
-  <text x="320" y="205" class="label">示范题</text>
-  <text x="544" y="205" class="label">经适配接入的外部题</text>
+  <text x="452" y="205" class="label">示范题</text>
+  <text x="574" y="205" class="label">经适配接入的外部题</text>
   <rect x="56" y="258" width="760" height="184" rx="7" fill="#dfebe3" stroke="#b6c8bc"/>
   <text x="82" y="300" class="heading">组织层 · HybridOrg</text>
   <path d="M82 321H790 M309 342V418 M550 342V418" stroke="#b6c8bc"/>
